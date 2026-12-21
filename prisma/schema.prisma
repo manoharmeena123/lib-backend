@@ -1,0 +1,874 @@
+// =============================================================================
+// Multi-Library Management & Seat Booking SaaS — Prisma schema
+// Phase 1 scope: identity, RBAC, tenancy spine (SPEC.md §3, §14, §16).
+//
+// Tables for seats/students/bookings/memberships/payments arrive in their own
+// phases (§18) and will be added as separate migrations, not retrofitted here.
+//
+// Role model — how "who can do what, in which library" is resolved:
+//   * user_roles        grants GLOBAL roles only (SUPER_ADMIN). libraryId is null.
+//   * library_owners    grants per-library ownership. A user may own many
+//                       libraries; a library may have many owners (SPEC.md §14).
+//   * library_employees grants per-library employment, narrowed further by
+//                       employee_permissions so an owner can enable/disable
+//                       individual permissions (SPEC.md §3C).
+//   * role_permissions  holds the DEFAULT permission set for each role;
+//                       employee_permissions only ever narrows it.
+//
+// These three assignment tables are mutually exclusive sources of truth on
+// purpose: a per-library capability never lives in user_roles, so there is no
+// ambiguity about which record grants access.
+//
+// Tenancy: every tenant-owned row carries libraryId and is filtered by the
+// tenant middleware. libraryId is never taken from the request body alone.
+// =============================================================================
+
+// Prisma 7: the generated client lives in-repo, so imports come from
+// src/generated/prisma instead of the node_modules "@prisma/client" stub.
+// Connection URLs are NOT declared here anymore — Prisma 7 removed `url` from
+// the datasource block; see prisma.config.ts for the migrate-time URL and
+// src/lib/prisma.ts for the runtime driver adapter.
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// -----------------------------------------------------------------------------
+// Enums
+// -----------------------------------------------------------------------------
+
+/// The three primary roles defined in SPEC.md §3.
+enum RoleKey {
+  SUPER_ADMIN
+  LIBRARY_OWNER
+  LIBRARY_EMPLOYEE
+}
+
+enum LibraryStatus {
+  PENDING
+  ACTIVE
+  SUSPENDED
+  CLOSED
+}
+
+enum MembershipStatus {
+  INVITED
+  ACTIVE
+  SUSPENDED
+  LEFT
+}
+
+/// Seat state as rendered on the visual layout (SPEC.md §6 colour legend).
+enum SeatStatus {
+  AVAILABLE
+  BOOKED
+  RESERVED
+  MAINTENANCE
+  DISABLED
+}
+
+/// Booking duration model (SPEC.md §7).
+enum BookingType {
+  HOURLY
+  DAILY
+  WEEKLY
+  MONTHLY
+  CUSTOM
+  FIXED
+}
+
+/// Booking lifecycle (SPEC.md §7 "Display booking status").
+enum BookingStatus {
+  UPCOMING
+  ACTIVE
+  COMPLETED
+  CANCELLED
+  EXPIRED
+}
+
+/// Plan billing unit (SPEC.md §9).
+enum PlanCycle {
+  DAILY
+  WEEKLY
+  MONTHLY
+  QUARTERLY
+  SIX_MONTHS
+  ANNUAL
+  CUSTOM
+}
+
+/// Student membership state. Distinct from MembershipStatus, which describes an
+/// owner/employee *assignment* rather than a paid subscription.
+enum MemberStatus {
+  ACTIVE
+  EXPIRED
+  CANCELLED
+}
+
+/// Payment lifecycle (SPEC.md §10).
+enum PaymentStatus {
+  PENDING
+  PAID
+  PARTIALLY_PAID
+  FAILED
+  REFUNDED
+}
+
+enum PaymentMethod {
+  CASH
+  UPI
+  RAZORPAY
+  BANK_TRANSFER
+  CARD
+  OTHER
+}
+
+enum InvoiceStatus {
+  DRAFT
+  ISSUED
+  PAID
+  VOID
+}
+
+enum RefundStatus {
+  PROCESSING
+  COMPLETED
+  FAILED
+}
+
+/// Alert kinds from SPEC.md §11.
+enum NotificationType {
+  MEMBERSHIP_EXPIRING
+  MEMBERSHIP_EXPIRED
+  PAYMENT_PENDING
+  PAYMENT_RECEIVED
+  BOOKING_ENDING
+  BOOKING_EXPIRED
+  SEAT_MAINTENANCE
+  STUDENT_REGISTERED
+  BOOKING_CREATED
+  BOOKING_CANCELLED
+}
+
+enum AuditAction {
+  LOGIN
+  LOGOUT
+  LOGIN_FAILED
+  TOKEN_REFRESH
+  TOKEN_REVOKE
+  USER_CREATE
+  USER_UPDATE
+  USER_DISABLE
+  LIBRARY_CREATE
+  LIBRARY_UPDATE
+  LIBRARY_STATUS_CHANGE
+  OWNER_ASSIGN
+  OWNER_REVOKE
+  EMPLOYEE_CREATE
+  EMPLOYEE_UPDATE
+  EMPLOYEE_PERMISSION_CHANGE
+  PERMISSION_CHANGE
+}
+
+// -----------------------------------------------------------------------------
+// Identity
+// -----------------------------------------------------------------------------
+
+model User {
+  id           String  @id @default(uuid()) @db.Uuid
+  email        String  @unique
+  /// E.164 preferred; stored as text because formats vary across imports.
+  phone        String? @unique
+  fullName     String
+  /// bcrypt/argon digest. Never selected into an API response.
+  passwordHash String
+
+  isActive  Boolean @default(true)
+  /// Set when a user must choose their own password (invitation flow, §5).
+  mustChangePassword Boolean @default(false)
+  lastLoginAt        DateTime? @db.Timestamptz(6)
+  /// Incremented on password change / forced logout so access tokens can be
+  /// invalidated before their expiry.
+  tokenVersion       Int     @default(0)
+
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @db.Timestamptz(6)
+
+  userRoles           UserRole[]
+  ownedLibraries      LibraryOwner[]      @relation("LibraryOwnerUser")
+  assignedOwners      LibraryOwner[]      @relation("LibraryOwnerAssignedBy")
+  employeeRecords     LibraryEmployee[]   @relation("LibraryEmployeeUser")
+  managedEmployees    LibraryEmployee[]   @relation("LibraryEmployeeManagedBy")
+  refreshTokens       RefreshToken[]
+  activityLogs        ActivityLog[]
+  employeePermissions EmployeePermission[]
+  /// Operational authorship. These stay nullable: a seeded row or a system-generated
+  /// record has no acting user, and deleting a staff account must not erase history.
+  createdBookings     Booking[]     @relation("BookingCreator")
+  collectedPayments   Payment[]     @relation("PaymentCollector")
+  processedRefunds    Refund[]      @relation("RefundProcessor")
+
+  @@index([isActive])
+  @@map("users")
+}
+
+/// Global role grants. Reserved for SUPER_ADMIN, which has no library scope.
+/// libraryId must be null here; per-library access uses library_owners /
+/// library_employees. Enforced by the partial unique index below (raw SQL).
+model UserRole {
+  id     String  @id @default(uuid()) @db.Uuid
+  userId String  @db.Uuid
+  roleId String  @db.Uuid
+  /// Always null for SUPER_ADMIN. Kept on the table so future global roles can
+  /// reuse it without a migration.
+  libraryId String? @db.Uuid
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role    Role    @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  library Library? @relation(fields: [libraryId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+
+  @@unique([userId, roleId])
+  @@index([roleId])
+  @@map("user_roles")
+}
+
+// -----------------------------------------------------------------------------
+// RBAC (data-driven, not enum-driven, so owners can toggle permissions)
+// -----------------------------------------------------------------------------
+
+model Role {
+  id          String  @id @default(uuid()) @db.Uuid
+  key         RoleKey @unique
+  name        String
+  description String?
+
+  permissions RolePermission[]
+  userRoles   UserRole[]
+
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @db.Timestamptz(6)
+
+  @@map("roles")
+}
+
+/// A granular capability, e.g. "student.create" or "payment.record".
+/// Grouped to match the sidebar modules in SPEC.md §13.
+model Permission {
+  id   String @id @default(uuid()) @db.Uuid
+  /// Stable machine key referenced by middleware. Never rename in place —
+  /// add a new key and deprecate the old one in a migration.
+  key  String @unique
+  /// Human-readable label for the owner-facing permission toggles.
+  label String
+  /// Module grouping: dashboard | student | booking | seat | payment |
+  /// membership | report | employee | notification | settings
+  group String
+
+  roles RolePermission[]
+  /// Per-employee toggles referencing this permission.
+  employeeOverrides EmployeePermission[]
+
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+
+  @@index([group])
+  @@map("permissions")
+}
+
+model RolePermission {
+  roleId       String @db.Uuid
+  permissionId String @db.Uuid
+
+  role       Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, permissionId])
+  @@map("role_permissions")
+}
+
+// -----------------------------------------------------------------------------
+// Tenancy
+// -----------------------------------------------------------------------------
+
+model Library {
+  id     String @id @default(uuid()) @db.Uuid
+  /// Short human code, auto-generated on create (SPEC.md §5), e.g. TAV-0007.
+  code        String  @unique
+  name        String
+  description String?
+
+  contactNumber String?
+  email         String?
+  address       String?
+  city          String?
+  state         String?
+  pincode       String?
+
+  /// Stored as "HH:mm" strings; interpreted against `timezone`.
+  openingTime String? @db.VarChar(5)
+  closingTime String? @db.VarChar(5)
+
+  totalFloors Int @default(1)
+  totalSeats  Int @default(0)
+
+  status LibraryStatus @default(PENDING)
+  /// Registered-on date from SPEC.md §5.
+  registeredAt DateTime @default(now()) @db.Timestamptz(6)
+
+  /// IANA zone, e.g. "Asia/Kolkata". All timestamps are stored in UTC and
+  /// rendered in this zone (SPEC.md §17.13).
+  timezone String @default("Asia/Kolkata")
+  /// Whether an active membership is required to make a booking (SPEC.md §17.3).
+  membershipRequired Boolean @default(false)
+  /// Days-before-expiry notification thresholds (SPEC.md §9).
+  expiryAlertDays    Int[]   @default([7, 3, 2, 1])
+
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @db.Timestamptz(6)
+
+  owners     LibraryOwner[]
+  employees  LibraryEmployee[]
+  userRoles  UserRole[]
+
+  // Operational data (SPEC.md §14). Every table below carries libraryId and is
+  // filtered by the tenant middleware; none of them trust a caller-supplied id.
+  floors          Floor[]
+  sections        Section[]
+  seatCategories  SeatCategory[]
+  seats           Seat[]
+  students        Student[]
+  membershipPlans MembershipPlan[]
+  memberships     Membership[]
+  bookings        Booking[]
+  payments        Payment[]
+  refunds         Refund[]
+  invoices        Invoice[]
+  notifications   Notification[]
+  settings        LibrarySetting?
+
+  @@index([status])
+  @@index([city])
+  @@map("libraries")
+}
+
+/// Assignment of an owner to a library, with the audit trail of who assigned it.
+/// A library with no rows here is unassigned and shows up on the super admin's
+/// "Library Owners" screen as pending assignment.
+model LibraryOwner {
+  id        String @id @default(uuid()) @db.Uuid
+  libraryId String @db.Uuid
+  userId    String @db.Uuid
+
+  status     MembershipStatus @default(ACTIVE)
+  assignedById String?      @db.Uuid
+  joinedAt   DateTime       @default(now()) @db.Timestamptz(6)
+  /// Revocation keeps the row (history is never deleted, SPEC.md §9/§17.8).
+  revokedAt  DateTime?      @db.Timestamptz(6)
+
+  library    Library  @relation(fields: [libraryId], references: [id], onDelete: Cascade)
+  user       User     @relation("LibraryOwnerUser", fields: [userId], references: [id], onDelete: Restrict)
+  assignedBy User?    @relation("LibraryOwnerAssignedBy", fields: [assignedById], references: [id], onDelete: SetNull)
+
+  @@unique([libraryId, userId])
+  @@index([userId])
+  @@map("library_owners")
+}
+
+model LibraryEmployee {
+  id        String @id @default(uuid()) @db.Uuid
+  libraryId String @db.Uuid
+  userId    String @db.Uuid
+
+  designation String?
+  status      MembershipStatus @default(ACTIVE)
+  managedById String?        @db.Uuid
+  createdAt   DateTime       @default(now()) @db.Timestamptz(6)
+  revokedAt   DateTime?      @db.Timestamptz(6)
+
+  library   Library @relation(fields: [libraryId], references: [id], onDelete: Cascade)
+  user      User    @relation("LibraryEmployeeUser", fields: [userId], references: [id], onDelete: Restrict)
+  managedBy User?   @relation("LibraryEmployeeManagedBy", fields: [managedById], references: [id], onDelete: SetNull)
+
+  permissions EmployeePermission[]
+
+  @@unique([libraryId, userId])
+  @@index([userId])
+  @@map("library_employees")
+}
+
+/// Per-employee permission overrides. Effective permissions for an employee in
+/// a library are:
+///   (LIBRARY_EMPLOYEE role permissions UNION granted) MINUS denied
+model EmployeePermission {
+  id           String @id @default(uuid()) @db.Uuid
+  employeeId   String @db.Uuid
+  permissionId String @db.Uuid
+  granted      Boolean
+
+  employee   LibraryEmployee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  permission Permission      @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+  /// Recorded so an owner can see who changed a toggle (SPEC.md §17.11).
+  updatedById String?      @db.Uuid
+  user        User?        @relation(fields: [updatedById], references: [id], onDelete: SetNull)
+  updatedAt   DateTime     @updatedAt @db.Timestamptz(6)
+
+  @@unique([employeeId, permissionId])
+  @@map("employee_permissions")
+}
+
+// -----------------------------------------------------------------------------
+// Sessions & audit
+// -----------------------------------------------------------------------------
+
+/// Refresh tokens are stored hashed. Rotation marks the parent row as revoked
+/// and links the replacement through `family`, so a replayed stolen token can
+/// be detected by finding a revoked family member already used.
+model RefreshToken {
+  id         String   @id @default(uuid()) @db.Uuid
+  userId     String   @db.Uuid
+  /// sha256 hex of the opaque JWT; the raw token is never persisted.
+  tokenHash  String   @unique
+  family     String   @db.Uuid
+  expiresAt  DateTime @db.Timestamptz(6)
+  revokedAt  DateTime? @db.Timestamptz(6)
+  /// Set when the token is exchanged, so reuse detection has an audit point.
+  usedAt     DateTime? @db.Timestamptz(6)
+  userAgent  String?
+  ip         String?
+
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, family])
+  @@index([expiresAt])
+  @@map("refresh_tokens")
+}
+
+/// Audit log feeding the super admin's "Recent administrative activities"
+/// panel (SPEC.md §4) and the security requirement in §16.
+model ActivityLog {
+  id      String @id @default(uuid()) @db.Uuid
+  action  AuditAction
+  /// Optional tenant scope; null for platform-level actions.
+  libraryId String? @db.Uuid
+  actorId   String? @db.Uuid
+  /// Subject of the action, e.g. the user or library being changed.
+  entityType String?
+  entityId   String?
+  metadata   Json?
+  ip         String?
+  userAgent  String?
+
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+
+  actor User? @relation(fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([libraryId, createdAt])
+  @@index([action, createdAt])
+  @@map("activity_logs")
+}
+
+// -----------------------------------------------------------------------------
+// Physical layout (SPEC.md §6): library -> floors -> sections -> seats
+// -----------------------------------------------------------------------------
+
+model Floor {
+  id        String @id @default(uuid()) @db.Uuid
+  libraryId String @db.Uuid
+  /// Display name, e.g. "Ground", "Floor 1".
+  name      String
+  /// Ordering within the library; the number used in seat-code suggestions.
+  level     Int    @default(1)
+
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @db.Timestamptz(6)
+
+  library  Library   @relation(fields: [libraryId], references: [id], onDelete: Cascade)
+  sections Section[]
+  seats    Seat[]
+
+  @@unique([libraryId, name])
+  @@index([libraryId, level])
+  @@map("floors")
+}
+
+model Section {
+  id        String  @id @default(uuid()) @db.Uuid
+  libraryId String  @db.Uuid
+  floorId   String  @db.Uuid
+  name      String
+  description String?
+
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @db.Timestamptz(6)
+
+  library Library @relation(fields: [libraryId], references: [id], onDelete: Cascade)
+  floor   Floor   @relation(fields: [floorId], references: [id], onDelete: Cascade)
+  seats   Seat[]
+
+  @@unique([libraryId, floorId, name])
+  @@index([libraryId])
+  @@map("sections")
+}
+
+/// Priced seat category (SPEC.md §B4–B5: configure categories, set hourly/daily/
+/// weekly/monthly pricing). Prices are Decimal, never float (SPEC.md §17.12).
+model SeatCategory {
+  id        String  @id @default(uuid()) @db.Uuid
+  libraryId String  @db.Uuid
+  name      String
+  description String?
+  /// Seats with no explicit category resolve to this one.
+  isDefault Boolean  @default(false)
+
+  hourlyRate  Decimal @default(0) @db.Decimal(12, 2)
+  dailyRate   Decimal @default(0) @db.Decimal(12, 2)
+  weeklyRate  Decimal @default(0) @db.Decimal(12, 2)
+  monthlyRate Decimal @default(0) @db.Decimal(12, 2)
+
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @db.Timestamptz(6)
+
+  library Library @relation(fields: [libraryId], references: [id], onDelete: Cascade)
+  seats   Seat[]
+
+  @@unique([libraryId, name])
+  @@map("seat_categories")
+}
+
+model Seat {
+  id        String  @id @default(uuid()) @db.Uuid
+  libraryId String  @db.Uuid
+  floorId   String? @db.Uuid
+  sectionId String? @db.Uuid
+  categoryId String? @db.Uuid
+
+  /// Human label shown on the grid: A01, B12 (SPEC.md §6 naming example).
+  code    String
+  status  SeatStatus @default(AVAILABLE)
+  /// A disabled seat is excluded from availability counts without deleting it.
+  isActive Boolean   @default(true)
+  remarks  String?
+  /// Grid coordinates for the visual layout; null falls back to ordering by code.
+  posX Int?
+  posY Int?
+
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @db.Timestamptz(6)
+
+  library Library       @relation(fields: [libraryId], references: [id], onDelete: Cascade)
+  floor   Floor?        @relation(fields: [floorId], references: [id], onDelete: SetNull)
+  section Section?      @relation(fields: [sectionId], references: [id], onDelete: SetNull)
+  category SeatCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  bookings Booking[]
+
+  /// Codes are unique per library, not globally — two libraries both own "A01".
+  @@unique([libraryId, code])
+  @@index([libraryId, status])
+  @@index([libraryId, floorId])
+  @@map("seats")
+}
+
+// -----------------------------------------------------------------------------
+// Students (SPEC.md §8)
+// -----------------------------------------------------------------------------
+
+model Student {
+  id        String  @id @default(uuid()) @db.Uuid
+  libraryId String  @db.Uuid
+  /// Auto-generated per library, e.g. STU-0001 (SPEC.md §8 "Student ID").
+  code      String
+  fullName  String
+  mobile    String?
+  email     String?
+  avatarUrl String?
+  address   String?
+  dob       DateTime? @db.Date
+  emergencyContact String?
+  isActive  Boolean   @default(true)
+  remarks   String?
+
+  registeredAt DateTime @default(now()) @db.Timestamptz(6)
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @db.Timestamptz(6)
+
+  library Library @relation(fields: [libraryId], references: [id], onDelete: Cascade)
+
+  bookings    Booking[]
+  memberships Membership[]
+  payments    Payment[]
+  invoices    Invoice[]
+  notifications Notification[]
+
+  @@unique([libraryId, code])
+  @@index([libraryId, isActive])
+  @@index([libraryId, fullName])
+  @@map("students")
+}
+
+// -----------------------------------------------------------------------------
+// Memberships (SPEC.md §9)
+// -----------------------------------------------------------------------------
+
+model MembershipPlan {
+  id        String @id @default(uuid()) @db.Uuid
+  libraryId String @db.Uuid
+  name      String
+  cycle     PlanCycle
+  /// Length in days, so renewal arithmetic never depends on the cycle label.
+  durationDays Int
+  price     Decimal @db.Decimal(12, 2)
+  description String?
+  isActive  Boolean @default(true)
+
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @db.Timestamptz(6)
+
+  library     Library      @relation(fields: [libraryId], references: [id], onDelete: Cascade)
+  memberships Membership[]
+
+  @@unique([libraryId, name])
+  @@index([libraryId, isActive])
+  @@map("membership_plans")
+}
+
+/// A student's subscription record. Renewing inserts a NEW row and closes the old
+/// one — history is never overwritten (SPEC.md §17.8).
+model Membership {
+  id        String  @id @default(uuid()) @db.Uuid
+  libraryId String  @db.Uuid
+  studentId String  @db.Uuid
+  planId    String? @db.Uuid
+
+  /// Copied from the plan at issue time so a later plan rename cannot rewrite history.
+  planName String
+  pricePaid Decimal  @db.Decimal(12, 2)
+  startDate  DateTime @db.Timestamptz(6)
+  expiryDate DateTime @db.Timestamptz(6)
+  renewalDate DateTime? @db.Timestamptz(6)
+  status  MemberStatus  @default(ACTIVE)
+  paymentStatus PaymentStatus @default(PENDING)
+  notes String?
+  /// Membership that this one renews, when applicable.
+  previousId String?  @db.Uuid
+
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @db.Timestamptz(6)
+
+  library Library          @relation(fields: [libraryId], references: [id], onDelete: Cascade)
+  student Student          @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  plan    MembershipPlan?  @relation(fields: [planId], references: [id], onDelete: SetNull)
+  previous Membership?     @relation("MembershipRenewal", fields: [previousId], references: [id], onDelete: SetNull)
+  renewedBy  Membership[]   @relation("MembershipRenewal")
+  payments Payment[]
+
+  @@index([libraryId, status])
+  @@index([libraryId, expiryDate])
+  @@index([studentId])
+  @@map("memberships")
+}
+
+// -----------------------------------------------------------------------------
+// Bookings (SPEC.md §7)
+// -----------------------------------------------------------------------------
+
+model Booking {
+  id        String @id @default(uuid()) @db.Uuid
+  libraryId String @db.Uuid
+  studentId String @db.Uuid
+  seatId    String @db.Uuid
+
+  type BookingType   @default(HOURLY)
+  /// Always UTC. Display is rendered in the library's timezone (SPEC.md §17.13).
+  startDate DateTime  @db.Timestamptz(6)
+  endDate   DateTime  @db.Timestamptz(6)
+  /// Derived on write from the interval, so reports and the live table agree.
+  durationMinutes Int
+
+  grossAmount Decimal @default(0) @db.Decimal(12, 2)
+  discount    Decimal @default(0) @db.Decimal(12, 2)
+  /// Amount actually charged: grossAmount - discount.
+  amount      Decimal @default(0) @db.Decimal(12, 2)
+
+  status        BookingStatus @default(UPCOMING)
+  paymentStatus PaymentStatus @default(PENDING)
+  checkInAt  DateTime? @db.Timestamptz(6)
+  checkOutAt DateTime? @db.Timestamptz(6)
+  remarks    String?
+  createdById String? @db.Uuid
+
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @db.Timestamptz(6)
+
+  library Library @relation(fields: [libraryId], references: [id], onDelete: Cascade)
+  student Student @relation(fields: [studentId], references: [id], onDelete: Restrict)
+  seat    Seat    @relation(fields: [seatId], references: [id], onDelete: Restrict)
+  createdBy User? @relation("BookingCreator", fields: [createdById], references: [id], onDelete: SetNull)
+  payments Payment[]
+  invoices Invoice[]
+
+  /// The overlap guard is enforced in a transaction with a per-seat advisory lock
+  /// (SPEC.md §7, §17.1, §17.14) rather than an exclusion constraint, because a
+  /// constraint Prisma cannot see would be dropped by the next generated migration.
+  @@index([seatId, startDate, endDate])
+  @@index([libraryId, status])
+  @@index([libraryId, startDate])
+  @@index([studentId, startDate])
+  @@map("bookings")
+}
+
+// -----------------------------------------------------------------------------
+// Money (SPEC.md §10)
+// -----------------------------------------------------------------------------
+
+model Payment {
+  id        String  @id @default(uuid()) @db.Uuid
+  libraryId String  @db.Uuid
+  studentId    String?  @db.Uuid
+  bookingId    String?  @db.Uuid
+  membershipId String?  @db.Uuid
+  invoiceId    String?  @db.Uuid
+
+  amount Decimal @db.Decimal(12, 2)
+  method PaymentMethod @default(CASH)
+  status PaymentStatus @default(PAID)
+  /// Human receipt/reference number, unique per library.
+  referenceNumber String
+  /// The bank/UPI/gateway identifier supplied when money arrives. Distinct from
+  /// `referenceNumber`, which we mint: SPEC.md §10 lists both a Transaction ID and a
+  /// Booking/Membership Reference on every transaction.
+  transactionNumber String?
+  paidAt DateTime? @db.Timestamptz(6)
+  collectedById String? @db.Uuid
+  remarks String?
+  /// Gateway fields stay null for offline payments. The signature is only ever
+  /// used server-side for verification and is not returned by any endpoint.
+  razorpayOrderId     String? @unique
+  razorpayPaymentId   String?
+  razorpaySignature   String?
+
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @db.Timestamptz(6)
+
+  library    Library     @relation(fields: [libraryId], references: [id], onDelete: Cascade)
+  student    Student?    @relation(fields: [studentId], references: [id], onDelete: Restrict)
+  booking    Booking?    @relation(fields: [bookingId], references: [id], onDelete: Restrict)
+  membership Membership? @relation(fields: [membershipId], references: [id], onDelete: Restrict)
+  invoice    Invoice?    @relation(fields: [invoiceId], references: [id], onDelete: SetNull)
+  collectedBy User? @relation("PaymentCollector", fields: [collectedById], references: [id], onDelete: SetNull)
+  refunds    Refund[]
+
+  @@unique([libraryId, referenceNumber])
+  @@index([libraryId, paidAt])
+  @@index([libraryId, status])
+  @@map("payments")
+}
+
+model Refund {
+  id        String  @id @default(uuid()) @db.Uuid
+  libraryId String  @db.Uuid
+  paymentId String  @db.Uuid
+  amount    Decimal @db.Decimal(12, 2)
+  reason    String?
+  status    RefundStatus @default(PROCESSING)
+  processedById String? @db.Uuid
+  processedAt   DateTime? @db.Timestamptz(6)
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+
+  library Library @relation(fields: [libraryId], references: [id], onDelete: Cascade)
+  payment Payment @relation(fields: [paymentId], references: [id], onDelete: Restrict)
+  processedBy User? @relation("RefundProcessor", fields: [processedById], references: [id], onDelete: SetNull)
+
+  @@index([libraryId, createdAt])
+  @@map("refunds")
+}
+
+model Invoice {
+  id        String  @id @default(uuid()) @db.Uuid
+  libraryId String  @db.Uuid
+  number    String
+  studentId    String?  @db.Uuid
+  bookingId    String?  @db.Uuid
+  membershipId String?  @db.Uuid
+
+  subtotal  Decimal @default(0) @db.Decimal(12, 2)
+  taxAmount Decimal @default(0) @db.Decimal(12, 2)
+  total     Decimal @default(0) @db.Decimal(12, 2)
+  status    InvoiceStatus @default(ISSUED)
+  issuedAt DateTime @default(now()) @db.Timestamptz(6)
+  dueAt    DateTime? @db.Timestamptz(6)
+
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @db.Timestamptz(6)
+
+  library Library    @relation(fields: [libraryId], references: [id], onDelete: Cascade)
+  student Student?   @relation(fields: [studentId], references: [id], onDelete: Restrict)
+  booking Booking?   @relation(fields: [bookingId], references: [id], onDelete: Restrict)
+  payments Payment[]
+
+  @@unique([libraryId, number])
+  @@index([libraryId, status])
+  @@map("invoices")
+}
+
+// -----------------------------------------------------------------------------
+// Notifications & settings (SPEC.md §11, §14)
+// -----------------------------------------------------------------------------
+
+model Notification {
+  id        String  @id @default(uuid()) @db.Uuid
+  libraryId String  @db.Uuid
+  /// Null means "visible to everyone with access to this library".
+  userId    String? @db.Uuid
+  studentId String? @db.Uuid
+
+  type    NotificationType
+  title   String
+  message String
+  isRead  Boolean   @default(false)
+  readAt  DateTime? @db.Timestamptz(6)
+  /// Guards against a repeated sweep raising the same alert twice (§17.11).
+  dedupeKey String?
+  metadata Json?
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+
+  library Library @relation(fields: [libraryId], references: [id], onDelete: Cascade)
+  student Student? @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@unique([libraryId, dedupeKey])
+  @@index([libraryId, isRead, createdAt])
+  @@index([userId, isRead])
+  @@map("notifications")
+}
+
+/// One row per library. `libraryId` is unique, so this is a 1:1 extension of the
+/// libraries table rather than a key/value bag.
+model LibrarySetting {
+  id        String @id @default(uuid()) @db.Uuid
+  libraryId String @unique @db.Uuid
+
+  currency String @default("INR")
+  invoicePrefix String @default("INV")
+  /// Cool-down between one booking ending and the next starting on a seat.
+  bookingBufferMinutes Int @default(0)
+  /// Which duration modes the owner has switched on (§7).
+  allowHourly  Boolean @default(true)
+  allowDaily   Boolean @default(true)
+  allowWeekly  Boolean @default(true)
+  allowMonthly Boolean @default(true)
+  /// Owner-configurable alert toggles (§11 "Allow owners to configure alert preferences").
+  alertPreferences Json? @default("{}")
+
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @db.Timestamptz(6)
+
+  library Library @relation(fields: [libraryId], references: [id], onDelete: Cascade)
+
+  @@map("library_settings")
+}
