@@ -14,6 +14,7 @@ export type ErrorCode =
   | 'CONFLICT'
   | 'TOKEN_EXPIRED'
   | 'TENANT_MISMATCH'
+  | 'PLAN_EXPIRED'
   | 'RATE_LIMITED'
   | 'SERVICE_UNAVAILABLE'
   | 'INTERNAL_ERROR';

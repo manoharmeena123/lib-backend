@@ -23,15 +23,21 @@ const assignableKey = z.enum(assignableKeys as [PermissionKey, ...PermissionKey[
 /**
  * Add someone to the library's staff.
  *
- * The account may already exist (matched on email) or be created here. In the
- * create case the owner does not choose a password: one is generated and the account
- * is flagged `mustChangePassword`, so no staff password ever passes through an owner.
+ * The account may already exist (matched on email) or be created here. The owner may
+ * set the initial password for a new account; when omitted, one is generated and the
+ * account is flagged `mustChangePassword`. Existing accounts keep their own password
+ * unless a new one is supplied.
  */
 export const createEmployeeSchema = z.object({
   email: emailField,
   fullName: z.string().trim().min(2).max(120),
   phone: phoneField.optional(),
   designation: z.string().trim().max(80).optional(),
+  password: z
+    .string()
+    .min(8, 'Password must be at least 8 characters')
+    .max(128, 'Password must be at most 128 characters')
+    .optional(),
   /** Extra capabilities on top of the LIBRARY_EMPLOYEE role defaults. */
   permissions: z.array(assignableKey).max(64).optional(),
 });
@@ -41,6 +47,11 @@ export const updateEmployeeSchema = z
     fullName: z.string().trim().min(2).max(120).optional(),
     phone: phoneField.nullish(),
     designation: z.string().trim().max(80).nullish(),
+    password: z
+      .string()
+      .min(8, 'Password must be at least 8 characters')
+      .max(128, 'Password must be at most 128 characters')
+      .optional(),
     /** SUSPENDED blocks access without deleting the record or its history. */
     status: z.enum(employeeStatuses).optional(),
   })

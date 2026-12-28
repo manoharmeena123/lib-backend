@@ -17,6 +17,10 @@ const password = z
     message: 'Password must contain an uppercase letter, a lowercase letter and a digit',
   });
 
+/** Phone numbers are plain 10-digit mobile numbers — no country code or separators. */
+const PHONE_PATTERN = /^\d{10}$/;
+const PHONE_ERROR = 'Enter a valid 10-digit phone number';
+
 export const loginSchema = z.object({
   email: z.email().toLowerCase().trim(),
   password: z.string().min(1, 'Password is required').max(128),
@@ -28,7 +32,7 @@ export const registerSchema = z.object({
   phone: z
     .string()
     .trim()
-    .regex(/^\+?\d{7,15}$/, 'Enter a valid phone number')
+    .regex(PHONE_PATTERN, PHONE_ERROR)
     .optional(),
   password,
 });
@@ -43,4 +47,4 @@ export const emailField = z.email().toLowerCase().trim();
 export const phoneField = z
   .string()
   .trim()
-  .regex(/^\+?\d{7,15}$/, 'Enter a valid phone number');
+  .regex(PHONE_PATTERN, PHONE_ERROR);

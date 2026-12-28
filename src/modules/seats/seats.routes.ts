@@ -7,38 +7,17 @@ import { resolveTenant, resolveTenantOwnedBy } from '../../middleware/tenant.js'
 import { validate, pathParam } from '../../middleware/validate.js';
 import {
   availabilityQuery,
-  bulkSeatSchema,
-  categoryIdParams,
-  createCategorySchema,
-  createFloorSchema,
-  createSectionSchema,
-  createSeatSchema,
-  floorIdParams,
   listLayoutQuery,
-  sectionIdParams,
   seatIdParams,
-  updateCategorySchema,
-  updateFloorSchema,
-  updateSectionSchema,
+  setCapacitySchema,
   updateSeatSchema,
 } from './seats.schema.js';
 import type { ListLayoutQuery } from './seats.schema.js';
 import {
-  bulkCreateSeats,
-  createCategory,
-  createFloor,
-  createSection,
-  createSeat,
-  deleteCategory,
-  deleteFloor,
-  deleteSection,
-  deleteSeat,
   getLayout,
   seatAvailability,
   seatHistory,
-  updateCategory,
-  updateFloor,
-  updateSection,
+  setCapacity,
   updateSeat,
 } from './seats.service.js';
 
@@ -49,6 +28,9 @@ import {
  * inherits both the resolved tenant parameter and the authentication that
  * `libraryRouter` already performed. `seatRouter` owns /api/seats/:id, where the
  * parameter is a seat rather than a library.
+ *
+ * A library has one flat grid of seats numbered 1..capacity: the only layout
+ * control is its capacity. There are no floors, sections or categories.
  */
 
 // ---------------------------------------------------------------------------
@@ -67,116 +49,14 @@ librarySeatRouter.get(
   },
 );
 
-librarySeatRouter.post(
-  '/seats',
+/** Sets the sitting capacity; the server keeps seats numbered 1..capacity. */
+librarySeatRouter.put(
+  '/seats/capacity',
   resolveTenant(),
   requirePermission('seat.manage'),
-  validate({ body: createSeatSchema }),
+  validate({ body: setCapacitySchema }),
   async (req, res) => {
-    res.status(201).json({ seat: await createSeat(req, req.body) });
-  },
-);
-
-librarySeatRouter.post(
-  '/seats/bulk',
-  resolveTenant(),
-  requirePermission('seat.manage'),
-  validate({ body: bulkSeatSchema }),
-  async (req, res) => {
-    res.status(201).json(await bulkCreateSeats(req, req.body));
-  },
-);
-
-librarySeatRouter.post(
-  '/floors',
-  resolveTenant(),
-  requirePermission('seat.manage'),
-  validate({ body: createFloorSchema }),
-  async (req, res) => {
-    res.status(201).json({ floor: await createFloor(req, req.body) });
-  },
-);
-
-librarySeatRouter.patch(
-  '/floors/:floorId',
-  resolveTenant(),
-  requirePermission('seat.manage'),
-  validate({ params: floorIdParams, body: updateFloorSchema }),
-  async (req, res) => {
-    res.json({ floor: await updateFloor(req, pathParam(req, 'floorId'), req.body) });
-  },
-);
-
-librarySeatRouter.delete(
-  '/floors/:floorId',
-  resolveTenant(),
-  requirePermission('seat.manage'),
-  validate({ params: floorIdParams }),
-  async (req, res) => {
-    await deleteFloor(req, pathParam(req, 'floorId'));
-    res.status(204).send();
-  },
-);
-
-librarySeatRouter.post(
-  '/sections',
-  resolveTenant(),
-  requirePermission('seat.manage'),
-  validate({ body: createSectionSchema }),
-  async (req, res) => {
-    res.status(201).json({ section: await createSection(req, req.body) });
-  },
-);
-
-librarySeatRouter.patch(
-  '/sections/:sectionId',
-  resolveTenant(),
-  requirePermission('seat.manage'),
-  validate({ params: sectionIdParams, body: updateSectionSchema }),
-  async (req, res) => {
-    res.json({ section: await updateSection(req, pathParam(req, 'sectionId'), req.body) });
-  },
-);
-
-librarySeatRouter.delete(
-  '/sections/:sectionId',
-  resolveTenant(),
-  requirePermission('seat.manage'),
-  validate({ params: sectionIdParams }),
-  async (req, res) => {
-    await deleteSection(req, pathParam(req, 'sectionId'));
-    res.status(204).send();
-  },
-);
-
-librarySeatRouter.post(
-  '/seat-categories',
-  resolveTenant(),
-  requirePermission('seat.manage'),
-  validate({ body: createCategorySchema }),
-  async (req, res) => {
-    res.status(201).json({ category: await createCategory(req, req.body) });
-  },
-);
-
-librarySeatRouter.patch(
-  '/seat-categories/:categoryId',
-  resolveTenant(),
-  requirePermission('seat.manage'),
-  validate({ params: categoryIdParams, body: updateCategorySchema }),
-  async (req, res) => {
-    res.json({ category: await updateCategory(req, pathParam(req, 'categoryId'), req.body) });
-  },
-);
-
-librarySeatRouter.delete(
-  '/seat-categories/:categoryId',
-  resolveTenant(),
-  requirePermission('seat.manage'),
-  validate({ params: categoryIdParams }),
-  async (req, res) => {
-    await deleteCategory(req, pathParam(req, 'categoryId'));
-    res.status(204).send();
+    res.json(await setCapacity(req, req.body.capacity));
   },
 );
 
@@ -229,16 +109,5 @@ seatRouter.patch(
   validate({ params: seatIdParams, body: updateSeatSchema }),
   async (req, res) => {
     res.json({ seat: await updateSeat(req, pathParam(req, 'id'), req.body) });
-  },
-);
-
-seatRouter.delete(
-  '/:id',
-  seatTenant,
-  requirePermission('seat.manage'),
-  validate({ params: seatIdParams }),
-  async (req, res) => {
-    await deleteSeat(req, pathParam(req, 'id'));
-    res.status(204).send();
   },
 );

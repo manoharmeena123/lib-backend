@@ -3,7 +3,7 @@ import type { Request } from 'express';
 import { recordActivity } from '../../lib/audit.js';
 import { prisma } from '../../lib/prisma.js';
 import { activeLibrary } from '../../middleware/tenant.js';
-import { badRequest, notFound } from '../../utils/errors.js';
+import { notFound } from '../../utils/errors.js';
 import { getAlertPreferences, setAlertPreferences } from '../notifications/notifications.service.js';
 import type { ActivityQuery, UpdateSettingsInput } from './settings.schema.js';
 
@@ -17,9 +17,7 @@ import type { ActivityQuery, UpdateSettingsInput } from './settings.schema.js';
  * one owns a column.
  */
 
-const MODE_COLUMNS = ['allowHourly', 'allowDaily', 'allowWeekly', 'allowMonthly'] as const;
-
-const WRITABLE_COLUMNS = ['currency', 'invoicePrefix', 'bookingBufferMinutes', ...MODE_COLUMNS] as const;
+const WRITABLE_COLUMNS = ['currency', 'invoicePrefix', 'bookingBufferMinutes'] as const;
 
 type WritableColumn = (typeof WRITABLE_COLUMNS)[number];
 
@@ -28,10 +26,6 @@ interface SettingsPatch {
   currency?: string;
   invoicePrefix?: string;
   bookingBufferMinutes?: number;
-  allowHourly?: boolean;
-  allowDaily?: boolean;
-  allowWeekly?: boolean;
-  allowMonthly?: boolean;
 }
 
 /**
@@ -43,20 +37,12 @@ const DEFAULTS = {
   currency: 'INR',
   invoicePrefix: 'INV',
   bookingBufferMinutes: 0,
-  allowHourly: true,
-  allowDaily: true,
-  allowWeekly: true,
-  allowMonthly: true,
-} as const satisfies Record<WritableColumn, string | number | boolean>;
+} as const satisfies Record<WritableColumn, string | number>;
 
 const SETTINGS_SELECT = {
   currency: true,
   invoicePrefix: true,
   bookingBufferMinutes: true,
-  allowHourly: true,
-  allowDaily: true,
-  allowWeekly: true,
-  allowMonthly: true,
   updatedAt: true,
 } as const;
 
@@ -77,7 +63,6 @@ const LIBRARY_SELECT = {
   status: true,
   membershipRequired: true,
   expiryAlertDays: true,
-  totalFloors: true,
   totalSeats: true,
   registeredAt: true,
 } as const;
@@ -115,25 +100,11 @@ export async function updateSettings(req: Request, input: UpdateSettingsInput) {
   if (input.currency !== undefined) patch.currency = input.currency.toUpperCase();
   if (input.invoicePrefix !== undefined) patch.invoicePrefix = input.invoicePrefix.toUpperCase();
   if (input.bookingBufferMinutes !== undefined) patch.bookingBufferMinutes = input.bookingBufferMinutes;
-  if (input.allowHourly !== undefined) patch.allowHourly = input.allowHourly;
-  if (input.allowDaily !== undefined) patch.allowDaily = input.allowDaily;
-  if (input.allowWeekly !== undefined) patch.allowWeekly = input.allowWeekly;
-  if (input.allowMonthly !== undefined) patch.allowMonthly = input.allowMonthly;
 
   const existing = await prisma.librarySetting.findUnique({
     where: { libraryId },
     select: SETTINGS_SELECT,
   });
-
-  const effective = { ...DEFAULTS, ...(existing ?? {}), ...patch };
-
-  // Turning every duration mode off is a payload that saves cleanly and then makes the
-  // library unbookable, so it is rejected here rather than discovered at booking time.
-  // The check runs on the *effective* values, because switching one mode off in a
-  // library that already had the other three off does the same damage.
-  if (MODE_COLUMNS.every((column) => effective[column] === false)) {
-    throw badRequest('At least one booking mode must stay enabled');
-  }
 
   const settings =
     Object.keys(patch).length === 0

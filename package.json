@@ -20,7 +20,9 @@
     "prisma:studio": "prisma studio",
     "seed": "tsx prisma/seed.ts",
     "smoke": "node scripts/smoke-test.mjs",
-    "smoke:auth": "node scripts/auth-flow.mjs"
+    "smoke:auth": "node scripts/auth-flow.mjs",
+    "smoke:subs": "node scripts/subscription-flow.mjs",
+    "smoke:platform": "node scripts/platform-flow.mjs"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.10.1",

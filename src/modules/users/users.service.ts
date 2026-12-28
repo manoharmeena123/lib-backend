@@ -1,5 +1,6 @@
 import { recordActivity } from '../../lib/audit.js';
 import { prisma } from '../../lib/prisma.js';
+import { Prisma } from '../../generated/prisma/client.js';
 import { conflict, forbidden, notFound } from '../../utils/errors.js';
 import { hashPassword } from '../../utils/password.js';
 import type { AuthContext } from '../../types/auth.js';
@@ -24,38 +25,43 @@ export async function listUsers(query: ListUsers, auth: AuthContext) {
 
   const { page, limit, search, role, libraryId, isActive } = query;
 
-  const where = {
+  // Each filter is its own OR group; spreading them into one object would let a
+  // later `OR` key silently replace the earlier one (search ignored as soon as
+  // role or libraryId is present).
+  const filters: Prisma.UserWhereInput[] = [];
+
+  if (search) {
+    filters.push({
+      OR: [
+        { fullName: { contains: search, mode: 'insensitive' } },
+        { email: { contains: search, mode: 'insensitive' } },
+        { phone: { contains: search } },
+      ],
+    });
+  }
+
+  if (role) {
+    filters.push({
+      OR: [
+        { userRoles: { some: { role: { key: role } } } },
+        ...(role === 'LIBRARY_OWNER' ? [{ ownedLibraries: { some: { revokedAt: null } } }] : []),
+        ...(role === 'LIBRARY_EMPLOYEE' ? [{ employeeRecords: { some: { revokedAt: null } } }] : []),
+      ],
+    });
+  }
+
+  if (libraryId) {
+    filters.push({
+      OR: [
+        { ownedLibraries: { some: { libraryId, revokedAt: null } } },
+        { employeeRecords: { some: { libraryId, revokedAt: null } } },
+      ],
+    });
+  }
+
+  const where: Prisma.UserWhereInput = {
     ...(isActive === undefined ? {} : { isActive }),
-    ...(search
-      ? {
-          OR: [
-            { fullName: { contains: search, mode: 'insensitive' as const } },
-            { email: { contains: search, mode: 'insensitive' as const } },
-            { phone: { contains: search } },
-          ],
-        }
-      : {}),
-    ...(role
-      ? {
-          OR: [
-            { userRoles: { some: { role: { key: role } } } },
-            ...(role === 'LIBRARY_OWNER'
-              ? [{ ownedLibraries: { some: { revokedAt: null } } }]
-              : []),
-            ...(role === 'LIBRARY_EMPLOYEE'
-              ? [{ employeeRecords: { some: { revokedAt: null } } }]
-              : []),
-          ],
-        }
-      : {}),
-    ...(libraryId
-      ? {
-          OR: [
-            { ownedLibraries: { some: { libraryId, revokedAt: null } } },
-            { employeeRecords: { some: { libraryId, revokedAt: null } } },
-          ],
-        }
-      : {}),
+    ...(filters.length > 0 ? { AND: filters } : {}),
   };
 
   const [total, users] = await Promise.all([
@@ -235,9 +241,32 @@ export async function updateUser(
     throw conflict('You cannot deactivate your own account');
   }
 
+  const existing = await prisma.user.findUnique({
+    where: { id: userId },
+    select: { id: true, email: true, phone: true },
+  });
+  if (!existing) throw notFound('User not found');
+
+  if (input.email && input.email !== existing.email) {
+    const clash = await prisma.user.findFirst({
+      where: { email: input.email, NOT: { id: userId } },
+      select: { id: true },
+    });
+    if (clash) throw conflict('An account with this email already exists');
+  }
+
+  if (input.phone && input.phone !== existing.phone) {
+    const clash = await prisma.user.findFirst({
+      where: { phone: input.phone, NOT: { id: userId } },
+      select: { id: true },
+    });
+    if (clash) throw conflict('An account with this phone number already exists');
+  }
+
   const user = await prisma.user.update({
     where: { id: userId },
     data: {
+      email: input.email,
       fullName: input.fullName,
       phone: input.phone,
       isActive: input.isActive,
@@ -265,4 +294,95 @@ export async function updateUser(
   });
 
   return user;
+}
+
+/** Super admin resets an owner/staff password and signs out their sessions. */
+export async function changeUserPassword(
+  userId: string,
+  password: string,
+  req?: Parameters<typeof recordActivity>[0]['req'],
+) {
+  if (!req?.auth?.isSuperAdmin) throw forbidden('Super admin access required');
+
+  const existing = await prisma.user.findUnique({
+    where: { id: userId },
+    select: { id: true, email: true },
+  });
+  if (!existing) throw notFound('User not found');
+
+  const passwordHash = await hashPassword(password);
+
+  await prisma.$transaction([
+    prisma.user.update({
+      where: { id: userId },
+      data: { passwordHash, tokenVersion: { increment: 1 }, mustChangePassword: false },
+    }),
+    prisma.refreshToken.updateMany({
+      where: { userId, revokedAt: null },
+      data: { revokedAt: new Date() },
+    }),
+  ]);
+
+  await recordActivity({
+    action: 'USER_PASSWORD_RESET',
+    req,
+    entityType: 'user',
+    entityId: userId,
+    metadata: { email: existing.email },
+  });
+
+  return { changed: true };
+}
+
+/** Super admin permanently removes an unassigned (or fully revoked) account. */
+export async function deleteUser(
+  userId: string,
+  req?: Parameters<typeof recordActivity>[0]['req'],
+) {
+  if (!req?.auth?.isSuperAdmin) throw forbidden('Super admin access required');
+  if (userId === req.auth.userId) throw conflict('You cannot delete your own account');
+
+  const existing = await prisma.user.findUnique({
+    where: { id: userId },
+    select: {
+      id: true,
+      email: true,
+      fullName: true,
+      userRoles: { select: { role: { select: { key: true } } } },
+      ownedLibraries: { where: { revokedAt: null }, select: { id: true } },
+      employeeRecords: { where: { revokedAt: null }, select: { id: true } },
+    },
+  });
+  if (!existing) throw notFound('User not found');
+
+  if (existing.userRoles.some((grant) => grant.role.key === 'SUPER_ADMIN')) {
+    throw conflict('Super admin accounts cannot be deleted');
+  }
+  if (existing.ownedLibraries.length > 0) {
+    throw conflict(
+      `This user still owns ${existing.ownedLibraries.length} library/libraries — revoke ownership first`,
+    );
+  }
+  if (existing.employeeRecords.length > 0) {
+    throw conflict(
+      `This user still works in ${existing.employeeRecords.length} library/libraries — revoke access first`,
+    );
+  }
+
+  // Revoked owner/employee rows still restrict the user FK, so clear them first.
+  await prisma.$transaction([
+    prisma.libraryOwner.deleteMany({ where: { userId } }),
+    prisma.libraryEmployee.deleteMany({ where: { userId } }),
+    prisma.user.delete({ where: { id: userId } }),
+  ]);
+
+  await recordActivity({
+    action: 'USER_DELETE',
+    req,
+    entityType: 'user',
+    entityId: userId,
+    metadata: { email: existing.email, fullName: existing.fullName },
+  });
+
+  return { deleted: true };
 }

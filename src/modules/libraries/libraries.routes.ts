@@ -4,6 +4,11 @@ import { authenticate } from '../../middleware/auth.js';
 import { requirePermission } from '../../middleware/rbac.js';
 import { resolveTenant } from '../../middleware/tenant.js';
 import { validate, pathParam } from '../../middleware/validate.js';
+import { requestSubscriptionSchema } from '../platform/platform.schema.js';
+import {
+  getLibrarySubscription,
+  requestLibrarySubscription,
+} from '../platform/platform.service.js';
 import { librarySeatRouter } from '../seats/seats.routes.js';
 import {
   assignOwnerSchema,
@@ -124,9 +129,37 @@ libraryRouter.post(
   },
 );
 
+// ---------------------------------------------------------------------------
+// The library's platform plan — where the owner buys their monthly plan
+// ---------------------------------------------------------------------------
+
 /**
- * Nested layout endpoints (/seats, /floors, /sections, /seat-categories).
- *
+ * Reads stay open without an active plan (the page has to render so the owner can
+ * renew), and so does the request itself — that is how a locked library buys its
+ * way back in. Every other write in the app is refused until a plan is active.
+ */
+libraryRouter.get(
+  '/:id/subscription',
+  resolveTenant({ allowWithoutPlan: true }),
+  requirePermission('subscription.request'),
+  validate({ params: libraryIdParams }),
+  async (req, res) => {
+    res.json(await getLibrarySubscription(req));
+  },
+);
+
+libraryRouter.post(
+  '/:id/subscription/request',
+  resolveTenant({ allowWithoutPlan: true }),
+  requirePermission('subscription.request'),
+  validate({ params: libraryIdParams, body: requestSubscriptionSchema }),
+  async (req, res) => {
+    res.status(201).json({ subscription: await requestLibrarySubscription(req, req.body) });
+  },
+);
+
+/**
+ * Nested layout endpoints (/seats, /seats/capacity, /monthly-plans).
  * Registered last so it only sees paths the routes above did not handle, and
  * deliberately does not re-run `authenticate` — this router inherits it, along
  * with the resolved tenant, from the parent.

@@ -18,6 +18,7 @@ import {
 } from '../src/lib/permissions.js';
 import { prisma } from '../src/lib/prisma.js';
 import { logger } from '../src/lib/logger.js';
+import { addMonths } from '../src/lib/subscriptions.js';
 import { seedDemoData } from './seed-demo.js';
 
 const SUPER_ADMIN_EMAIL = process.env.SEED_SUPER_ADMIN_EMAIL ?? 'superadmin@library.local';
@@ -127,7 +128,7 @@ async function seedDemoTenant(roles: Map<string, { id: string; key: string }>) {
       code: 'TAV-0001',
       name: 'Tavis Central Library',
       description: 'Demo tenant created by the seed script.',
-      contactNumber: '919876543210',
+      contactNumber: '9876543210',
       email: 'hello@tavis.local',
       address: '22 Civil Lines',
       city: 'Jaipur',
@@ -135,8 +136,7 @@ async function seedDemoTenant(roles: Map<string, { id: string; key: string }>) {
       pincode: '302001',
       openingTime: '06:00',
       closingTime: '22:00',
-      totalFloors: 2,
-      totalSeats: 100,
+      totalSeats: 22,
       status: 'ACTIVE',
       timezone: 'Asia/Kolkata',
       membershipRequired: true,
@@ -204,12 +204,145 @@ async function seedDemoTenant(roles: Map<string, { id: string; key: string }>) {
   return { library, owner, employee };
 }
 
+/**
+ * Gives a library that sells nothing the two subscriptions the product launches with (§7).
+ *
+ * Plans now belong to the library as a whole (no categories), so a library without one
+ * has seats that cannot be sold at all. Libraries already carrying plans are left alone —
+ * an owner's own pricing is never overwritten.
+ */
+async function backfillPlans() {
+  const empty = await prisma.library.findMany({
+    where: { monthlyPlans: { none: {} } },
+    select: { id: true },
+  });
+
+  for (const library of empty) {
+    await prisma.monthlyPlan.createMany({
+      data: [
+        {
+          libraryId: library.id,
+          name: 'Half day',
+          description: '6 hours a day for the whole month',
+          dailyHours: 6,
+          price: '600.00',
+          durationMonths: 1,
+          isActive: true,
+        },
+        {
+          libraryId: library.id,
+          name: 'Full day',
+          description: 'The seat is reserved around the clock for the month',
+          dailyHours: 24,
+          price: '1500.00',
+          durationMonths: 1,
+          isActive: true,
+        },
+      ],
+    });
+  }
+
+  return empty.length;
+}
+
+/** Platform plans the super admin sells to library owners (idempotent on plan name). */
+async function seedPlatformPlans() {
+  const definitions = [
+    {
+      name: 'Monthly Starter',
+      description: 'Single-month plan for small libraries',
+      price: '999.00',
+      durationMonths: 1,
+      maxSeats: 50,
+    },
+    {
+      name: 'Monthly Growth',
+      description: 'Single-month plan for growing libraries',
+      price: '1999.00',
+      durationMonths: 1,
+      maxSeats: 200,
+    },
+    {
+      name: 'Yearly Pro',
+      description: 'Twelve months at a discount',
+      price: '19990.00',
+      durationMonths: 12,
+      maxSeats: 500,
+    },
+  ];
+
+  for (const plan of definitions) {
+    await prisma.platformPlan.upsert({
+      where: { name: plan.name },
+      update: {},
+      create: plan,
+    });
+  }
+
+  return definitions.length;
+}
+
+/**
+ * Every library must sit on an active plan to operate, so libraries that predate
+ * platform billing get a seeded active term instead of being locked out.
+ */
+async function backfillSubscriptions() {
+  const missing = await prisma.library.findMany({
+    where: { subscriptions: { none: {} } },
+    select: { id: true },
+  });
+
+  const now = new Date();
+  for (const library of missing) {
+    await prisma.librarySubscription.create({
+      data: {
+        libraryId: library.id,
+        planName: 'Founder Access',
+        pricePaid: '0.00',
+        durationMonths: 12,
+        status: 'ACTIVE',
+        startDate: now,
+        endDate: addMonths(now, 12),
+        paymentStatus: 'PAID',
+        activatedAt: now,
+        notes: 'Seeded active plan for pre-existing libraries',
+      },
+    });
+  }
+
+  return missing.length;
+}
+
+/** Keep each library's stated capacity in step with its flat seat rows (1..N). */
+async function syncCapacities() {
+  const libraries = await prisma.library.findMany({
+    select: { id: true, totalSeats: true, _count: { select: { seats: true } } },
+  });
+
+  let fixed = 0;
+  for (const library of libraries) {
+    if (library._count.seats > 0 && library.totalSeats !== library._count.seats) {
+      await prisma.library.update({
+        where: { id: library.id },
+        data: { totalSeats: library._count.seats },
+      });
+      fixed += 1;
+    }
+  }
+
+  return fixed;
+}
+
 async function main() {
   const permissionCount = await seedPermissions();
   const roles = await seedRoles();
   const superAdmin = await seedSuperAdmin(roles);
   const demo = await seedDemoTenant(roles);
   const operations = await seedDemoData(demo.library.id, demo.owner.id, demo.employee.id);
+  const backfilled = await backfillPlans();
+  const platformPlans = await seedPlatformPlans();
+  const subscriptions = await backfillSubscriptions();
+  const capacities = await syncCapacities();
 
   logger.info('Seed complete', {
     permissions: permissionCount,
@@ -220,6 +353,10 @@ async function main() {
     demoOwner: demo.owner.email,
     demoEmployee: demo.employee.email,
     demoData: operations.skipped ? 'already present' : operations,
+    librariesGivenPlans: backfilled,
+    platformPlans,
+    librariesGivenSubscription: subscriptions,
+    capacitiesSynced: capacities,
   });
 
   if (SUPER_ADMIN_PASSWORD === 'ChangeMe123' || DEMO_PASSWORD === 'ChangeMe123') {

@@ -245,7 +245,7 @@ export async function getStudent(req: Request, studentId: string) {
           type: true,
           amount: true,
           paymentStatus: true,
-          seat: { select: { code: true, floor: { select: { name: true } } } },
+          seat: { select: { code: true } },
         },
       },
       payments: {

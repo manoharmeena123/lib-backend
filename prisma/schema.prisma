@@ -72,6 +72,10 @@ enum SeatStatus {
 }
 
 /// Booking duration model (SPEC.md §7).
+///
+/// A seat is only ever sold as a monthly subscription now, so new rows are always
+/// MONTHLY. The other labels stay because historical rows carry them and dropping an
+/// enum value would mean rewriting that history.
 enum BookingType {
   HOURLY
   DAILY
@@ -106,6 +110,14 @@ enum PlanCycle {
 enum MemberStatus {
   ACTIVE
   EXPIRED
+  CANCELLED
+}
+
+/// Platform billing state. A library owner requests a plan (PENDING); the super admin
+/// activates it (ACTIVE). Expiry is derived from endDate, the same way memberships do it.
+enum LibrarySubscriptionStatus {
+  PENDING
+  ACTIVE
   CANCELLED
 }
 
@@ -152,6 +164,9 @@ enum NotificationType {
   STUDENT_REGISTERED
   BOOKING_CREATED
   BOOKING_CANCELLED
+  SUBSCRIPTION_REQUESTED
+  SUBSCRIPTION_EXPIRING
+  SUBSCRIPTION_EXPIRED
 }
 
 enum AuditAction {
@@ -163,6 +178,8 @@ enum AuditAction {
   USER_CREATE
   USER_UPDATE
   USER_DISABLE
+  USER_DELETE
+  USER_PASSWORD_RESET
   LIBRARY_CREATE
   LIBRARY_UPDATE
   LIBRARY_STATUS_CHANGE
@@ -172,6 +189,12 @@ enum AuditAction {
   EMPLOYEE_UPDATE
   EMPLOYEE_PERMISSION_CHANGE
   PERMISSION_CHANGE
+  SEAT_CAPACITY_CHANGE
+  PLATFORM_PLAN_CHANGE
+  PLATFORM_SETTING_CHANGE
+  SUBSCRIPTION_REQUEST
+  SUBSCRIPTION_ACTIVATE
+  SUBSCRIPTION_CANCEL
 }
 
 // -----------------------------------------------------------------------------
@@ -211,6 +234,8 @@ model User {
   createdBookings     Booking[]     @relation("BookingCreator")
   collectedPayments   Payment[]     @relation("PaymentCollector")
   processedRefunds    Refund[]      @relation("RefundProcessor")
+  requestedSubscriptions LibrarySubscription[] @relation("SubscriptionRequester")
+  activatedSubscriptions LibrarySubscription[] @relation("SubscriptionActivator")
 
   @@index([isActive])
   @@map("users")
@@ -313,7 +338,7 @@ model Library {
   openingTime String? @db.VarChar(5)
   closingTime String? @db.VarChar(5)
 
-  totalFloors Int @default(1)
+  /// Seat capacity. Seats are generated 1..totalSeats in increasing order.
   totalSeats  Int @default(0)
 
   status LibraryStatus @default(PENDING)
@@ -337,9 +362,7 @@ model Library {
 
   // Operational data (SPEC.md §14). Every table below carries libraryId and is
   // filtered by the tenant middleware; none of them trust a caller-supplied id.
-  floors          Floor[]
-  sections        Section[]
-  seatCategories  SeatCategory[]
+  monthlyPlans    MonthlyPlan[]
   seats           Seat[]
   students        Student[]
   membershipPlans MembershipPlan[]
@@ -349,6 +372,7 @@ model Library {
   refunds         Refund[]
   invoices        Invoice[]
   notifications   Notification[]
+  subscriptions   LibrarySubscription[]
   settings        LibrarySetting?
 
   @@index([status])
@@ -475,103 +499,57 @@ model ActivityLog {
 }
 
 // -----------------------------------------------------------------------------
-// Physical layout (SPEC.md §6): library -> floors -> sections -> seats
+// Physical layout: a flat row of seats numbered 1..capacity. There are no floors,
+// sections or categories — a plan is priced for the whole library.
 // -----------------------------------------------------------------------------
 
-model Floor {
-  id        String @id @default(uuid()) @db.Uuid
-  libraryId String @db.Uuid
-  /// Display name, e.g. "Ground", "Floor 1".
-  name      String
-  /// Ordering within the library; the number used in seat-code suggestions.
-  level     Int    @default(1)
+/// A monthly seat subscription on offer in a library (SPEC.md §7).
+///
+/// `dailyHours` is the access window the student gets every day of the month, so
+/// 6 means "6 hours a day for a month" and 24 means the seat is reserved around the
+/// clock. Price is a flat monthly amount in Decimal, never float (§17.12).
+model MonthlyPlan {
+  id         String @id @default(uuid()) @db.Uuid
+  libraryId  String @db.Uuid
 
-  createdAt DateTime @default(now()) @db.Timestamptz(6)
-  updatedAt DateTime @updatedAt @db.Timestamptz(6)
-
-  library  Library   @relation(fields: [libraryId], references: [id], onDelete: Cascade)
-  sections Section[]
-  seats    Seat[]
-
-  @@unique([libraryId, name])
-  @@index([libraryId, level])
-  @@map("floors")
-}
-
-model Section {
-  id        String  @id @default(uuid()) @db.Uuid
-  libraryId String  @db.Uuid
-  floorId   String  @db.Uuid
-  name      String
+  name       String
   description String?
+  dailyHours Int
+  price      Decimal @db.Decimal(12, 2)
+  /// How many months one purchase covers. The product ships one-month subscriptions.
+  durationMonths Int @default(1)
+  isActive   Boolean @default(true)
 
   createdAt DateTime @default(now()) @db.Timestamptz(6)
   updatedAt DateTime @updatedAt @db.Timestamptz(6)
 
-  library Library @relation(fields: [libraryId], references: [id], onDelete: Cascade)
-  floor   Floor   @relation(fields: [floorId], references: [id], onDelete: Cascade)
-  seats   Seat[]
+  library  Library      @relation(fields: [libraryId], references: [id], onDelete: Cascade)
+  bookings Booking[]
 
-  @@unique([libraryId, floorId, name])
-  @@index([libraryId])
-  @@map("sections")
-}
-
-/// Priced seat category (SPEC.md §B4–B5: configure categories, set hourly/daily/
-/// weekly/monthly pricing). Prices are Decimal, never float (SPEC.md §17.12).
-model SeatCategory {
-  id        String  @id @default(uuid()) @db.Uuid
-  libraryId String  @db.Uuid
-  name      String
-  description String?
-  /// Seats with no explicit category resolve to this one.
-  isDefault Boolean  @default(false)
-
-  hourlyRate  Decimal @default(0) @db.Decimal(12, 2)
-  dailyRate   Decimal @default(0) @db.Decimal(12, 2)
-  weeklyRate  Decimal @default(0) @db.Decimal(12, 2)
-  monthlyRate Decimal @default(0) @db.Decimal(12, 2)
-
-  createdAt DateTime @default(now()) @db.Timestamptz(6)
-  updatedAt DateTime @updatedAt @db.Timestamptz(6)
-
-  library Library @relation(fields: [libraryId], references: [id], onDelete: Cascade)
-  seats   Seat[]
-
-  @@unique([libraryId, name])
-  @@map("seat_categories")
+  @@index([libraryId, isActive])
+  @@map("monthly_plans")
 }
 
 model Seat {
   id        String  @id @default(uuid()) @db.Uuid
   libraryId String  @db.Uuid
-  floorId   String? @db.Uuid
-  sectionId String? @db.Uuid
-  categoryId String? @db.Uuid
 
-  /// Human label shown on the grid: A01, B12 (SPEC.md §6 naming example).
+  /// The seat number, "1" to capacity, shown on the grid.
   code    String
   status  SeatStatus @default(AVAILABLE)
   /// A disabled seat is excluded from availability counts without deleting it.
   isActive Boolean   @default(true)
   remarks  String?
-  /// Grid coordinates for the visual layout; null falls back to ordering by code.
-  posX Int?
-  posY Int?
 
   createdAt DateTime @default(now()) @db.Timestamptz(6)
   updatedAt DateTime @updatedAt @db.Timestamptz(6)
 
-  library Library       @relation(fields: [libraryId], references: [id], onDelete: Cascade)
-  floor   Floor?        @relation(fields: [floorId], references: [id], onDelete: SetNull)
-  section Section?      @relation(fields: [sectionId], references: [id], onDelete: SetNull)
-  category SeatCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  library  Library   @relation(fields: [libraryId], references: [id], onDelete: Cascade)
   bookings Booking[]
 
-  /// Codes are unique per library, not globally — two libraries both own "A01".
+  /// Seat numbers are unique per library.
   @@unique([libraryId, code])
   @@index([libraryId, status])
-  @@index([libraryId, floorId])
   @@map("seats")
 }
 
@@ -624,6 +602,8 @@ model MembershipPlan {
   /// Length in days, so renewal arithmetic never depends on the cycle label.
   durationDays Int
   price     Decimal @db.Decimal(12, 2)
+  /// Cap on the daily seat window a member may subscribe to; null means no cap.
+  dailyHours Int?
   description String?
   isActive  Boolean @default(true)
 
@@ -632,6 +612,7 @@ model MembershipPlan {
 
   library     Library      @relation(fields: [libraryId], references: [id], onDelete: Cascade)
   memberships Membership[]
+  bookings    Booking[]
 
   @@unique([libraryId, name])
   @@index([libraryId, isActive])
@@ -649,6 +630,9 @@ model Membership {
   /// Copied from the plan at issue time so a later plan rename cannot rewrite history.
   planName String
   pricePaid Decimal  @db.Decimal(12, 2)
+  /// Copied from the plan for the same reason: the cap that applied at issue time is
+  /// the one that stays in force for the life of the membership.
+  dailyHours Int?
   startDate  DateTime @db.Timestamptz(6)
   expiryDate DateTime @db.Timestamptz(6)
   renewalDate DateTime? @db.Timestamptz(6)
@@ -684,7 +668,15 @@ model Booking {
   studentId String @db.Uuid
   seatId    String @db.Uuid
 
-  type BookingType   @default(HOURLY)
+  type BookingType   @default(MONTHLY)
+  /// The subscription sold. Null only on historical rows booked before plans existed.
+  planId String?     @db.Uuid
+  /// A seat subscription sold on a membership plan instead of a monthly plan.
+  membershipPlanId String? @db.Uuid
+  /// Daily access window as minutes from local midnight, so a 09:00–15:00 pass is
+  /// 540–900. A 24-hour plan stores 0–1440. Null means the seat is held outright.
+  dailyStartMinutes Int?
+  dailyEndMinutes   Int?
   /// Always UTC. Display is rendered in the library's timezone (SPEC.md §17.13).
   startDate DateTime  @db.Timestamptz(6)
   endDate   DateTime  @db.Timestamptz(6)
@@ -709,6 +701,8 @@ model Booking {
   library Library @relation(fields: [libraryId], references: [id], onDelete: Cascade)
   student Student @relation(fields: [studentId], references: [id], onDelete: Restrict)
   seat    Seat    @relation(fields: [seatId], references: [id], onDelete: Restrict)
+  plan    MonthlyPlan? @relation(fields: [planId], references: [id], onDelete: Restrict)
+  membershipPlan MembershipPlan? @relation(fields: [membershipPlanId], references: [id], onDelete: Restrict)
   createdBy User? @relation("BookingCreator", fields: [createdById], references: [id], onDelete: SetNull)
   payments Payment[]
   invoices Invoice[]
@@ -720,6 +714,8 @@ model Booking {
   @@index([libraryId, status])
   @@index([libraryId, startDate])
   @@index([studentId, startDate])
+  @@index([planId])
+  @@index([membershipPlanId])
   @@map("bookings")
 }
 
@@ -857,11 +853,6 @@ model LibrarySetting {
   invoicePrefix String @default("INV")
   /// Cool-down between one booking ending and the next starting on a seat.
   bookingBufferMinutes Int @default(0)
-  /// Which duration modes the owner has switched on (§7).
-  allowHourly  Boolean @default(true)
-  allowDaily   Boolean @default(true)
-  allowWeekly  Boolean @default(true)
-  allowMonthly Boolean @default(true)
   /// Owner-configurable alert toggles (§11 "Allow owners to configure alert preferences").
   alertPreferences Json? @default("{}")
 
@@ -871,4 +862,79 @@ model LibrarySetting {
   library Library @relation(fields: [libraryId], references: [id], onDelete: Cascade)
 
   @@map("library_settings")
+}
+
+/// Platform-wide settings, owned by the super admin. A single row keyed `platform`
+/// so the platform keeps one configuration record while library controls stay in
+/// `library_settings`.
+model PlatformSetting {
+  id String @id @default("platform")
+  /// Days-before-expiry thresholds that drive the super admin's subscription alerts.
+  subscriptionExpiryAlertDays Int[] @default([7, 3, 2, 1])
+
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @db.Timestamptz(6)
+
+  @@map("platform_settings")
+}
+
+// -----------------------------------------------------------------------------
+// Platform billing: the super admin sells monthly plans to library owners, and a
+// library has to be on an active plan to operate on the platform.
+// -----------------------------------------------------------------------------
+
+/// A plan the super admin offers to library owners (one flat price for a term).
+model PlatformPlan {
+  id          String  @id @default(uuid()) @db.Uuid
+  name        String  @unique
+  description String?
+  price       Decimal @db.Decimal(12, 2)
+  durationMonths Int  @default(1)
+  /// Seat ceiling a library may configure on this plan; null means no ceiling.
+  maxSeats    Int?
+  isActive    Boolean @default(true)
+
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @db.Timestamptz(6)
+
+  subscriptions LibrarySubscription[]
+
+  @@map("platform_plans")
+}
+
+/// A library's purchase of a platform plan.
+///
+/// The owner requests one (PENDING); the super admin activates it, which stamps the
+/// start and end dates. Plan name, price and duration are copied at request time so a
+/// later edit to the plan cannot rewrite what was bought.
+model LibrarySubscription {
+  id        String @id @default(uuid()) @db.Uuid
+  libraryId String @db.Uuid
+  planId    String? @db.Uuid
+
+  planName       String
+  pricePaid      Decimal @db.Decimal(12, 2)
+  durationMonths Int
+  maxSeats       Int?
+  status         LibrarySubscriptionStatus @default(PENDING)
+  startDate      DateTime? @db.Timestamptz(6)
+  endDate        DateTime? @db.Timestamptz(6)
+  paymentStatus  PaymentStatus @default(PENDING)
+  notes          String?
+
+  requestedById String? @db.Uuid
+  activatedById String? @db.Uuid
+  activatedAt   DateTime? @db.Timestamptz(6)
+
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @db.Timestamptz(6)
+
+  library     Library      @relation(fields: [libraryId], references: [id], onDelete: Cascade)
+  plan        PlatformPlan? @relation(fields: [planId], references: [id], onDelete: SetNull)
+  requestedBy User?        @relation("SubscriptionRequester", fields: [requestedById], references: [id], onDelete: SetNull)
+  activatedBy User?        @relation("SubscriptionActivator", fields: [activatedById], references: [id], onDelete: SetNull)
+
+  @@index([libraryId, status])
+  @@index([status, endDate])
+  @@map("library_subscriptions")
 }

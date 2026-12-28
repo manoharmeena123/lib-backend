@@ -4,13 +4,21 @@ import { authenticate } from '../../middleware/auth.js';
 import { requirePermission } from '../../middleware/rbac.js';
 import { validate, pathParam } from '../../middleware/validate.js';
 import {
+  changePasswordSchema,
   createUserSchema,
   listUsersQuery,
   updateUserSchema,
   userIdParams,
 } from './users.schema.js';
-import type { ListUsersQuery } from './users.schema.js';
-import { createUser, getUser, listUsers, updateUser } from './users.service.js';
+import type { ChangePasswordInput, ListUsersQuery } from './users.schema.js';
+import {
+  changeUserPassword,
+  createUser,
+  deleteUser,
+  getUser,
+  listUsers,
+  updateUser,
+} from './users.service.js';
 
 /**
  * /api/users — platform account administration.
@@ -57,5 +65,24 @@ userRouter.patch(
   validate({ params: userIdParams, body: updateUserSchema }),
   async (req, res) => {
     res.json({ user: await updateUser(pathParam(req, 'id'), req.body, req) });
+  },
+);
+
+userRouter.patch(
+  '/:id/password',
+  requirePermission('platform.owner.assign'),
+  validate({ params: userIdParams, body: changePasswordSchema }),
+  async (req, res) => {
+    const body = req.body as ChangePasswordInput;
+    res.json(await changeUserPassword(pathParam(req, 'id'), body.password, req));
+  },
+);
+
+userRouter.delete(
+  '/:id',
+  requirePermission('platform.owner.assign'),
+  validate({ params: userIdParams }),
+  async (req, res) => {
+    res.json(await deleteUser(pathParam(req, 'id'), req));
   },
 );

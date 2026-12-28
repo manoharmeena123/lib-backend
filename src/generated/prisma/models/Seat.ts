@@ -20,34 +20,17 @@ export type SeatModel = runtime.Types.Result.DefaultSelection<Prisma.$SeatPayloa
 
 export type AggregateSeat = {
   _count: SeatCountAggregateOutputType | null
-  _avg: SeatAvgAggregateOutputType | null
-  _sum: SeatSumAggregateOutputType | null
   _min: SeatMinAggregateOutputType | null
   _max: SeatMaxAggregateOutputType | null
-}
-
-export type SeatAvgAggregateOutputType = {
-  posX: number | null
-  posY: number | null
-}
-
-export type SeatSumAggregateOutputType = {
-  posX: number | null
-  posY: number | null
 }
 
 export type SeatMinAggregateOutputType = {
   id: string | null
   libraryId: string | null
-  floorId: string | null
-  sectionId: string | null
-  categoryId: string | null
   code: string | null
   status: $Enums.SeatStatus | null
   isActive: boolean | null
   remarks: string | null
-  posX: number | null
-  posY: number | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -55,15 +38,10 @@ export type SeatMinAggregateOutputType = {
 export type SeatMaxAggregateOutputType = {
   id: string | null
   libraryId: string | null
-  floorId: string | null
-  sectionId: string | null
-  categoryId: string | null
   code: string | null
   status: $Enums.SeatStatus | null
   isActive: boolean | null
   remarks: string | null
-  posX: number | null
-  posY: number | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -71,43 +49,23 @@ export type SeatMaxAggregateOutputType = {
 export type SeatCountAggregateOutputType = {
   id: number
   libraryId: number
-  floorId: number
-  sectionId: number
-  categoryId: number
   code: number
   status: number
   isActive: number
   remarks: number
-  posX: number
-  posY: number
   createdAt: number
   updatedAt: number
   _all: number
 }
 
 
-export type SeatAvgAggregateInputType = {
-  posX?: true
-  posY?: true
-}
-
-export type SeatSumAggregateInputType = {
-  posX?: true
-  posY?: true
-}
-
 export type SeatMinAggregateInputType = {
   id?: true
   libraryId?: true
-  floorId?: true
-  sectionId?: true
-  categoryId?: true
   code?: true
   status?: true
   isActive?: true
   remarks?: true
-  posX?: true
-  posY?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -115,15 +73,10 @@ export type SeatMinAggregateInputType = {
 export type SeatMaxAggregateInputType = {
   id?: true
   libraryId?: true
-  floorId?: true
-  sectionId?: true
-  categoryId?: true
   code?: true
   status?: true
   isActive?: true
   remarks?: true
-  posX?: true
-  posY?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -131,15 +84,10 @@ export type SeatMaxAggregateInputType = {
 export type SeatCountAggregateInputType = {
   id?: true
   libraryId?: true
-  floorId?: true
-  sectionId?: true
-  categoryId?: true
   code?: true
   status?: true
   isActive?: true
   remarks?: true
-  posX?: true
-  posY?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -183,18 +131,6 @@ export type SeatAggregateArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
-   * Select which fields to average
-  **/
-  _avg?: SeatAvgAggregateInputType
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-   * 
-   * Select which fields to sum
-  **/
-  _sum?: SeatSumAggregateInputType
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-   * 
    * Select which fields to find the minimum value
   **/
   _min?: SeatMinAggregateInputType
@@ -225,8 +161,6 @@ export type SeatGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
   take?: number
   skip?: number
   _count?: SeatCountAggregateInputType | true
-  _avg?: SeatAvgAggregateInputType
-  _sum?: SeatSumAggregateInputType
   _min?: SeatMinAggregateInputType
   _max?: SeatMaxAggregateInputType
 }
@@ -234,20 +168,13 @@ export type SeatGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
 export type SeatGroupByOutputType = {
   id: string
   libraryId: string
-  floorId: string | null
-  sectionId: string | null
-  categoryId: string | null
   code: string
   status: $Enums.SeatStatus
   isActive: boolean
   remarks: string | null
-  posX: number | null
-  posY: number | null
   createdAt: Date
   updatedAt: Date
   _count: SeatCountAggregateOutputType | null
-  _avg: SeatAvgAggregateOutputType | null
-  _sum: SeatSumAggregateOutputType | null
   _min: SeatMinAggregateOutputType | null
   _max: SeatMaxAggregateOutputType | null
 }
@@ -273,42 +200,26 @@ export type SeatWhereInput = {
   NOT?: Prisma.SeatWhereInput | Prisma.SeatWhereInput[]
   id?: Prisma.UuidFilter<"Seat"> | string
   libraryId?: Prisma.UuidFilter<"Seat"> | string
-  floorId?: Prisma.UuidNullableFilter<"Seat"> | string | null
-  sectionId?: Prisma.UuidNullableFilter<"Seat"> | string | null
-  categoryId?: Prisma.UuidNullableFilter<"Seat"> | string | null
   code?: Prisma.StringFilter<"Seat"> | string
   status?: Prisma.EnumSeatStatusFilter<"Seat"> | $Enums.SeatStatus
   isActive?: Prisma.BoolFilter<"Seat"> | boolean
   remarks?: Prisma.StringNullableFilter<"Seat"> | string | null
-  posX?: Prisma.IntNullableFilter<"Seat"> | number | null
-  posY?: Prisma.IntNullableFilter<"Seat"> | number | null
   createdAt?: Prisma.DateTimeFilter<"Seat"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Seat"> | Date | string
   library?: Prisma.XOR<Prisma.LibraryScalarRelationFilter, Prisma.LibraryWhereInput>
-  floor?: Prisma.XOR<Prisma.FloorNullableScalarRelationFilter, Prisma.FloorWhereInput> | null
-  section?: Prisma.XOR<Prisma.SectionNullableScalarRelationFilter, Prisma.SectionWhereInput> | null
-  category?: Prisma.XOR<Prisma.SeatCategoryNullableScalarRelationFilter, Prisma.SeatCategoryWhereInput> | null
   bookings?: Prisma.BookingListRelationFilter
 }
 
 export type SeatOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   libraryId?: Prisma.SortOrder
-  floorId?: Prisma.SortOrderInput | Prisma.SortOrder
-  sectionId?: Prisma.SortOrderInput | Prisma.SortOrder
-  categoryId?: Prisma.SortOrderInput | Prisma.SortOrder
   code?: Prisma.SortOrder
   status?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   remarks?: Prisma.SortOrderInput | Prisma.SortOrder
-  posX?: Prisma.SortOrderInput | Prisma.SortOrder
-  posY?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   library?: Prisma.LibraryOrderByWithRelationInput
-  floor?: Prisma.FloorOrderByWithRelationInput
-  section?: Prisma.SectionOrderByWithRelationInput
-  category?: Prisma.SeatCategoryOrderByWithRelationInput
   bookings?: Prisma.BookingOrderByRelationAggregateInput
 }
 
@@ -319,43 +230,28 @@ export type SeatWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.SeatWhereInput[]
   NOT?: Prisma.SeatWhereInput | Prisma.SeatWhereInput[]
   libraryId?: Prisma.UuidFilter<"Seat"> | string
-  floorId?: Prisma.UuidNullableFilter<"Seat"> | string | null
-  sectionId?: Prisma.UuidNullableFilter<"Seat"> | string | null
-  categoryId?: Prisma.UuidNullableFilter<"Seat"> | string | null
   code?: Prisma.StringFilter<"Seat"> | string
   status?: Prisma.EnumSeatStatusFilter<"Seat"> | $Enums.SeatStatus
   isActive?: Prisma.BoolFilter<"Seat"> | boolean
   remarks?: Prisma.StringNullableFilter<"Seat"> | string | null
-  posX?: Prisma.IntNullableFilter<"Seat"> | number | null
-  posY?: Prisma.IntNullableFilter<"Seat"> | number | null
   createdAt?: Prisma.DateTimeFilter<"Seat"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Seat"> | Date | string
   library?: Prisma.XOR<Prisma.LibraryScalarRelationFilter, Prisma.LibraryWhereInput>
-  floor?: Prisma.XOR<Prisma.FloorNullableScalarRelationFilter, Prisma.FloorWhereInput> | null
-  section?: Prisma.XOR<Prisma.SectionNullableScalarRelationFilter, Prisma.SectionWhereInput> | null
-  category?: Prisma.XOR<Prisma.SeatCategoryNullableScalarRelationFilter, Prisma.SeatCategoryWhereInput> | null
   bookings?: Prisma.BookingListRelationFilter
 }, "id" | "libraryId_code">
 
 export type SeatOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   libraryId?: Prisma.SortOrder
-  floorId?: Prisma.SortOrderInput | Prisma.SortOrder
-  sectionId?: Prisma.SortOrderInput | Prisma.SortOrder
-  categoryId?: Prisma.SortOrderInput | Prisma.SortOrder
   code?: Prisma.SortOrder
   status?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   remarks?: Prisma.SortOrderInput | Prisma.SortOrder
-  posX?: Prisma.SortOrderInput | Prisma.SortOrder
-  posY?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.SeatCountOrderByAggregateInput
-  _avg?: Prisma.SeatAvgOrderByAggregateInput
   _max?: Prisma.SeatMaxOrderByAggregateInput
   _min?: Prisma.SeatMinOrderByAggregateInput
-  _sum?: Prisma.SeatSumOrderByAggregateInput
 }
 
 export type SeatScalarWhereWithAggregatesInput = {
@@ -364,15 +260,10 @@ export type SeatScalarWhereWithAggregatesInput = {
   NOT?: Prisma.SeatScalarWhereWithAggregatesInput | Prisma.SeatScalarWhereWithAggregatesInput[]
   id?: Prisma.UuidWithAggregatesFilter<"Seat"> | string
   libraryId?: Prisma.UuidWithAggregatesFilter<"Seat"> | string
-  floorId?: Prisma.UuidNullableWithAggregatesFilter<"Seat"> | string | null
-  sectionId?: Prisma.UuidNullableWithAggregatesFilter<"Seat"> | string | null
-  categoryId?: Prisma.UuidNullableWithAggregatesFilter<"Seat"> | string | null
   code?: Prisma.StringWithAggregatesFilter<"Seat"> | string
   status?: Prisma.EnumSeatStatusWithAggregatesFilter<"Seat"> | $Enums.SeatStatus
   isActive?: Prisma.BoolWithAggregatesFilter<"Seat"> | boolean
   remarks?: Prisma.StringNullableWithAggregatesFilter<"Seat"> | string | null
-  posX?: Prisma.IntNullableWithAggregatesFilter<"Seat"> | number | null
-  posY?: Prisma.IntNullableWithAggregatesFilter<"Seat"> | number | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Seat"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Seat"> | Date | string
 }
@@ -383,29 +274,19 @@ export type SeatCreateInput = {
   status?: $Enums.SeatStatus
   isActive?: boolean
   remarks?: string | null
-  posX?: number | null
-  posY?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   library: Prisma.LibraryCreateNestedOneWithoutSeatsInput
-  floor?: Prisma.FloorCreateNestedOneWithoutSeatsInput
-  section?: Prisma.SectionCreateNestedOneWithoutSeatsInput
-  category?: Prisma.SeatCategoryCreateNestedOneWithoutSeatsInput
   bookings?: Prisma.BookingCreateNestedManyWithoutSeatInput
 }
 
 export type SeatUncheckedCreateInput = {
   id?: string
   libraryId: string
-  floorId?: string | null
-  sectionId?: string | null
-  categoryId?: string | null
   code: string
   status?: $Enums.SeatStatus
   isActive?: boolean
   remarks?: string | null
-  posX?: number | null
-  posY?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutSeatInput
@@ -417,29 +298,19 @@ export type SeatUpdateInput = {
   status?: Prisma.EnumSeatStatusFieldUpdateOperationsInput | $Enums.SeatStatus
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  posX?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  posY?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   library?: Prisma.LibraryUpdateOneRequiredWithoutSeatsNestedInput
-  floor?: Prisma.FloorUpdateOneWithoutSeatsNestedInput
-  section?: Prisma.SectionUpdateOneWithoutSeatsNestedInput
-  category?: Prisma.SeatCategoryUpdateOneWithoutSeatsNestedInput
   bookings?: Prisma.BookingUpdateManyWithoutSeatNestedInput
 }
 
 export type SeatUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   libraryId?: Prisma.StringFieldUpdateOperationsInput | string
-  floorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   code?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumSeatStatusFieldUpdateOperationsInput | $Enums.SeatStatus
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  posX?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  posY?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   bookings?: Prisma.BookingUncheckedUpdateManyWithoutSeatNestedInput
@@ -448,15 +319,10 @@ export type SeatUncheckedUpdateInput = {
 export type SeatCreateManyInput = {
   id?: string
   libraryId: string
-  floorId?: string | null
-  sectionId?: string | null
-  categoryId?: string | null
   code: string
   status?: $Enums.SeatStatus
   isActive?: boolean
   remarks?: string | null
-  posX?: number | null
-  posY?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -467,8 +333,6 @@ export type SeatUpdateManyMutationInput = {
   status?: Prisma.EnumSeatStatusFieldUpdateOperationsInput | $Enums.SeatStatus
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  posX?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  posY?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -476,15 +340,10 @@ export type SeatUpdateManyMutationInput = {
 export type SeatUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   libraryId?: Prisma.StringFieldUpdateOperationsInput | string
-  floorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   code?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumSeatStatusFieldUpdateOperationsInput | $Enums.SeatStatus
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  posX?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  posY?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -507,36 +366,21 @@ export type SeatLibraryIdCodeCompoundUniqueInput = {
 export type SeatCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   libraryId?: Prisma.SortOrder
-  floorId?: Prisma.SortOrder
-  sectionId?: Prisma.SortOrder
-  categoryId?: Prisma.SortOrder
   code?: Prisma.SortOrder
   status?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   remarks?: Prisma.SortOrder
-  posX?: Prisma.SortOrder
-  posY?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-}
-
-export type SeatAvgOrderByAggregateInput = {
-  posX?: Prisma.SortOrder
-  posY?: Prisma.SortOrder
 }
 
 export type SeatMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   libraryId?: Prisma.SortOrder
-  floorId?: Prisma.SortOrder
-  sectionId?: Prisma.SortOrder
-  categoryId?: Prisma.SortOrder
   code?: Prisma.SortOrder
   status?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   remarks?: Prisma.SortOrder
-  posX?: Prisma.SortOrder
-  posY?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -544,22 +388,12 @@ export type SeatMaxOrderByAggregateInput = {
 export type SeatMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   libraryId?: Prisma.SortOrder
-  floorId?: Prisma.SortOrder
-  sectionId?: Prisma.SortOrder
-  categoryId?: Prisma.SortOrder
   code?: Prisma.SortOrder
   status?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   remarks?: Prisma.SortOrder
-  posX?: Prisma.SortOrder
-  posY?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-}
-
-export type SeatSumOrderByAggregateInput = {
-  posX?: Prisma.SortOrder
-  posY?: Prisma.SortOrder
 }
 
 export type SeatScalarRelationFilter = {
@@ -609,142 +443,8 @@ export type SeatUncheckedUpdateManyWithoutLibraryNestedInput = {
   deleteMany?: Prisma.SeatScalarWhereInput | Prisma.SeatScalarWhereInput[]
 }
 
-export type SeatCreateNestedManyWithoutFloorInput = {
-  create?: Prisma.XOR<Prisma.SeatCreateWithoutFloorInput, Prisma.SeatUncheckedCreateWithoutFloorInput> | Prisma.SeatCreateWithoutFloorInput[] | Prisma.SeatUncheckedCreateWithoutFloorInput[]
-  connectOrCreate?: Prisma.SeatCreateOrConnectWithoutFloorInput | Prisma.SeatCreateOrConnectWithoutFloorInput[]
-  createMany?: Prisma.SeatCreateManyFloorInputEnvelope
-  connect?: Prisma.SeatWhereUniqueInput | Prisma.SeatWhereUniqueInput[]
-}
-
-export type SeatUncheckedCreateNestedManyWithoutFloorInput = {
-  create?: Prisma.XOR<Prisma.SeatCreateWithoutFloorInput, Prisma.SeatUncheckedCreateWithoutFloorInput> | Prisma.SeatCreateWithoutFloorInput[] | Prisma.SeatUncheckedCreateWithoutFloorInput[]
-  connectOrCreate?: Prisma.SeatCreateOrConnectWithoutFloorInput | Prisma.SeatCreateOrConnectWithoutFloorInput[]
-  createMany?: Prisma.SeatCreateManyFloorInputEnvelope
-  connect?: Prisma.SeatWhereUniqueInput | Prisma.SeatWhereUniqueInput[]
-}
-
-export type SeatUpdateManyWithoutFloorNestedInput = {
-  create?: Prisma.XOR<Prisma.SeatCreateWithoutFloorInput, Prisma.SeatUncheckedCreateWithoutFloorInput> | Prisma.SeatCreateWithoutFloorInput[] | Prisma.SeatUncheckedCreateWithoutFloorInput[]
-  connectOrCreate?: Prisma.SeatCreateOrConnectWithoutFloorInput | Prisma.SeatCreateOrConnectWithoutFloorInput[]
-  upsert?: Prisma.SeatUpsertWithWhereUniqueWithoutFloorInput | Prisma.SeatUpsertWithWhereUniqueWithoutFloorInput[]
-  createMany?: Prisma.SeatCreateManyFloorInputEnvelope
-  set?: Prisma.SeatWhereUniqueInput | Prisma.SeatWhereUniqueInput[]
-  disconnect?: Prisma.SeatWhereUniqueInput | Prisma.SeatWhereUniqueInput[]
-  delete?: Prisma.SeatWhereUniqueInput | Prisma.SeatWhereUniqueInput[]
-  connect?: Prisma.SeatWhereUniqueInput | Prisma.SeatWhereUniqueInput[]
-  update?: Prisma.SeatUpdateWithWhereUniqueWithoutFloorInput | Prisma.SeatUpdateWithWhereUniqueWithoutFloorInput[]
-  updateMany?: Prisma.SeatUpdateManyWithWhereWithoutFloorInput | Prisma.SeatUpdateManyWithWhereWithoutFloorInput[]
-  deleteMany?: Prisma.SeatScalarWhereInput | Prisma.SeatScalarWhereInput[]
-}
-
-export type SeatUncheckedUpdateManyWithoutFloorNestedInput = {
-  create?: Prisma.XOR<Prisma.SeatCreateWithoutFloorInput, Prisma.SeatUncheckedCreateWithoutFloorInput> | Prisma.SeatCreateWithoutFloorInput[] | Prisma.SeatUncheckedCreateWithoutFloorInput[]
-  connectOrCreate?: Prisma.SeatCreateOrConnectWithoutFloorInput | Prisma.SeatCreateOrConnectWithoutFloorInput[]
-  upsert?: Prisma.SeatUpsertWithWhereUniqueWithoutFloorInput | Prisma.SeatUpsertWithWhereUniqueWithoutFloorInput[]
-  createMany?: Prisma.SeatCreateManyFloorInputEnvelope
-  set?: Prisma.SeatWhereUniqueInput | Prisma.SeatWhereUniqueInput[]
-  disconnect?: Prisma.SeatWhereUniqueInput | Prisma.SeatWhereUniqueInput[]
-  delete?: Prisma.SeatWhereUniqueInput | Prisma.SeatWhereUniqueInput[]
-  connect?: Prisma.SeatWhereUniqueInput | Prisma.SeatWhereUniqueInput[]
-  update?: Prisma.SeatUpdateWithWhereUniqueWithoutFloorInput | Prisma.SeatUpdateWithWhereUniqueWithoutFloorInput[]
-  updateMany?: Prisma.SeatUpdateManyWithWhereWithoutFloorInput | Prisma.SeatUpdateManyWithWhereWithoutFloorInput[]
-  deleteMany?: Prisma.SeatScalarWhereInput | Prisma.SeatScalarWhereInput[]
-}
-
-export type SeatCreateNestedManyWithoutSectionInput = {
-  create?: Prisma.XOR<Prisma.SeatCreateWithoutSectionInput, Prisma.SeatUncheckedCreateWithoutSectionInput> | Prisma.SeatCreateWithoutSectionInput[] | Prisma.SeatUncheckedCreateWithoutSectionInput[]
-  connectOrCreate?: Prisma.SeatCreateOrConnectWithoutSectionInput | Prisma.SeatCreateOrConnectWithoutSectionInput[]
-  createMany?: Prisma.SeatCreateManySectionInputEnvelope
-  connect?: Prisma.SeatWhereUniqueInput | Prisma.SeatWhereUniqueInput[]
-}
-
-export type SeatUncheckedCreateNestedManyWithoutSectionInput = {
-  create?: Prisma.XOR<Prisma.SeatCreateWithoutSectionInput, Prisma.SeatUncheckedCreateWithoutSectionInput> | Prisma.SeatCreateWithoutSectionInput[] | Prisma.SeatUncheckedCreateWithoutSectionInput[]
-  connectOrCreate?: Prisma.SeatCreateOrConnectWithoutSectionInput | Prisma.SeatCreateOrConnectWithoutSectionInput[]
-  createMany?: Prisma.SeatCreateManySectionInputEnvelope
-  connect?: Prisma.SeatWhereUniqueInput | Prisma.SeatWhereUniqueInput[]
-}
-
-export type SeatUpdateManyWithoutSectionNestedInput = {
-  create?: Prisma.XOR<Prisma.SeatCreateWithoutSectionInput, Prisma.SeatUncheckedCreateWithoutSectionInput> | Prisma.SeatCreateWithoutSectionInput[] | Prisma.SeatUncheckedCreateWithoutSectionInput[]
-  connectOrCreate?: Prisma.SeatCreateOrConnectWithoutSectionInput | Prisma.SeatCreateOrConnectWithoutSectionInput[]
-  upsert?: Prisma.SeatUpsertWithWhereUniqueWithoutSectionInput | Prisma.SeatUpsertWithWhereUniqueWithoutSectionInput[]
-  createMany?: Prisma.SeatCreateManySectionInputEnvelope
-  set?: Prisma.SeatWhereUniqueInput | Prisma.SeatWhereUniqueInput[]
-  disconnect?: Prisma.SeatWhereUniqueInput | Prisma.SeatWhereUniqueInput[]
-  delete?: Prisma.SeatWhereUniqueInput | Prisma.SeatWhereUniqueInput[]
-  connect?: Prisma.SeatWhereUniqueInput | Prisma.SeatWhereUniqueInput[]
-  update?: Prisma.SeatUpdateWithWhereUniqueWithoutSectionInput | Prisma.SeatUpdateWithWhereUniqueWithoutSectionInput[]
-  updateMany?: Prisma.SeatUpdateManyWithWhereWithoutSectionInput | Prisma.SeatUpdateManyWithWhereWithoutSectionInput[]
-  deleteMany?: Prisma.SeatScalarWhereInput | Prisma.SeatScalarWhereInput[]
-}
-
-export type SeatUncheckedUpdateManyWithoutSectionNestedInput = {
-  create?: Prisma.XOR<Prisma.SeatCreateWithoutSectionInput, Prisma.SeatUncheckedCreateWithoutSectionInput> | Prisma.SeatCreateWithoutSectionInput[] | Prisma.SeatUncheckedCreateWithoutSectionInput[]
-  connectOrCreate?: Prisma.SeatCreateOrConnectWithoutSectionInput | Prisma.SeatCreateOrConnectWithoutSectionInput[]
-  upsert?: Prisma.SeatUpsertWithWhereUniqueWithoutSectionInput | Prisma.SeatUpsertWithWhereUniqueWithoutSectionInput[]
-  createMany?: Prisma.SeatCreateManySectionInputEnvelope
-  set?: Prisma.SeatWhereUniqueInput | Prisma.SeatWhereUniqueInput[]
-  disconnect?: Prisma.SeatWhereUniqueInput | Prisma.SeatWhereUniqueInput[]
-  delete?: Prisma.SeatWhereUniqueInput | Prisma.SeatWhereUniqueInput[]
-  connect?: Prisma.SeatWhereUniqueInput | Prisma.SeatWhereUniqueInput[]
-  update?: Prisma.SeatUpdateWithWhereUniqueWithoutSectionInput | Prisma.SeatUpdateWithWhereUniqueWithoutSectionInput[]
-  updateMany?: Prisma.SeatUpdateManyWithWhereWithoutSectionInput | Prisma.SeatUpdateManyWithWhereWithoutSectionInput[]
-  deleteMany?: Prisma.SeatScalarWhereInput | Prisma.SeatScalarWhereInput[]
-}
-
-export type SeatCreateNestedManyWithoutCategoryInput = {
-  create?: Prisma.XOR<Prisma.SeatCreateWithoutCategoryInput, Prisma.SeatUncheckedCreateWithoutCategoryInput> | Prisma.SeatCreateWithoutCategoryInput[] | Prisma.SeatUncheckedCreateWithoutCategoryInput[]
-  connectOrCreate?: Prisma.SeatCreateOrConnectWithoutCategoryInput | Prisma.SeatCreateOrConnectWithoutCategoryInput[]
-  createMany?: Prisma.SeatCreateManyCategoryInputEnvelope
-  connect?: Prisma.SeatWhereUniqueInput | Prisma.SeatWhereUniqueInput[]
-}
-
-export type SeatUncheckedCreateNestedManyWithoutCategoryInput = {
-  create?: Prisma.XOR<Prisma.SeatCreateWithoutCategoryInput, Prisma.SeatUncheckedCreateWithoutCategoryInput> | Prisma.SeatCreateWithoutCategoryInput[] | Prisma.SeatUncheckedCreateWithoutCategoryInput[]
-  connectOrCreate?: Prisma.SeatCreateOrConnectWithoutCategoryInput | Prisma.SeatCreateOrConnectWithoutCategoryInput[]
-  createMany?: Prisma.SeatCreateManyCategoryInputEnvelope
-  connect?: Prisma.SeatWhereUniqueInput | Prisma.SeatWhereUniqueInput[]
-}
-
-export type SeatUpdateManyWithoutCategoryNestedInput = {
-  create?: Prisma.XOR<Prisma.SeatCreateWithoutCategoryInput, Prisma.SeatUncheckedCreateWithoutCategoryInput> | Prisma.SeatCreateWithoutCategoryInput[] | Prisma.SeatUncheckedCreateWithoutCategoryInput[]
-  connectOrCreate?: Prisma.SeatCreateOrConnectWithoutCategoryInput | Prisma.SeatCreateOrConnectWithoutCategoryInput[]
-  upsert?: Prisma.SeatUpsertWithWhereUniqueWithoutCategoryInput | Prisma.SeatUpsertWithWhereUniqueWithoutCategoryInput[]
-  createMany?: Prisma.SeatCreateManyCategoryInputEnvelope
-  set?: Prisma.SeatWhereUniqueInput | Prisma.SeatWhereUniqueInput[]
-  disconnect?: Prisma.SeatWhereUniqueInput | Prisma.SeatWhereUniqueInput[]
-  delete?: Prisma.SeatWhereUniqueInput | Prisma.SeatWhereUniqueInput[]
-  connect?: Prisma.SeatWhereUniqueInput | Prisma.SeatWhereUniqueInput[]
-  update?: Prisma.SeatUpdateWithWhereUniqueWithoutCategoryInput | Prisma.SeatUpdateWithWhereUniqueWithoutCategoryInput[]
-  updateMany?: Prisma.SeatUpdateManyWithWhereWithoutCategoryInput | Prisma.SeatUpdateManyWithWhereWithoutCategoryInput[]
-  deleteMany?: Prisma.SeatScalarWhereInput | Prisma.SeatScalarWhereInput[]
-}
-
-export type SeatUncheckedUpdateManyWithoutCategoryNestedInput = {
-  create?: Prisma.XOR<Prisma.SeatCreateWithoutCategoryInput, Prisma.SeatUncheckedCreateWithoutCategoryInput> | Prisma.SeatCreateWithoutCategoryInput[] | Prisma.SeatUncheckedCreateWithoutCategoryInput[]
-  connectOrCreate?: Prisma.SeatCreateOrConnectWithoutCategoryInput | Prisma.SeatCreateOrConnectWithoutCategoryInput[]
-  upsert?: Prisma.SeatUpsertWithWhereUniqueWithoutCategoryInput | Prisma.SeatUpsertWithWhereUniqueWithoutCategoryInput[]
-  createMany?: Prisma.SeatCreateManyCategoryInputEnvelope
-  set?: Prisma.SeatWhereUniqueInput | Prisma.SeatWhereUniqueInput[]
-  disconnect?: Prisma.SeatWhereUniqueInput | Prisma.SeatWhereUniqueInput[]
-  delete?: Prisma.SeatWhereUniqueInput | Prisma.SeatWhereUniqueInput[]
-  connect?: Prisma.SeatWhereUniqueInput | Prisma.SeatWhereUniqueInput[]
-  update?: Prisma.SeatUpdateWithWhereUniqueWithoutCategoryInput | Prisma.SeatUpdateWithWhereUniqueWithoutCategoryInput[]
-  updateMany?: Prisma.SeatUpdateManyWithWhereWithoutCategoryInput | Prisma.SeatUpdateManyWithWhereWithoutCategoryInput[]
-  deleteMany?: Prisma.SeatScalarWhereInput | Prisma.SeatScalarWhereInput[]
-}
-
 export type EnumSeatStatusFieldUpdateOperationsInput = {
   set?: $Enums.SeatStatus
-}
-
-export type NullableIntFieldUpdateOperationsInput = {
-  set?: number | null
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
 }
 
 export type SeatCreateNestedOneWithoutBookingsInput = {
@@ -767,27 +467,17 @@ export type SeatCreateWithoutLibraryInput = {
   status?: $Enums.SeatStatus
   isActive?: boolean
   remarks?: string | null
-  posX?: number | null
-  posY?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  floor?: Prisma.FloorCreateNestedOneWithoutSeatsInput
-  section?: Prisma.SectionCreateNestedOneWithoutSeatsInput
-  category?: Prisma.SeatCategoryCreateNestedOneWithoutSeatsInput
   bookings?: Prisma.BookingCreateNestedManyWithoutSeatInput
 }
 
 export type SeatUncheckedCreateWithoutLibraryInput = {
   id?: string
-  floorId?: string | null
-  sectionId?: string | null
-  categoryId?: string | null
   code: string
   status?: $Enums.SeatStatus
   isActive?: boolean
   remarks?: string | null
-  posX?: number | null
-  posY?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutSeatInput
@@ -825,191 +515,12 @@ export type SeatScalarWhereInput = {
   NOT?: Prisma.SeatScalarWhereInput | Prisma.SeatScalarWhereInput[]
   id?: Prisma.UuidFilter<"Seat"> | string
   libraryId?: Prisma.UuidFilter<"Seat"> | string
-  floorId?: Prisma.UuidNullableFilter<"Seat"> | string | null
-  sectionId?: Prisma.UuidNullableFilter<"Seat"> | string | null
-  categoryId?: Prisma.UuidNullableFilter<"Seat"> | string | null
   code?: Prisma.StringFilter<"Seat"> | string
   status?: Prisma.EnumSeatStatusFilter<"Seat"> | $Enums.SeatStatus
   isActive?: Prisma.BoolFilter<"Seat"> | boolean
   remarks?: Prisma.StringNullableFilter<"Seat"> | string | null
-  posX?: Prisma.IntNullableFilter<"Seat"> | number | null
-  posY?: Prisma.IntNullableFilter<"Seat"> | number | null
   createdAt?: Prisma.DateTimeFilter<"Seat"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Seat"> | Date | string
-}
-
-export type SeatCreateWithoutFloorInput = {
-  id?: string
-  code: string
-  status?: $Enums.SeatStatus
-  isActive?: boolean
-  remarks?: string | null
-  posX?: number | null
-  posY?: number | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  library: Prisma.LibraryCreateNestedOneWithoutSeatsInput
-  section?: Prisma.SectionCreateNestedOneWithoutSeatsInput
-  category?: Prisma.SeatCategoryCreateNestedOneWithoutSeatsInput
-  bookings?: Prisma.BookingCreateNestedManyWithoutSeatInput
-}
-
-export type SeatUncheckedCreateWithoutFloorInput = {
-  id?: string
-  libraryId: string
-  sectionId?: string | null
-  categoryId?: string | null
-  code: string
-  status?: $Enums.SeatStatus
-  isActive?: boolean
-  remarks?: string | null
-  posX?: number | null
-  posY?: number | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutSeatInput
-}
-
-export type SeatCreateOrConnectWithoutFloorInput = {
-  where: Prisma.SeatWhereUniqueInput
-  create: Prisma.XOR<Prisma.SeatCreateWithoutFloorInput, Prisma.SeatUncheckedCreateWithoutFloorInput>
-}
-
-export type SeatCreateManyFloorInputEnvelope = {
-  data: Prisma.SeatCreateManyFloorInput | Prisma.SeatCreateManyFloorInput[]
-  skipDuplicates?: boolean
-}
-
-export type SeatUpsertWithWhereUniqueWithoutFloorInput = {
-  where: Prisma.SeatWhereUniqueInput
-  update: Prisma.XOR<Prisma.SeatUpdateWithoutFloorInput, Prisma.SeatUncheckedUpdateWithoutFloorInput>
-  create: Prisma.XOR<Prisma.SeatCreateWithoutFloorInput, Prisma.SeatUncheckedCreateWithoutFloorInput>
-}
-
-export type SeatUpdateWithWhereUniqueWithoutFloorInput = {
-  where: Prisma.SeatWhereUniqueInput
-  data: Prisma.XOR<Prisma.SeatUpdateWithoutFloorInput, Prisma.SeatUncheckedUpdateWithoutFloorInput>
-}
-
-export type SeatUpdateManyWithWhereWithoutFloorInput = {
-  where: Prisma.SeatScalarWhereInput
-  data: Prisma.XOR<Prisma.SeatUpdateManyMutationInput, Prisma.SeatUncheckedUpdateManyWithoutFloorInput>
-}
-
-export type SeatCreateWithoutSectionInput = {
-  id?: string
-  code: string
-  status?: $Enums.SeatStatus
-  isActive?: boolean
-  remarks?: string | null
-  posX?: number | null
-  posY?: number | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  library: Prisma.LibraryCreateNestedOneWithoutSeatsInput
-  floor?: Prisma.FloorCreateNestedOneWithoutSeatsInput
-  category?: Prisma.SeatCategoryCreateNestedOneWithoutSeatsInput
-  bookings?: Prisma.BookingCreateNestedManyWithoutSeatInput
-}
-
-export type SeatUncheckedCreateWithoutSectionInput = {
-  id?: string
-  libraryId: string
-  floorId?: string | null
-  categoryId?: string | null
-  code: string
-  status?: $Enums.SeatStatus
-  isActive?: boolean
-  remarks?: string | null
-  posX?: number | null
-  posY?: number | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutSeatInput
-}
-
-export type SeatCreateOrConnectWithoutSectionInput = {
-  where: Prisma.SeatWhereUniqueInput
-  create: Prisma.XOR<Prisma.SeatCreateWithoutSectionInput, Prisma.SeatUncheckedCreateWithoutSectionInput>
-}
-
-export type SeatCreateManySectionInputEnvelope = {
-  data: Prisma.SeatCreateManySectionInput | Prisma.SeatCreateManySectionInput[]
-  skipDuplicates?: boolean
-}
-
-export type SeatUpsertWithWhereUniqueWithoutSectionInput = {
-  where: Prisma.SeatWhereUniqueInput
-  update: Prisma.XOR<Prisma.SeatUpdateWithoutSectionInput, Prisma.SeatUncheckedUpdateWithoutSectionInput>
-  create: Prisma.XOR<Prisma.SeatCreateWithoutSectionInput, Prisma.SeatUncheckedCreateWithoutSectionInput>
-}
-
-export type SeatUpdateWithWhereUniqueWithoutSectionInput = {
-  where: Prisma.SeatWhereUniqueInput
-  data: Prisma.XOR<Prisma.SeatUpdateWithoutSectionInput, Prisma.SeatUncheckedUpdateWithoutSectionInput>
-}
-
-export type SeatUpdateManyWithWhereWithoutSectionInput = {
-  where: Prisma.SeatScalarWhereInput
-  data: Prisma.XOR<Prisma.SeatUpdateManyMutationInput, Prisma.SeatUncheckedUpdateManyWithoutSectionInput>
-}
-
-export type SeatCreateWithoutCategoryInput = {
-  id?: string
-  code: string
-  status?: $Enums.SeatStatus
-  isActive?: boolean
-  remarks?: string | null
-  posX?: number | null
-  posY?: number | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  library: Prisma.LibraryCreateNestedOneWithoutSeatsInput
-  floor?: Prisma.FloorCreateNestedOneWithoutSeatsInput
-  section?: Prisma.SectionCreateNestedOneWithoutSeatsInput
-  bookings?: Prisma.BookingCreateNestedManyWithoutSeatInput
-}
-
-export type SeatUncheckedCreateWithoutCategoryInput = {
-  id?: string
-  libraryId: string
-  floorId?: string | null
-  sectionId?: string | null
-  code: string
-  status?: $Enums.SeatStatus
-  isActive?: boolean
-  remarks?: string | null
-  posX?: number | null
-  posY?: number | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutSeatInput
-}
-
-export type SeatCreateOrConnectWithoutCategoryInput = {
-  where: Prisma.SeatWhereUniqueInput
-  create: Prisma.XOR<Prisma.SeatCreateWithoutCategoryInput, Prisma.SeatUncheckedCreateWithoutCategoryInput>
-}
-
-export type SeatCreateManyCategoryInputEnvelope = {
-  data: Prisma.SeatCreateManyCategoryInput | Prisma.SeatCreateManyCategoryInput[]
-  skipDuplicates?: boolean
-}
-
-export type SeatUpsertWithWhereUniqueWithoutCategoryInput = {
-  where: Prisma.SeatWhereUniqueInput
-  update: Prisma.XOR<Prisma.SeatUpdateWithoutCategoryInput, Prisma.SeatUncheckedUpdateWithoutCategoryInput>
-  create: Prisma.XOR<Prisma.SeatCreateWithoutCategoryInput, Prisma.SeatUncheckedCreateWithoutCategoryInput>
-}
-
-export type SeatUpdateWithWhereUniqueWithoutCategoryInput = {
-  where: Prisma.SeatWhereUniqueInput
-  data: Prisma.XOR<Prisma.SeatUpdateWithoutCategoryInput, Prisma.SeatUncheckedUpdateWithoutCategoryInput>
-}
-
-export type SeatUpdateManyWithWhereWithoutCategoryInput = {
-  where: Prisma.SeatScalarWhereInput
-  data: Prisma.XOR<Prisma.SeatUpdateManyMutationInput, Prisma.SeatUncheckedUpdateManyWithoutCategoryInput>
 }
 
 export type SeatCreateWithoutBookingsInput = {
@@ -1018,28 +529,18 @@ export type SeatCreateWithoutBookingsInput = {
   status?: $Enums.SeatStatus
   isActive?: boolean
   remarks?: string | null
-  posX?: number | null
-  posY?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   library: Prisma.LibraryCreateNestedOneWithoutSeatsInput
-  floor?: Prisma.FloorCreateNestedOneWithoutSeatsInput
-  section?: Prisma.SectionCreateNestedOneWithoutSeatsInput
-  category?: Prisma.SeatCategoryCreateNestedOneWithoutSeatsInput
 }
 
 export type SeatUncheckedCreateWithoutBookingsInput = {
   id?: string
   libraryId: string
-  floorId?: string | null
-  sectionId?: string | null
-  categoryId?: string | null
   code: string
   status?: $Enums.SeatStatus
   isActive?: boolean
   remarks?: string | null
-  posX?: number | null
-  posY?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1066,43 +567,28 @@ export type SeatUpdateWithoutBookingsInput = {
   status?: Prisma.EnumSeatStatusFieldUpdateOperationsInput | $Enums.SeatStatus
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  posX?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  posY?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   library?: Prisma.LibraryUpdateOneRequiredWithoutSeatsNestedInput
-  floor?: Prisma.FloorUpdateOneWithoutSeatsNestedInput
-  section?: Prisma.SectionUpdateOneWithoutSeatsNestedInput
-  category?: Prisma.SeatCategoryUpdateOneWithoutSeatsNestedInput
 }
 
 export type SeatUncheckedUpdateWithoutBookingsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   libraryId?: Prisma.StringFieldUpdateOperationsInput | string
-  floorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   code?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumSeatStatusFieldUpdateOperationsInput | $Enums.SeatStatus
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  posX?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  posY?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type SeatCreateManyLibraryInput = {
   id?: string
-  floorId?: string | null
-  sectionId?: string | null
-  categoryId?: string | null
   code: string
   status?: $Enums.SeatStatus
   isActive?: boolean
   remarks?: string | null
-  posX?: number | null
-  posY?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1113,27 +599,17 @@ export type SeatUpdateWithoutLibraryInput = {
   status?: Prisma.EnumSeatStatusFieldUpdateOperationsInput | $Enums.SeatStatus
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  posX?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  posY?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  floor?: Prisma.FloorUpdateOneWithoutSeatsNestedInput
-  section?: Prisma.SectionUpdateOneWithoutSeatsNestedInput
-  category?: Prisma.SeatCategoryUpdateOneWithoutSeatsNestedInput
   bookings?: Prisma.BookingUpdateManyWithoutSeatNestedInput
 }
 
 export type SeatUncheckedUpdateWithoutLibraryInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  floorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   code?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumSeatStatusFieldUpdateOperationsInput | $Enums.SeatStatus
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  posX?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  posY?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   bookings?: Prisma.BookingUncheckedUpdateManyWithoutSeatNestedInput
@@ -1141,201 +617,10 @@ export type SeatUncheckedUpdateWithoutLibraryInput = {
 
 export type SeatUncheckedUpdateManyWithoutLibraryInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  floorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   code?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumSeatStatusFieldUpdateOperationsInput | $Enums.SeatStatus
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  posX?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  posY?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
-export type SeatCreateManyFloorInput = {
-  id?: string
-  libraryId: string
-  sectionId?: string | null
-  categoryId?: string | null
-  code: string
-  status?: $Enums.SeatStatus
-  isActive?: boolean
-  remarks?: string | null
-  posX?: number | null
-  posY?: number | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-}
-
-export type SeatUpdateWithoutFloorInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  code?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumSeatStatusFieldUpdateOperationsInput | $Enums.SeatStatus
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  posX?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  posY?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  library?: Prisma.LibraryUpdateOneRequiredWithoutSeatsNestedInput
-  section?: Prisma.SectionUpdateOneWithoutSeatsNestedInput
-  category?: Prisma.SeatCategoryUpdateOneWithoutSeatsNestedInput
-  bookings?: Prisma.BookingUpdateManyWithoutSeatNestedInput
-}
-
-export type SeatUncheckedUpdateWithoutFloorInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  libraryId?: Prisma.StringFieldUpdateOperationsInput | string
-  sectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  code?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumSeatStatusFieldUpdateOperationsInput | $Enums.SeatStatus
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  posX?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  posY?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  bookings?: Prisma.BookingUncheckedUpdateManyWithoutSeatNestedInput
-}
-
-export type SeatUncheckedUpdateManyWithoutFloorInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  libraryId?: Prisma.StringFieldUpdateOperationsInput | string
-  sectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  code?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumSeatStatusFieldUpdateOperationsInput | $Enums.SeatStatus
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  posX?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  posY?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
-export type SeatCreateManySectionInput = {
-  id?: string
-  libraryId: string
-  floorId?: string | null
-  categoryId?: string | null
-  code: string
-  status?: $Enums.SeatStatus
-  isActive?: boolean
-  remarks?: string | null
-  posX?: number | null
-  posY?: number | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-}
-
-export type SeatUpdateWithoutSectionInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  code?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumSeatStatusFieldUpdateOperationsInput | $Enums.SeatStatus
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  posX?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  posY?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  library?: Prisma.LibraryUpdateOneRequiredWithoutSeatsNestedInput
-  floor?: Prisma.FloorUpdateOneWithoutSeatsNestedInput
-  category?: Prisma.SeatCategoryUpdateOneWithoutSeatsNestedInput
-  bookings?: Prisma.BookingUpdateManyWithoutSeatNestedInput
-}
-
-export type SeatUncheckedUpdateWithoutSectionInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  libraryId?: Prisma.StringFieldUpdateOperationsInput | string
-  floorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  code?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumSeatStatusFieldUpdateOperationsInput | $Enums.SeatStatus
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  posX?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  posY?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  bookings?: Prisma.BookingUncheckedUpdateManyWithoutSeatNestedInput
-}
-
-export type SeatUncheckedUpdateManyWithoutSectionInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  libraryId?: Prisma.StringFieldUpdateOperationsInput | string
-  floorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  code?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumSeatStatusFieldUpdateOperationsInput | $Enums.SeatStatus
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  posX?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  posY?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
-export type SeatCreateManyCategoryInput = {
-  id?: string
-  libraryId: string
-  floorId?: string | null
-  sectionId?: string | null
-  code: string
-  status?: $Enums.SeatStatus
-  isActive?: boolean
-  remarks?: string | null
-  posX?: number | null
-  posY?: number | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-}
-
-export type SeatUpdateWithoutCategoryInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  code?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumSeatStatusFieldUpdateOperationsInput | $Enums.SeatStatus
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  posX?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  posY?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  library?: Prisma.LibraryUpdateOneRequiredWithoutSeatsNestedInput
-  floor?: Prisma.FloorUpdateOneWithoutSeatsNestedInput
-  section?: Prisma.SectionUpdateOneWithoutSeatsNestedInput
-  bookings?: Prisma.BookingUpdateManyWithoutSeatNestedInput
-}
-
-export type SeatUncheckedUpdateWithoutCategoryInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  libraryId?: Prisma.StringFieldUpdateOperationsInput | string
-  floorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  code?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumSeatStatusFieldUpdateOperationsInput | $Enums.SeatStatus
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  posX?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  posY?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  bookings?: Prisma.BookingUncheckedUpdateManyWithoutSeatNestedInput
-}
-
-export type SeatUncheckedUpdateManyWithoutCategoryInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  libraryId?: Prisma.StringFieldUpdateOperationsInput | string
-  floorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  code?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumSeatStatusFieldUpdateOperationsInput | $Enums.SeatStatus
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  posX?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  posY?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1374,21 +659,13 @@ export type SeatCountOutputTypeCountBookingsArgs<ExtArgs extends runtime.Types.E
 export type SeatSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   libraryId?: boolean
-  floorId?: boolean
-  sectionId?: boolean
-  categoryId?: boolean
   code?: boolean
   status?: boolean
   isActive?: boolean
   remarks?: boolean
-  posX?: boolean
-  posY?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   library?: boolean | Prisma.LibraryDefaultArgs<ExtArgs>
-  floor?: boolean | Prisma.Seat$floorArgs<ExtArgs>
-  section?: boolean | Prisma.Seat$sectionArgs<ExtArgs>
-  category?: boolean | Prisma.Seat$categoryArgs<ExtArgs>
   bookings?: boolean | Prisma.Seat$bookingsArgs<ExtArgs>
   _count?: boolean | Prisma.SeatCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["seat"]>
@@ -1396,98 +673,62 @@ export type SeatSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
 export type SeatSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   libraryId?: boolean
-  floorId?: boolean
-  sectionId?: boolean
-  categoryId?: boolean
   code?: boolean
   status?: boolean
   isActive?: boolean
   remarks?: boolean
-  posX?: boolean
-  posY?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   library?: boolean | Prisma.LibraryDefaultArgs<ExtArgs>
-  floor?: boolean | Prisma.Seat$floorArgs<ExtArgs>
-  section?: boolean | Prisma.Seat$sectionArgs<ExtArgs>
-  category?: boolean | Prisma.Seat$categoryArgs<ExtArgs>
 }, ExtArgs["result"]["seat"]>
 
 export type SeatSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   libraryId?: boolean
-  floorId?: boolean
-  sectionId?: boolean
-  categoryId?: boolean
   code?: boolean
   status?: boolean
   isActive?: boolean
   remarks?: boolean
-  posX?: boolean
-  posY?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   library?: boolean | Prisma.LibraryDefaultArgs<ExtArgs>
-  floor?: boolean | Prisma.Seat$floorArgs<ExtArgs>
-  section?: boolean | Prisma.Seat$sectionArgs<ExtArgs>
-  category?: boolean | Prisma.Seat$categoryArgs<ExtArgs>
 }, ExtArgs["result"]["seat"]>
 
 export type SeatSelectScalar = {
   id?: boolean
   libraryId?: boolean
-  floorId?: boolean
-  sectionId?: boolean
-  categoryId?: boolean
   code?: boolean
   status?: boolean
   isActive?: boolean
   remarks?: boolean
-  posX?: boolean
-  posY?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type SeatOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "libraryId" | "floorId" | "sectionId" | "categoryId" | "code" | "status" | "isActive" | "remarks" | "posX" | "posY" | "createdAt" | "updatedAt", ExtArgs["result"]["seat"]>
+export type SeatOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "libraryId" | "code" | "status" | "isActive" | "remarks" | "createdAt" | "updatedAt", ExtArgs["result"]["seat"]>
 export type SeatInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   library?: boolean | Prisma.LibraryDefaultArgs<ExtArgs>
-  floor?: boolean | Prisma.Seat$floorArgs<ExtArgs>
-  section?: boolean | Prisma.Seat$sectionArgs<ExtArgs>
-  category?: boolean | Prisma.Seat$categoryArgs<ExtArgs>
   bookings?: boolean | Prisma.Seat$bookingsArgs<ExtArgs>
   _count?: boolean | Prisma.SeatCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type SeatIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   library?: boolean | Prisma.LibraryDefaultArgs<ExtArgs>
-  floor?: boolean | Prisma.Seat$floorArgs<ExtArgs>
-  section?: boolean | Prisma.Seat$sectionArgs<ExtArgs>
-  category?: boolean | Prisma.Seat$categoryArgs<ExtArgs>
 }
 export type SeatIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   library?: boolean | Prisma.LibraryDefaultArgs<ExtArgs>
-  floor?: boolean | Prisma.Seat$floorArgs<ExtArgs>
-  section?: boolean | Prisma.Seat$sectionArgs<ExtArgs>
-  category?: boolean | Prisma.Seat$categoryArgs<ExtArgs>
 }
 
 export type $SeatPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Seat"
   objects: {
     library: Prisma.$LibraryPayload<ExtArgs>
-    floor: Prisma.$FloorPayload<ExtArgs> | null
-    section: Prisma.$SectionPayload<ExtArgs> | null
-    category: Prisma.$SeatCategoryPayload<ExtArgs> | null
     bookings: Prisma.$BookingPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     libraryId: string
-    floorId: string | null
-    sectionId: string | null
-    categoryId: string | null
     /**
-     * Human label shown on the grid: A01, B12 (SPEC.md §6 naming example).
+     * The seat number, "1" to capacity, shown on the grid.
      */
     code: string
     status: $Enums.SeatStatus
@@ -1496,11 +737,6 @@ export type $SeatPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
      */
     isActive: boolean
     remarks: string | null
-    /**
-     * Grid coordinates for the visual layout; null falls back to ordering by code.
-     */
-    posX: number | null
-    posY: number | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["seat"]>
@@ -1898,9 +1134,6 @@ readonly fields: SeatFieldRefs;
 export interface Prisma__SeatClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   library<T extends Prisma.LibraryDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.LibraryDefaultArgs<ExtArgs>>): Prisma.Prisma__LibraryClient<runtime.Types.Result.GetResult<Prisma.$LibraryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  floor<T extends Prisma.Seat$floorArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Seat$floorArgs<ExtArgs>>): Prisma.Prisma__FloorClient<runtime.Types.Result.GetResult<Prisma.$FloorPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-  section<T extends Prisma.Seat$sectionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Seat$sectionArgs<ExtArgs>>): Prisma.Prisma__SectionClient<runtime.Types.Result.GetResult<Prisma.$SectionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-  category<T extends Prisma.Seat$categoryArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Seat$categoryArgs<ExtArgs>>): Prisma.Prisma__SeatCategoryClient<runtime.Types.Result.GetResult<Prisma.$SeatCategoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   bookings<T extends Prisma.Seat$bookingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Seat$bookingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BookingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1933,15 +1166,10 @@ export interface Prisma__SeatClient<T, Null = never, ExtArgs extends runtime.Typ
 export interface SeatFieldRefs {
   readonly id: Prisma.FieldRef<"Seat", 'String'>
   readonly libraryId: Prisma.FieldRef<"Seat", 'String'>
-  readonly floorId: Prisma.FieldRef<"Seat", 'String'>
-  readonly sectionId: Prisma.FieldRef<"Seat", 'String'>
-  readonly categoryId: Prisma.FieldRef<"Seat", 'String'>
   readonly code: Prisma.FieldRef<"Seat", 'String'>
   readonly status: Prisma.FieldRef<"Seat", 'SeatStatus'>
   readonly isActive: Prisma.FieldRef<"Seat", 'Boolean'>
   readonly remarks: Prisma.FieldRef<"Seat", 'String'>
-  readonly posX: Prisma.FieldRef<"Seat", 'Int'>
-  readonly posY: Prisma.FieldRef<"Seat", 'Int'>
   readonly createdAt: Prisma.FieldRef<"Seat", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Seat", 'DateTime'>
 }
@@ -2342,63 +1570,6 @@ export type SeatDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
    * Limit how many Seats to delete.
    */
   limit?: number
-}
-
-/**
- * Seat.floor
- */
-export type Seat$floorArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Floor
-   */
-  select?: Prisma.FloorSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Floor
-   */
-  omit?: Prisma.FloorOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.FloorInclude<ExtArgs> | null
-  where?: Prisma.FloorWhereInput
-}
-
-/**
- * Seat.section
- */
-export type Seat$sectionArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Section
-   */
-  select?: Prisma.SectionSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Section
-   */
-  omit?: Prisma.SectionOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.SectionInclude<ExtArgs> | null
-  where?: Prisma.SectionWhereInput
-}
-
-/**
- * Seat.category
- */
-export type Seat$categoryArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the SeatCategory
-   */
-  select?: Prisma.SeatCategorySelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the SeatCategory
-   */
-  omit?: Prisma.SeatCategoryOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.SeatCategoryInclude<ExtArgs> | null
-  where?: Prisma.SeatCategoryWhereInput
 }
 
 /**

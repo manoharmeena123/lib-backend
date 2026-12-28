@@ -27,13 +27,11 @@ export type AggregateLibrary = {
 }
 
 export type LibraryAvgAggregateOutputType = {
-  totalFloors: number | null
   totalSeats: number | null
   expiryAlertDays: number | null
 }
 
 export type LibrarySumAggregateOutputType = {
-  totalFloors: number | null
   totalSeats: number | null
   expiryAlertDays: number[]
 }
@@ -51,7 +49,6 @@ export type LibraryMinAggregateOutputType = {
   pincode: string | null
   openingTime: string | null
   closingTime: string | null
-  totalFloors: number | null
   totalSeats: number | null
   status: $Enums.LibraryStatus | null
   registeredAt: Date | null
@@ -74,7 +71,6 @@ export type LibraryMaxAggregateOutputType = {
   pincode: string | null
   openingTime: string | null
   closingTime: string | null
-  totalFloors: number | null
   totalSeats: number | null
   status: $Enums.LibraryStatus | null
   registeredAt: Date | null
@@ -97,7 +93,6 @@ export type LibraryCountAggregateOutputType = {
   pincode: number
   openingTime: number
   closingTime: number
-  totalFloors: number
   totalSeats: number
   status: number
   registeredAt: number
@@ -111,13 +106,11 @@ export type LibraryCountAggregateOutputType = {
 
 
 export type LibraryAvgAggregateInputType = {
-  totalFloors?: true
   totalSeats?: true
   expiryAlertDays?: true
 }
 
 export type LibrarySumAggregateInputType = {
-  totalFloors?: true
   totalSeats?: true
   expiryAlertDays?: true
 }
@@ -135,7 +128,6 @@ export type LibraryMinAggregateInputType = {
   pincode?: true
   openingTime?: true
   closingTime?: true
-  totalFloors?: true
   totalSeats?: true
   status?: true
   registeredAt?: true
@@ -158,7 +150,6 @@ export type LibraryMaxAggregateInputType = {
   pincode?: true
   openingTime?: true
   closingTime?: true
-  totalFloors?: true
   totalSeats?: true
   status?: true
   registeredAt?: true
@@ -181,7 +172,6 @@ export type LibraryCountAggregateInputType = {
   pincode?: true
   openingTime?: true
   closingTime?: true
-  totalFloors?: true
   totalSeats?: true
   status?: true
   registeredAt?: true
@@ -292,7 +282,6 @@ export type LibraryGroupByOutputType = {
   pincode: string | null
   openingTime: string | null
   closingTime: string | null
-  totalFloors: number
   totalSeats: number
   status: $Enums.LibraryStatus
   registeredAt: Date
@@ -339,7 +328,6 @@ export type LibraryWhereInput = {
   pincode?: Prisma.StringNullableFilter<"Library"> | string | null
   openingTime?: Prisma.StringNullableFilter<"Library"> | string | null
   closingTime?: Prisma.StringNullableFilter<"Library"> | string | null
-  totalFloors?: Prisma.IntFilter<"Library"> | number
   totalSeats?: Prisma.IntFilter<"Library"> | number
   status?: Prisma.EnumLibraryStatusFilter<"Library"> | $Enums.LibraryStatus
   registeredAt?: Prisma.DateTimeFilter<"Library"> | Date | string
@@ -351,9 +339,7 @@ export type LibraryWhereInput = {
   owners?: Prisma.LibraryOwnerListRelationFilter
   employees?: Prisma.LibraryEmployeeListRelationFilter
   userRoles?: Prisma.UserRoleListRelationFilter
-  floors?: Prisma.FloorListRelationFilter
-  sections?: Prisma.SectionListRelationFilter
-  seatCategories?: Prisma.SeatCategoryListRelationFilter
+  monthlyPlans?: Prisma.MonthlyPlanListRelationFilter
   seats?: Prisma.SeatListRelationFilter
   students?: Prisma.StudentListRelationFilter
   membershipPlans?: Prisma.MembershipPlanListRelationFilter
@@ -363,6 +349,7 @@ export type LibraryWhereInput = {
   refunds?: Prisma.RefundListRelationFilter
   invoices?: Prisma.InvoiceListRelationFilter
   notifications?: Prisma.NotificationListRelationFilter
+  subscriptions?: Prisma.LibrarySubscriptionListRelationFilter
   settings?: Prisma.XOR<Prisma.LibrarySettingNullableScalarRelationFilter, Prisma.LibrarySettingWhereInput> | null
 }
 
@@ -379,7 +366,6 @@ export type LibraryOrderByWithRelationInput = {
   pincode?: Prisma.SortOrderInput | Prisma.SortOrder
   openingTime?: Prisma.SortOrderInput | Prisma.SortOrder
   closingTime?: Prisma.SortOrderInput | Prisma.SortOrder
-  totalFloors?: Prisma.SortOrder
   totalSeats?: Prisma.SortOrder
   status?: Prisma.SortOrder
   registeredAt?: Prisma.SortOrder
@@ -391,9 +377,7 @@ export type LibraryOrderByWithRelationInput = {
   owners?: Prisma.LibraryOwnerOrderByRelationAggregateInput
   employees?: Prisma.LibraryEmployeeOrderByRelationAggregateInput
   userRoles?: Prisma.UserRoleOrderByRelationAggregateInput
-  floors?: Prisma.FloorOrderByRelationAggregateInput
-  sections?: Prisma.SectionOrderByRelationAggregateInput
-  seatCategories?: Prisma.SeatCategoryOrderByRelationAggregateInput
+  monthlyPlans?: Prisma.MonthlyPlanOrderByRelationAggregateInput
   seats?: Prisma.SeatOrderByRelationAggregateInput
   students?: Prisma.StudentOrderByRelationAggregateInput
   membershipPlans?: Prisma.MembershipPlanOrderByRelationAggregateInput
@@ -403,6 +387,7 @@ export type LibraryOrderByWithRelationInput = {
   refunds?: Prisma.RefundOrderByRelationAggregateInput
   invoices?: Prisma.InvoiceOrderByRelationAggregateInput
   notifications?: Prisma.NotificationOrderByRelationAggregateInput
+  subscriptions?: Prisma.LibrarySubscriptionOrderByRelationAggregateInput
   settings?: Prisma.LibrarySettingOrderByWithRelationInput
 }
 
@@ -422,7 +407,6 @@ export type LibraryWhereUniqueInput = Prisma.AtLeast<{
   pincode?: Prisma.StringNullableFilter<"Library"> | string | null
   openingTime?: Prisma.StringNullableFilter<"Library"> | string | null
   closingTime?: Prisma.StringNullableFilter<"Library"> | string | null
-  totalFloors?: Prisma.IntFilter<"Library"> | number
   totalSeats?: Prisma.IntFilter<"Library"> | number
   status?: Prisma.EnumLibraryStatusFilter<"Library"> | $Enums.LibraryStatus
   registeredAt?: Prisma.DateTimeFilter<"Library"> | Date | string
@@ -434,9 +418,7 @@ export type LibraryWhereUniqueInput = Prisma.AtLeast<{
   owners?: Prisma.LibraryOwnerListRelationFilter
   employees?: Prisma.LibraryEmployeeListRelationFilter
   userRoles?: Prisma.UserRoleListRelationFilter
-  floors?: Prisma.FloorListRelationFilter
-  sections?: Prisma.SectionListRelationFilter
-  seatCategories?: Prisma.SeatCategoryListRelationFilter
+  monthlyPlans?: Prisma.MonthlyPlanListRelationFilter
   seats?: Prisma.SeatListRelationFilter
   students?: Prisma.StudentListRelationFilter
   membershipPlans?: Prisma.MembershipPlanListRelationFilter
@@ -446,6 +428,7 @@ export type LibraryWhereUniqueInput = Prisma.AtLeast<{
   refunds?: Prisma.RefundListRelationFilter
   invoices?: Prisma.InvoiceListRelationFilter
   notifications?: Prisma.NotificationListRelationFilter
+  subscriptions?: Prisma.LibrarySubscriptionListRelationFilter
   settings?: Prisma.XOR<Prisma.LibrarySettingNullableScalarRelationFilter, Prisma.LibrarySettingWhereInput> | null
 }, "id" | "code">
 
@@ -462,7 +445,6 @@ export type LibraryOrderByWithAggregationInput = {
   pincode?: Prisma.SortOrderInput | Prisma.SortOrder
   openingTime?: Prisma.SortOrderInput | Prisma.SortOrder
   closingTime?: Prisma.SortOrderInput | Prisma.SortOrder
-  totalFloors?: Prisma.SortOrder
   totalSeats?: Prisma.SortOrder
   status?: Prisma.SortOrder
   registeredAt?: Prisma.SortOrder
@@ -494,7 +476,6 @@ export type LibraryScalarWhereWithAggregatesInput = {
   pincode?: Prisma.StringNullableWithAggregatesFilter<"Library"> | string | null
   openingTime?: Prisma.StringNullableWithAggregatesFilter<"Library"> | string | null
   closingTime?: Prisma.StringNullableWithAggregatesFilter<"Library"> | string | null
-  totalFloors?: Prisma.IntWithAggregatesFilter<"Library"> | number
   totalSeats?: Prisma.IntWithAggregatesFilter<"Library"> | number
   status?: Prisma.EnumLibraryStatusWithAggregatesFilter<"Library"> | $Enums.LibraryStatus
   registeredAt?: Prisma.DateTimeWithAggregatesFilter<"Library"> | Date | string
@@ -518,7 +499,6 @@ export type LibraryCreateInput = {
   pincode?: string | null
   openingTime?: string | null
   closingTime?: string | null
-  totalFloors?: number
   totalSeats?: number
   status?: $Enums.LibraryStatus
   registeredAt?: Date | string
@@ -530,9 +510,7 @@ export type LibraryCreateInput = {
   owners?: Prisma.LibraryOwnerCreateNestedManyWithoutLibraryInput
   employees?: Prisma.LibraryEmployeeCreateNestedManyWithoutLibraryInput
   userRoles?: Prisma.UserRoleCreateNestedManyWithoutLibraryInput
-  floors?: Prisma.FloorCreateNestedManyWithoutLibraryInput
-  sections?: Prisma.SectionCreateNestedManyWithoutLibraryInput
-  seatCategories?: Prisma.SeatCategoryCreateNestedManyWithoutLibraryInput
+  monthlyPlans?: Prisma.MonthlyPlanCreateNestedManyWithoutLibraryInput
   seats?: Prisma.SeatCreateNestedManyWithoutLibraryInput
   students?: Prisma.StudentCreateNestedManyWithoutLibraryInput
   membershipPlans?: Prisma.MembershipPlanCreateNestedManyWithoutLibraryInput
@@ -542,6 +520,7 @@ export type LibraryCreateInput = {
   refunds?: Prisma.RefundCreateNestedManyWithoutLibraryInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutLibraryInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutLibraryInput
+  subscriptions?: Prisma.LibrarySubscriptionCreateNestedManyWithoutLibraryInput
   settings?: Prisma.LibrarySettingCreateNestedOneWithoutLibraryInput
 }
 
@@ -558,7 +537,6 @@ export type LibraryUncheckedCreateInput = {
   pincode?: string | null
   openingTime?: string | null
   closingTime?: string | null
-  totalFloors?: number
   totalSeats?: number
   status?: $Enums.LibraryStatus
   registeredAt?: Date | string
@@ -570,9 +548,7 @@ export type LibraryUncheckedCreateInput = {
   owners?: Prisma.LibraryOwnerUncheckedCreateNestedManyWithoutLibraryInput
   employees?: Prisma.LibraryEmployeeUncheckedCreateNestedManyWithoutLibraryInput
   userRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutLibraryInput
-  floors?: Prisma.FloorUncheckedCreateNestedManyWithoutLibraryInput
-  sections?: Prisma.SectionUncheckedCreateNestedManyWithoutLibraryInput
-  seatCategories?: Prisma.SeatCategoryUncheckedCreateNestedManyWithoutLibraryInput
+  monthlyPlans?: Prisma.MonthlyPlanUncheckedCreateNestedManyWithoutLibraryInput
   seats?: Prisma.SeatUncheckedCreateNestedManyWithoutLibraryInput
   students?: Prisma.StudentUncheckedCreateNestedManyWithoutLibraryInput
   membershipPlans?: Prisma.MembershipPlanUncheckedCreateNestedManyWithoutLibraryInput
@@ -582,6 +558,7 @@ export type LibraryUncheckedCreateInput = {
   refunds?: Prisma.RefundUncheckedCreateNestedManyWithoutLibraryInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutLibraryInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutLibraryInput
+  subscriptions?: Prisma.LibrarySubscriptionUncheckedCreateNestedManyWithoutLibraryInput
   settings?: Prisma.LibrarySettingUncheckedCreateNestedOneWithoutLibraryInput
 }
 
@@ -598,7 +575,6 @@ export type LibraryUpdateInput = {
   pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   openingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   closingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  totalFloors?: Prisma.IntFieldUpdateOperationsInput | number
   totalSeats?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumLibraryStatusFieldUpdateOperationsInput | $Enums.LibraryStatus
   registeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -610,9 +586,7 @@ export type LibraryUpdateInput = {
   owners?: Prisma.LibraryOwnerUpdateManyWithoutLibraryNestedInput
   employees?: Prisma.LibraryEmployeeUpdateManyWithoutLibraryNestedInput
   userRoles?: Prisma.UserRoleUpdateManyWithoutLibraryNestedInput
-  floors?: Prisma.FloorUpdateManyWithoutLibraryNestedInput
-  sections?: Prisma.SectionUpdateManyWithoutLibraryNestedInput
-  seatCategories?: Prisma.SeatCategoryUpdateManyWithoutLibraryNestedInput
+  monthlyPlans?: Prisma.MonthlyPlanUpdateManyWithoutLibraryNestedInput
   seats?: Prisma.SeatUpdateManyWithoutLibraryNestedInput
   students?: Prisma.StudentUpdateManyWithoutLibraryNestedInput
   membershipPlans?: Prisma.MembershipPlanUpdateManyWithoutLibraryNestedInput
@@ -622,6 +596,7 @@ export type LibraryUpdateInput = {
   refunds?: Prisma.RefundUpdateManyWithoutLibraryNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutLibraryNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutLibraryNestedInput
+  subscriptions?: Prisma.LibrarySubscriptionUpdateManyWithoutLibraryNestedInput
   settings?: Prisma.LibrarySettingUpdateOneWithoutLibraryNestedInput
 }
 
@@ -638,7 +613,6 @@ export type LibraryUncheckedUpdateInput = {
   pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   openingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   closingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  totalFloors?: Prisma.IntFieldUpdateOperationsInput | number
   totalSeats?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumLibraryStatusFieldUpdateOperationsInput | $Enums.LibraryStatus
   registeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -650,9 +624,7 @@ export type LibraryUncheckedUpdateInput = {
   owners?: Prisma.LibraryOwnerUncheckedUpdateManyWithoutLibraryNestedInput
   employees?: Prisma.LibraryEmployeeUncheckedUpdateManyWithoutLibraryNestedInput
   userRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutLibraryNestedInput
-  floors?: Prisma.FloorUncheckedUpdateManyWithoutLibraryNestedInput
-  sections?: Prisma.SectionUncheckedUpdateManyWithoutLibraryNestedInput
-  seatCategories?: Prisma.SeatCategoryUncheckedUpdateManyWithoutLibraryNestedInput
+  monthlyPlans?: Prisma.MonthlyPlanUncheckedUpdateManyWithoutLibraryNestedInput
   seats?: Prisma.SeatUncheckedUpdateManyWithoutLibraryNestedInput
   students?: Prisma.StudentUncheckedUpdateManyWithoutLibraryNestedInput
   membershipPlans?: Prisma.MembershipPlanUncheckedUpdateManyWithoutLibraryNestedInput
@@ -662,6 +634,7 @@ export type LibraryUncheckedUpdateInput = {
   refunds?: Prisma.RefundUncheckedUpdateManyWithoutLibraryNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutLibraryNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutLibraryNestedInput
+  subscriptions?: Prisma.LibrarySubscriptionUncheckedUpdateManyWithoutLibraryNestedInput
   settings?: Prisma.LibrarySettingUncheckedUpdateOneWithoutLibraryNestedInput
 }
 
@@ -678,7 +651,6 @@ export type LibraryCreateManyInput = {
   pincode?: string | null
   openingTime?: string | null
   closingTime?: string | null
-  totalFloors?: number
   totalSeats?: number
   status?: $Enums.LibraryStatus
   registeredAt?: Date | string
@@ -702,7 +674,6 @@ export type LibraryUpdateManyMutationInput = {
   pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   openingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   closingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  totalFloors?: Prisma.IntFieldUpdateOperationsInput | number
   totalSeats?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumLibraryStatusFieldUpdateOperationsInput | $Enums.LibraryStatus
   registeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -726,7 +697,6 @@ export type LibraryUncheckedUpdateManyInput = {
   pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   openingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   closingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  totalFloors?: Prisma.IntFieldUpdateOperationsInput | number
   totalSeats?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumLibraryStatusFieldUpdateOperationsInput | $Enums.LibraryStatus
   registeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -763,7 +733,6 @@ export type LibraryCountOrderByAggregateInput = {
   pincode?: Prisma.SortOrder
   openingTime?: Prisma.SortOrder
   closingTime?: Prisma.SortOrder
-  totalFloors?: Prisma.SortOrder
   totalSeats?: Prisma.SortOrder
   status?: Prisma.SortOrder
   registeredAt?: Prisma.SortOrder
@@ -775,7 +744,6 @@ export type LibraryCountOrderByAggregateInput = {
 }
 
 export type LibraryAvgOrderByAggregateInput = {
-  totalFloors?: Prisma.SortOrder
   totalSeats?: Prisma.SortOrder
   expiryAlertDays?: Prisma.SortOrder
 }
@@ -793,7 +761,6 @@ export type LibraryMaxOrderByAggregateInput = {
   pincode?: Prisma.SortOrder
   openingTime?: Prisma.SortOrder
   closingTime?: Prisma.SortOrder
-  totalFloors?: Prisma.SortOrder
   totalSeats?: Prisma.SortOrder
   status?: Prisma.SortOrder
   registeredAt?: Prisma.SortOrder
@@ -816,7 +783,6 @@ export type LibraryMinOrderByAggregateInput = {
   pincode?: Prisma.SortOrder
   openingTime?: Prisma.SortOrder
   closingTime?: Prisma.SortOrder
-  totalFloors?: Prisma.SortOrder
   totalSeats?: Prisma.SortOrder
   status?: Prisma.SortOrder
   registeredAt?: Prisma.SortOrder
@@ -827,7 +793,6 @@ export type LibraryMinOrderByAggregateInput = {
 }
 
 export type LibrarySumOrderByAggregateInput = {
-  totalFloors?: Prisma.SortOrder
   totalSeats?: Prisma.SortOrder
   expiryAlertDays?: Prisma.SortOrder
 }
@@ -894,46 +859,18 @@ export type LibraryUpdateOneRequiredWithoutEmployeesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.LibraryUpdateToOneWithWhereWithoutEmployeesInput, Prisma.LibraryUpdateWithoutEmployeesInput>, Prisma.LibraryUncheckedUpdateWithoutEmployeesInput>
 }
 
-export type LibraryCreateNestedOneWithoutFloorsInput = {
-  create?: Prisma.XOR<Prisma.LibraryCreateWithoutFloorsInput, Prisma.LibraryUncheckedCreateWithoutFloorsInput>
-  connectOrCreate?: Prisma.LibraryCreateOrConnectWithoutFloorsInput
+export type LibraryCreateNestedOneWithoutMonthlyPlansInput = {
+  create?: Prisma.XOR<Prisma.LibraryCreateWithoutMonthlyPlansInput, Prisma.LibraryUncheckedCreateWithoutMonthlyPlansInput>
+  connectOrCreate?: Prisma.LibraryCreateOrConnectWithoutMonthlyPlansInput
   connect?: Prisma.LibraryWhereUniqueInput
 }
 
-export type LibraryUpdateOneRequiredWithoutFloorsNestedInput = {
-  create?: Prisma.XOR<Prisma.LibraryCreateWithoutFloorsInput, Prisma.LibraryUncheckedCreateWithoutFloorsInput>
-  connectOrCreate?: Prisma.LibraryCreateOrConnectWithoutFloorsInput
-  upsert?: Prisma.LibraryUpsertWithoutFloorsInput
+export type LibraryUpdateOneRequiredWithoutMonthlyPlansNestedInput = {
+  create?: Prisma.XOR<Prisma.LibraryCreateWithoutMonthlyPlansInput, Prisma.LibraryUncheckedCreateWithoutMonthlyPlansInput>
+  connectOrCreate?: Prisma.LibraryCreateOrConnectWithoutMonthlyPlansInput
+  upsert?: Prisma.LibraryUpsertWithoutMonthlyPlansInput
   connect?: Prisma.LibraryWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.LibraryUpdateToOneWithWhereWithoutFloorsInput, Prisma.LibraryUpdateWithoutFloorsInput>, Prisma.LibraryUncheckedUpdateWithoutFloorsInput>
-}
-
-export type LibraryCreateNestedOneWithoutSectionsInput = {
-  create?: Prisma.XOR<Prisma.LibraryCreateWithoutSectionsInput, Prisma.LibraryUncheckedCreateWithoutSectionsInput>
-  connectOrCreate?: Prisma.LibraryCreateOrConnectWithoutSectionsInput
-  connect?: Prisma.LibraryWhereUniqueInput
-}
-
-export type LibraryUpdateOneRequiredWithoutSectionsNestedInput = {
-  create?: Prisma.XOR<Prisma.LibraryCreateWithoutSectionsInput, Prisma.LibraryUncheckedCreateWithoutSectionsInput>
-  connectOrCreate?: Prisma.LibraryCreateOrConnectWithoutSectionsInput
-  upsert?: Prisma.LibraryUpsertWithoutSectionsInput
-  connect?: Prisma.LibraryWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.LibraryUpdateToOneWithWhereWithoutSectionsInput, Prisma.LibraryUpdateWithoutSectionsInput>, Prisma.LibraryUncheckedUpdateWithoutSectionsInput>
-}
-
-export type LibraryCreateNestedOneWithoutSeatCategoriesInput = {
-  create?: Prisma.XOR<Prisma.LibraryCreateWithoutSeatCategoriesInput, Prisma.LibraryUncheckedCreateWithoutSeatCategoriesInput>
-  connectOrCreate?: Prisma.LibraryCreateOrConnectWithoutSeatCategoriesInput
-  connect?: Prisma.LibraryWhereUniqueInput
-}
-
-export type LibraryUpdateOneRequiredWithoutSeatCategoriesNestedInput = {
-  create?: Prisma.XOR<Prisma.LibraryCreateWithoutSeatCategoriesInput, Prisma.LibraryUncheckedCreateWithoutSeatCategoriesInput>
-  connectOrCreate?: Prisma.LibraryCreateOrConnectWithoutSeatCategoriesInput
-  upsert?: Prisma.LibraryUpsertWithoutSeatCategoriesInput
-  connect?: Prisma.LibraryWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.LibraryUpdateToOneWithWhereWithoutSeatCategoriesInput, Prisma.LibraryUpdateWithoutSeatCategoriesInput>, Prisma.LibraryUncheckedUpdateWithoutSeatCategoriesInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.LibraryUpdateToOneWithWhereWithoutMonthlyPlansInput, Prisma.LibraryUpdateWithoutMonthlyPlansInput>, Prisma.LibraryUncheckedUpdateWithoutMonthlyPlansInput>
 }
 
 export type LibraryCreateNestedOneWithoutSeatsInput = {
@@ -1076,6 +1013,20 @@ export type LibraryUpdateOneRequiredWithoutSettingsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.LibraryUpdateToOneWithWhereWithoutSettingsInput, Prisma.LibraryUpdateWithoutSettingsInput>, Prisma.LibraryUncheckedUpdateWithoutSettingsInput>
 }
 
+export type LibraryCreateNestedOneWithoutSubscriptionsInput = {
+  create?: Prisma.XOR<Prisma.LibraryCreateWithoutSubscriptionsInput, Prisma.LibraryUncheckedCreateWithoutSubscriptionsInput>
+  connectOrCreate?: Prisma.LibraryCreateOrConnectWithoutSubscriptionsInput
+  connect?: Prisma.LibraryWhereUniqueInput
+}
+
+export type LibraryUpdateOneRequiredWithoutSubscriptionsNestedInput = {
+  create?: Prisma.XOR<Prisma.LibraryCreateWithoutSubscriptionsInput, Prisma.LibraryUncheckedCreateWithoutSubscriptionsInput>
+  connectOrCreate?: Prisma.LibraryCreateOrConnectWithoutSubscriptionsInput
+  upsert?: Prisma.LibraryUpsertWithoutSubscriptionsInput
+  connect?: Prisma.LibraryWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.LibraryUpdateToOneWithWhereWithoutSubscriptionsInput, Prisma.LibraryUpdateWithoutSubscriptionsInput>, Prisma.LibraryUncheckedUpdateWithoutSubscriptionsInput>
+}
+
 export type LibraryCreateWithoutUserRolesInput = {
   id?: string
   code: string
@@ -1089,7 +1040,6 @@ export type LibraryCreateWithoutUserRolesInput = {
   pincode?: string | null
   openingTime?: string | null
   closingTime?: string | null
-  totalFloors?: number
   totalSeats?: number
   status?: $Enums.LibraryStatus
   registeredAt?: Date | string
@@ -1100,9 +1050,7 @@ export type LibraryCreateWithoutUserRolesInput = {
   updatedAt?: Date | string
   owners?: Prisma.LibraryOwnerCreateNestedManyWithoutLibraryInput
   employees?: Prisma.LibraryEmployeeCreateNestedManyWithoutLibraryInput
-  floors?: Prisma.FloorCreateNestedManyWithoutLibraryInput
-  sections?: Prisma.SectionCreateNestedManyWithoutLibraryInput
-  seatCategories?: Prisma.SeatCategoryCreateNestedManyWithoutLibraryInput
+  monthlyPlans?: Prisma.MonthlyPlanCreateNestedManyWithoutLibraryInput
   seats?: Prisma.SeatCreateNestedManyWithoutLibraryInput
   students?: Prisma.StudentCreateNestedManyWithoutLibraryInput
   membershipPlans?: Prisma.MembershipPlanCreateNestedManyWithoutLibraryInput
@@ -1112,6 +1060,7 @@ export type LibraryCreateWithoutUserRolesInput = {
   refunds?: Prisma.RefundCreateNestedManyWithoutLibraryInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutLibraryInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutLibraryInput
+  subscriptions?: Prisma.LibrarySubscriptionCreateNestedManyWithoutLibraryInput
   settings?: Prisma.LibrarySettingCreateNestedOneWithoutLibraryInput
 }
 
@@ -1128,7 +1077,6 @@ export type LibraryUncheckedCreateWithoutUserRolesInput = {
   pincode?: string | null
   openingTime?: string | null
   closingTime?: string | null
-  totalFloors?: number
   totalSeats?: number
   status?: $Enums.LibraryStatus
   registeredAt?: Date | string
@@ -1139,9 +1087,7 @@ export type LibraryUncheckedCreateWithoutUserRolesInput = {
   updatedAt?: Date | string
   owners?: Prisma.LibraryOwnerUncheckedCreateNestedManyWithoutLibraryInput
   employees?: Prisma.LibraryEmployeeUncheckedCreateNestedManyWithoutLibraryInput
-  floors?: Prisma.FloorUncheckedCreateNestedManyWithoutLibraryInput
-  sections?: Prisma.SectionUncheckedCreateNestedManyWithoutLibraryInput
-  seatCategories?: Prisma.SeatCategoryUncheckedCreateNestedManyWithoutLibraryInput
+  monthlyPlans?: Prisma.MonthlyPlanUncheckedCreateNestedManyWithoutLibraryInput
   seats?: Prisma.SeatUncheckedCreateNestedManyWithoutLibraryInput
   students?: Prisma.StudentUncheckedCreateNestedManyWithoutLibraryInput
   membershipPlans?: Prisma.MembershipPlanUncheckedCreateNestedManyWithoutLibraryInput
@@ -1151,6 +1097,7 @@ export type LibraryUncheckedCreateWithoutUserRolesInput = {
   refunds?: Prisma.RefundUncheckedCreateNestedManyWithoutLibraryInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutLibraryInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutLibraryInput
+  subscriptions?: Prisma.LibrarySubscriptionUncheckedCreateNestedManyWithoutLibraryInput
   settings?: Prisma.LibrarySettingUncheckedCreateNestedOneWithoutLibraryInput
 }
 
@@ -1183,7 +1130,6 @@ export type LibraryUpdateWithoutUserRolesInput = {
   pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   openingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   closingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  totalFloors?: Prisma.IntFieldUpdateOperationsInput | number
   totalSeats?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumLibraryStatusFieldUpdateOperationsInput | $Enums.LibraryStatus
   registeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1194,9 +1140,7 @@ export type LibraryUpdateWithoutUserRolesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   owners?: Prisma.LibraryOwnerUpdateManyWithoutLibraryNestedInput
   employees?: Prisma.LibraryEmployeeUpdateManyWithoutLibraryNestedInput
-  floors?: Prisma.FloorUpdateManyWithoutLibraryNestedInput
-  sections?: Prisma.SectionUpdateManyWithoutLibraryNestedInput
-  seatCategories?: Prisma.SeatCategoryUpdateManyWithoutLibraryNestedInput
+  monthlyPlans?: Prisma.MonthlyPlanUpdateManyWithoutLibraryNestedInput
   seats?: Prisma.SeatUpdateManyWithoutLibraryNestedInput
   students?: Prisma.StudentUpdateManyWithoutLibraryNestedInput
   membershipPlans?: Prisma.MembershipPlanUpdateManyWithoutLibraryNestedInput
@@ -1206,6 +1150,7 @@ export type LibraryUpdateWithoutUserRolesInput = {
   refunds?: Prisma.RefundUpdateManyWithoutLibraryNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutLibraryNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutLibraryNestedInput
+  subscriptions?: Prisma.LibrarySubscriptionUpdateManyWithoutLibraryNestedInput
   settings?: Prisma.LibrarySettingUpdateOneWithoutLibraryNestedInput
 }
 
@@ -1222,7 +1167,6 @@ export type LibraryUncheckedUpdateWithoutUserRolesInput = {
   pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   openingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   closingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  totalFloors?: Prisma.IntFieldUpdateOperationsInput | number
   totalSeats?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumLibraryStatusFieldUpdateOperationsInput | $Enums.LibraryStatus
   registeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1233,9 +1177,7 @@ export type LibraryUncheckedUpdateWithoutUserRolesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   owners?: Prisma.LibraryOwnerUncheckedUpdateManyWithoutLibraryNestedInput
   employees?: Prisma.LibraryEmployeeUncheckedUpdateManyWithoutLibraryNestedInput
-  floors?: Prisma.FloorUncheckedUpdateManyWithoutLibraryNestedInput
-  sections?: Prisma.SectionUncheckedUpdateManyWithoutLibraryNestedInput
-  seatCategories?: Prisma.SeatCategoryUncheckedUpdateManyWithoutLibraryNestedInput
+  monthlyPlans?: Prisma.MonthlyPlanUncheckedUpdateManyWithoutLibraryNestedInput
   seats?: Prisma.SeatUncheckedUpdateManyWithoutLibraryNestedInput
   students?: Prisma.StudentUncheckedUpdateManyWithoutLibraryNestedInput
   membershipPlans?: Prisma.MembershipPlanUncheckedUpdateManyWithoutLibraryNestedInput
@@ -1245,6 +1187,7 @@ export type LibraryUncheckedUpdateWithoutUserRolesInput = {
   refunds?: Prisma.RefundUncheckedUpdateManyWithoutLibraryNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutLibraryNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutLibraryNestedInput
+  subscriptions?: Prisma.LibrarySubscriptionUncheckedUpdateManyWithoutLibraryNestedInput
   settings?: Prisma.LibrarySettingUncheckedUpdateOneWithoutLibraryNestedInput
 }
 
@@ -1261,7 +1204,6 @@ export type LibraryCreateWithoutOwnersInput = {
   pincode?: string | null
   openingTime?: string | null
   closingTime?: string | null
-  totalFloors?: number
   totalSeats?: number
   status?: $Enums.LibraryStatus
   registeredAt?: Date | string
@@ -1272,9 +1214,7 @@ export type LibraryCreateWithoutOwnersInput = {
   updatedAt?: Date | string
   employees?: Prisma.LibraryEmployeeCreateNestedManyWithoutLibraryInput
   userRoles?: Prisma.UserRoleCreateNestedManyWithoutLibraryInput
-  floors?: Prisma.FloorCreateNestedManyWithoutLibraryInput
-  sections?: Prisma.SectionCreateNestedManyWithoutLibraryInput
-  seatCategories?: Prisma.SeatCategoryCreateNestedManyWithoutLibraryInput
+  monthlyPlans?: Prisma.MonthlyPlanCreateNestedManyWithoutLibraryInput
   seats?: Prisma.SeatCreateNestedManyWithoutLibraryInput
   students?: Prisma.StudentCreateNestedManyWithoutLibraryInput
   membershipPlans?: Prisma.MembershipPlanCreateNestedManyWithoutLibraryInput
@@ -1284,6 +1224,7 @@ export type LibraryCreateWithoutOwnersInput = {
   refunds?: Prisma.RefundCreateNestedManyWithoutLibraryInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutLibraryInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutLibraryInput
+  subscriptions?: Prisma.LibrarySubscriptionCreateNestedManyWithoutLibraryInput
   settings?: Prisma.LibrarySettingCreateNestedOneWithoutLibraryInput
 }
 
@@ -1300,7 +1241,6 @@ export type LibraryUncheckedCreateWithoutOwnersInput = {
   pincode?: string | null
   openingTime?: string | null
   closingTime?: string | null
-  totalFloors?: number
   totalSeats?: number
   status?: $Enums.LibraryStatus
   registeredAt?: Date | string
@@ -1311,9 +1251,7 @@ export type LibraryUncheckedCreateWithoutOwnersInput = {
   updatedAt?: Date | string
   employees?: Prisma.LibraryEmployeeUncheckedCreateNestedManyWithoutLibraryInput
   userRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutLibraryInput
-  floors?: Prisma.FloorUncheckedCreateNestedManyWithoutLibraryInput
-  sections?: Prisma.SectionUncheckedCreateNestedManyWithoutLibraryInput
-  seatCategories?: Prisma.SeatCategoryUncheckedCreateNestedManyWithoutLibraryInput
+  monthlyPlans?: Prisma.MonthlyPlanUncheckedCreateNestedManyWithoutLibraryInput
   seats?: Prisma.SeatUncheckedCreateNestedManyWithoutLibraryInput
   students?: Prisma.StudentUncheckedCreateNestedManyWithoutLibraryInput
   membershipPlans?: Prisma.MembershipPlanUncheckedCreateNestedManyWithoutLibraryInput
@@ -1323,6 +1261,7 @@ export type LibraryUncheckedCreateWithoutOwnersInput = {
   refunds?: Prisma.RefundUncheckedCreateNestedManyWithoutLibraryInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutLibraryInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutLibraryInput
+  subscriptions?: Prisma.LibrarySubscriptionUncheckedCreateNestedManyWithoutLibraryInput
   settings?: Prisma.LibrarySettingUncheckedCreateNestedOneWithoutLibraryInput
 }
 
@@ -1355,7 +1294,6 @@ export type LibraryUpdateWithoutOwnersInput = {
   pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   openingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   closingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  totalFloors?: Prisma.IntFieldUpdateOperationsInput | number
   totalSeats?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumLibraryStatusFieldUpdateOperationsInput | $Enums.LibraryStatus
   registeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1366,9 +1304,7 @@ export type LibraryUpdateWithoutOwnersInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   employees?: Prisma.LibraryEmployeeUpdateManyWithoutLibraryNestedInput
   userRoles?: Prisma.UserRoleUpdateManyWithoutLibraryNestedInput
-  floors?: Prisma.FloorUpdateManyWithoutLibraryNestedInput
-  sections?: Prisma.SectionUpdateManyWithoutLibraryNestedInput
-  seatCategories?: Prisma.SeatCategoryUpdateManyWithoutLibraryNestedInput
+  monthlyPlans?: Prisma.MonthlyPlanUpdateManyWithoutLibraryNestedInput
   seats?: Prisma.SeatUpdateManyWithoutLibraryNestedInput
   students?: Prisma.StudentUpdateManyWithoutLibraryNestedInput
   membershipPlans?: Prisma.MembershipPlanUpdateManyWithoutLibraryNestedInput
@@ -1378,6 +1314,7 @@ export type LibraryUpdateWithoutOwnersInput = {
   refunds?: Prisma.RefundUpdateManyWithoutLibraryNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutLibraryNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutLibraryNestedInput
+  subscriptions?: Prisma.LibrarySubscriptionUpdateManyWithoutLibraryNestedInput
   settings?: Prisma.LibrarySettingUpdateOneWithoutLibraryNestedInput
 }
 
@@ -1394,7 +1331,6 @@ export type LibraryUncheckedUpdateWithoutOwnersInput = {
   pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   openingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   closingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  totalFloors?: Prisma.IntFieldUpdateOperationsInput | number
   totalSeats?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumLibraryStatusFieldUpdateOperationsInput | $Enums.LibraryStatus
   registeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1405,9 +1341,7 @@ export type LibraryUncheckedUpdateWithoutOwnersInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   employees?: Prisma.LibraryEmployeeUncheckedUpdateManyWithoutLibraryNestedInput
   userRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutLibraryNestedInput
-  floors?: Prisma.FloorUncheckedUpdateManyWithoutLibraryNestedInput
-  sections?: Prisma.SectionUncheckedUpdateManyWithoutLibraryNestedInput
-  seatCategories?: Prisma.SeatCategoryUncheckedUpdateManyWithoutLibraryNestedInput
+  monthlyPlans?: Prisma.MonthlyPlanUncheckedUpdateManyWithoutLibraryNestedInput
   seats?: Prisma.SeatUncheckedUpdateManyWithoutLibraryNestedInput
   students?: Prisma.StudentUncheckedUpdateManyWithoutLibraryNestedInput
   membershipPlans?: Prisma.MembershipPlanUncheckedUpdateManyWithoutLibraryNestedInput
@@ -1417,6 +1351,7 @@ export type LibraryUncheckedUpdateWithoutOwnersInput = {
   refunds?: Prisma.RefundUncheckedUpdateManyWithoutLibraryNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutLibraryNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutLibraryNestedInput
+  subscriptions?: Prisma.LibrarySubscriptionUncheckedUpdateManyWithoutLibraryNestedInput
   settings?: Prisma.LibrarySettingUncheckedUpdateOneWithoutLibraryNestedInput
 }
 
@@ -1433,7 +1368,6 @@ export type LibraryCreateWithoutEmployeesInput = {
   pincode?: string | null
   openingTime?: string | null
   closingTime?: string | null
-  totalFloors?: number
   totalSeats?: number
   status?: $Enums.LibraryStatus
   registeredAt?: Date | string
@@ -1444,9 +1378,7 @@ export type LibraryCreateWithoutEmployeesInput = {
   updatedAt?: Date | string
   owners?: Prisma.LibraryOwnerCreateNestedManyWithoutLibraryInput
   userRoles?: Prisma.UserRoleCreateNestedManyWithoutLibraryInput
-  floors?: Prisma.FloorCreateNestedManyWithoutLibraryInput
-  sections?: Prisma.SectionCreateNestedManyWithoutLibraryInput
-  seatCategories?: Prisma.SeatCategoryCreateNestedManyWithoutLibraryInput
+  monthlyPlans?: Prisma.MonthlyPlanCreateNestedManyWithoutLibraryInput
   seats?: Prisma.SeatCreateNestedManyWithoutLibraryInput
   students?: Prisma.StudentCreateNestedManyWithoutLibraryInput
   membershipPlans?: Prisma.MembershipPlanCreateNestedManyWithoutLibraryInput
@@ -1456,6 +1388,7 @@ export type LibraryCreateWithoutEmployeesInput = {
   refunds?: Prisma.RefundCreateNestedManyWithoutLibraryInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutLibraryInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutLibraryInput
+  subscriptions?: Prisma.LibrarySubscriptionCreateNestedManyWithoutLibraryInput
   settings?: Prisma.LibrarySettingCreateNestedOneWithoutLibraryInput
 }
 
@@ -1472,7 +1405,6 @@ export type LibraryUncheckedCreateWithoutEmployeesInput = {
   pincode?: string | null
   openingTime?: string | null
   closingTime?: string | null
-  totalFloors?: number
   totalSeats?: number
   status?: $Enums.LibraryStatus
   registeredAt?: Date | string
@@ -1483,9 +1415,7 @@ export type LibraryUncheckedCreateWithoutEmployeesInput = {
   updatedAt?: Date | string
   owners?: Prisma.LibraryOwnerUncheckedCreateNestedManyWithoutLibraryInput
   userRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutLibraryInput
-  floors?: Prisma.FloorUncheckedCreateNestedManyWithoutLibraryInput
-  sections?: Prisma.SectionUncheckedCreateNestedManyWithoutLibraryInput
-  seatCategories?: Prisma.SeatCategoryUncheckedCreateNestedManyWithoutLibraryInput
+  monthlyPlans?: Prisma.MonthlyPlanUncheckedCreateNestedManyWithoutLibraryInput
   seats?: Prisma.SeatUncheckedCreateNestedManyWithoutLibraryInput
   students?: Prisma.StudentUncheckedCreateNestedManyWithoutLibraryInput
   membershipPlans?: Prisma.MembershipPlanUncheckedCreateNestedManyWithoutLibraryInput
@@ -1495,6 +1425,7 @@ export type LibraryUncheckedCreateWithoutEmployeesInput = {
   refunds?: Prisma.RefundUncheckedCreateNestedManyWithoutLibraryInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutLibraryInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutLibraryInput
+  subscriptions?: Prisma.LibrarySubscriptionUncheckedCreateNestedManyWithoutLibraryInput
   settings?: Prisma.LibrarySettingUncheckedCreateNestedOneWithoutLibraryInput
 }
 
@@ -1527,7 +1458,6 @@ export type LibraryUpdateWithoutEmployeesInput = {
   pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   openingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   closingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  totalFloors?: Prisma.IntFieldUpdateOperationsInput | number
   totalSeats?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumLibraryStatusFieldUpdateOperationsInput | $Enums.LibraryStatus
   registeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1538,9 +1468,7 @@ export type LibraryUpdateWithoutEmployeesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   owners?: Prisma.LibraryOwnerUpdateManyWithoutLibraryNestedInput
   userRoles?: Prisma.UserRoleUpdateManyWithoutLibraryNestedInput
-  floors?: Prisma.FloorUpdateManyWithoutLibraryNestedInput
-  sections?: Prisma.SectionUpdateManyWithoutLibraryNestedInput
-  seatCategories?: Prisma.SeatCategoryUpdateManyWithoutLibraryNestedInput
+  monthlyPlans?: Prisma.MonthlyPlanUpdateManyWithoutLibraryNestedInput
   seats?: Prisma.SeatUpdateManyWithoutLibraryNestedInput
   students?: Prisma.StudentUpdateManyWithoutLibraryNestedInput
   membershipPlans?: Prisma.MembershipPlanUpdateManyWithoutLibraryNestedInput
@@ -1550,6 +1478,7 @@ export type LibraryUpdateWithoutEmployeesInput = {
   refunds?: Prisma.RefundUpdateManyWithoutLibraryNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutLibraryNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutLibraryNestedInput
+  subscriptions?: Prisma.LibrarySubscriptionUpdateManyWithoutLibraryNestedInput
   settings?: Prisma.LibrarySettingUpdateOneWithoutLibraryNestedInput
 }
 
@@ -1566,7 +1495,6 @@ export type LibraryUncheckedUpdateWithoutEmployeesInput = {
   pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   openingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   closingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  totalFloors?: Prisma.IntFieldUpdateOperationsInput | number
   totalSeats?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumLibraryStatusFieldUpdateOperationsInput | $Enums.LibraryStatus
   registeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1577,9 +1505,7 @@ export type LibraryUncheckedUpdateWithoutEmployeesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   owners?: Prisma.LibraryOwnerUncheckedUpdateManyWithoutLibraryNestedInput
   userRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutLibraryNestedInput
-  floors?: Prisma.FloorUncheckedUpdateManyWithoutLibraryNestedInput
-  sections?: Prisma.SectionUncheckedUpdateManyWithoutLibraryNestedInput
-  seatCategories?: Prisma.SeatCategoryUncheckedUpdateManyWithoutLibraryNestedInput
+  monthlyPlans?: Prisma.MonthlyPlanUncheckedUpdateManyWithoutLibraryNestedInput
   seats?: Prisma.SeatUncheckedUpdateManyWithoutLibraryNestedInput
   students?: Prisma.StudentUncheckedUpdateManyWithoutLibraryNestedInput
   membershipPlans?: Prisma.MembershipPlanUncheckedUpdateManyWithoutLibraryNestedInput
@@ -1589,10 +1515,11 @@ export type LibraryUncheckedUpdateWithoutEmployeesInput = {
   refunds?: Prisma.RefundUncheckedUpdateManyWithoutLibraryNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutLibraryNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutLibraryNestedInput
+  subscriptions?: Prisma.LibrarySubscriptionUncheckedUpdateManyWithoutLibraryNestedInput
   settings?: Prisma.LibrarySettingUncheckedUpdateOneWithoutLibraryNestedInput
 }
 
-export type LibraryCreateWithoutFloorsInput = {
+export type LibraryCreateWithoutMonthlyPlansInput = {
   id?: string
   code: string
   name: string
@@ -1605,7 +1532,6 @@ export type LibraryCreateWithoutFloorsInput = {
   pincode?: string | null
   openingTime?: string | null
   closingTime?: string | null
-  totalFloors?: number
   totalSeats?: number
   status?: $Enums.LibraryStatus
   registeredAt?: Date | string
@@ -1617,8 +1543,6 @@ export type LibraryCreateWithoutFloorsInput = {
   owners?: Prisma.LibraryOwnerCreateNestedManyWithoutLibraryInput
   employees?: Prisma.LibraryEmployeeCreateNestedManyWithoutLibraryInput
   userRoles?: Prisma.UserRoleCreateNestedManyWithoutLibraryInput
-  sections?: Prisma.SectionCreateNestedManyWithoutLibraryInput
-  seatCategories?: Prisma.SeatCategoryCreateNestedManyWithoutLibraryInput
   seats?: Prisma.SeatCreateNestedManyWithoutLibraryInput
   students?: Prisma.StudentCreateNestedManyWithoutLibraryInput
   membershipPlans?: Prisma.MembershipPlanCreateNestedManyWithoutLibraryInput
@@ -1628,10 +1552,11 @@ export type LibraryCreateWithoutFloorsInput = {
   refunds?: Prisma.RefundCreateNestedManyWithoutLibraryInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutLibraryInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutLibraryInput
+  subscriptions?: Prisma.LibrarySubscriptionCreateNestedManyWithoutLibraryInput
   settings?: Prisma.LibrarySettingCreateNestedOneWithoutLibraryInput
 }
 
-export type LibraryUncheckedCreateWithoutFloorsInput = {
+export type LibraryUncheckedCreateWithoutMonthlyPlansInput = {
   id?: string
   code: string
   name: string
@@ -1644,7 +1569,6 @@ export type LibraryUncheckedCreateWithoutFloorsInput = {
   pincode?: string | null
   openingTime?: string | null
   closingTime?: string | null
-  totalFloors?: number
   totalSeats?: number
   status?: $Enums.LibraryStatus
   registeredAt?: Date | string
@@ -1656,8 +1580,6 @@ export type LibraryUncheckedCreateWithoutFloorsInput = {
   owners?: Prisma.LibraryOwnerUncheckedCreateNestedManyWithoutLibraryInput
   employees?: Prisma.LibraryEmployeeUncheckedCreateNestedManyWithoutLibraryInput
   userRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutLibraryInput
-  sections?: Prisma.SectionUncheckedCreateNestedManyWithoutLibraryInput
-  seatCategories?: Prisma.SeatCategoryUncheckedCreateNestedManyWithoutLibraryInput
   seats?: Prisma.SeatUncheckedCreateNestedManyWithoutLibraryInput
   students?: Prisma.StudentUncheckedCreateNestedManyWithoutLibraryInput
   membershipPlans?: Prisma.MembershipPlanUncheckedCreateNestedManyWithoutLibraryInput
@@ -1667,26 +1589,27 @@ export type LibraryUncheckedCreateWithoutFloorsInput = {
   refunds?: Prisma.RefundUncheckedCreateNestedManyWithoutLibraryInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutLibraryInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutLibraryInput
+  subscriptions?: Prisma.LibrarySubscriptionUncheckedCreateNestedManyWithoutLibraryInput
   settings?: Prisma.LibrarySettingUncheckedCreateNestedOneWithoutLibraryInput
 }
 
-export type LibraryCreateOrConnectWithoutFloorsInput = {
+export type LibraryCreateOrConnectWithoutMonthlyPlansInput = {
   where: Prisma.LibraryWhereUniqueInput
-  create: Prisma.XOR<Prisma.LibraryCreateWithoutFloorsInput, Prisma.LibraryUncheckedCreateWithoutFloorsInput>
+  create: Prisma.XOR<Prisma.LibraryCreateWithoutMonthlyPlansInput, Prisma.LibraryUncheckedCreateWithoutMonthlyPlansInput>
 }
 
-export type LibraryUpsertWithoutFloorsInput = {
-  update: Prisma.XOR<Prisma.LibraryUpdateWithoutFloorsInput, Prisma.LibraryUncheckedUpdateWithoutFloorsInput>
-  create: Prisma.XOR<Prisma.LibraryCreateWithoutFloorsInput, Prisma.LibraryUncheckedCreateWithoutFloorsInput>
+export type LibraryUpsertWithoutMonthlyPlansInput = {
+  update: Prisma.XOR<Prisma.LibraryUpdateWithoutMonthlyPlansInput, Prisma.LibraryUncheckedUpdateWithoutMonthlyPlansInput>
+  create: Prisma.XOR<Prisma.LibraryCreateWithoutMonthlyPlansInput, Prisma.LibraryUncheckedCreateWithoutMonthlyPlansInput>
   where?: Prisma.LibraryWhereInput
 }
 
-export type LibraryUpdateToOneWithWhereWithoutFloorsInput = {
+export type LibraryUpdateToOneWithWhereWithoutMonthlyPlansInput = {
   where?: Prisma.LibraryWhereInput
-  data: Prisma.XOR<Prisma.LibraryUpdateWithoutFloorsInput, Prisma.LibraryUncheckedUpdateWithoutFloorsInput>
+  data: Prisma.XOR<Prisma.LibraryUpdateWithoutMonthlyPlansInput, Prisma.LibraryUncheckedUpdateWithoutMonthlyPlansInput>
 }
 
-export type LibraryUpdateWithoutFloorsInput = {
+export type LibraryUpdateWithoutMonthlyPlansInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1699,7 +1622,6 @@ export type LibraryUpdateWithoutFloorsInput = {
   pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   openingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   closingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  totalFloors?: Prisma.IntFieldUpdateOperationsInput | number
   totalSeats?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumLibraryStatusFieldUpdateOperationsInput | $Enums.LibraryStatus
   registeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1711,8 +1633,6 @@ export type LibraryUpdateWithoutFloorsInput = {
   owners?: Prisma.LibraryOwnerUpdateManyWithoutLibraryNestedInput
   employees?: Prisma.LibraryEmployeeUpdateManyWithoutLibraryNestedInput
   userRoles?: Prisma.UserRoleUpdateManyWithoutLibraryNestedInput
-  sections?: Prisma.SectionUpdateManyWithoutLibraryNestedInput
-  seatCategories?: Prisma.SeatCategoryUpdateManyWithoutLibraryNestedInput
   seats?: Prisma.SeatUpdateManyWithoutLibraryNestedInput
   students?: Prisma.StudentUpdateManyWithoutLibraryNestedInput
   membershipPlans?: Prisma.MembershipPlanUpdateManyWithoutLibraryNestedInput
@@ -1722,10 +1642,11 @@ export type LibraryUpdateWithoutFloorsInput = {
   refunds?: Prisma.RefundUpdateManyWithoutLibraryNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutLibraryNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutLibraryNestedInput
+  subscriptions?: Prisma.LibrarySubscriptionUpdateManyWithoutLibraryNestedInput
   settings?: Prisma.LibrarySettingUpdateOneWithoutLibraryNestedInput
 }
 
-export type LibraryUncheckedUpdateWithoutFloorsInput = {
+export type LibraryUncheckedUpdateWithoutMonthlyPlansInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1738,7 +1659,6 @@ export type LibraryUncheckedUpdateWithoutFloorsInput = {
   pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   openingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   closingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  totalFloors?: Prisma.IntFieldUpdateOperationsInput | number
   totalSeats?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumLibraryStatusFieldUpdateOperationsInput | $Enums.LibraryStatus
   registeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1750,8 +1670,6 @@ export type LibraryUncheckedUpdateWithoutFloorsInput = {
   owners?: Prisma.LibraryOwnerUncheckedUpdateManyWithoutLibraryNestedInput
   employees?: Prisma.LibraryEmployeeUncheckedUpdateManyWithoutLibraryNestedInput
   userRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutLibraryNestedInput
-  sections?: Prisma.SectionUncheckedUpdateManyWithoutLibraryNestedInput
-  seatCategories?: Prisma.SeatCategoryUncheckedUpdateManyWithoutLibraryNestedInput
   seats?: Prisma.SeatUncheckedUpdateManyWithoutLibraryNestedInput
   students?: Prisma.StudentUncheckedUpdateManyWithoutLibraryNestedInput
   membershipPlans?: Prisma.MembershipPlanUncheckedUpdateManyWithoutLibraryNestedInput
@@ -1761,350 +1679,7 @@ export type LibraryUncheckedUpdateWithoutFloorsInput = {
   refunds?: Prisma.RefundUncheckedUpdateManyWithoutLibraryNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutLibraryNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutLibraryNestedInput
-  settings?: Prisma.LibrarySettingUncheckedUpdateOneWithoutLibraryNestedInput
-}
-
-export type LibraryCreateWithoutSectionsInput = {
-  id?: string
-  code: string
-  name: string
-  description?: string | null
-  contactNumber?: string | null
-  email?: string | null
-  address?: string | null
-  city?: string | null
-  state?: string | null
-  pincode?: string | null
-  openingTime?: string | null
-  closingTime?: string | null
-  totalFloors?: number
-  totalSeats?: number
-  status?: $Enums.LibraryStatus
-  registeredAt?: Date | string
-  timezone?: string
-  membershipRequired?: boolean
-  expiryAlertDays?: Prisma.LibraryCreateexpiryAlertDaysInput | number[]
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  owners?: Prisma.LibraryOwnerCreateNestedManyWithoutLibraryInput
-  employees?: Prisma.LibraryEmployeeCreateNestedManyWithoutLibraryInput
-  userRoles?: Prisma.UserRoleCreateNestedManyWithoutLibraryInput
-  floors?: Prisma.FloorCreateNestedManyWithoutLibraryInput
-  seatCategories?: Prisma.SeatCategoryCreateNestedManyWithoutLibraryInput
-  seats?: Prisma.SeatCreateNestedManyWithoutLibraryInput
-  students?: Prisma.StudentCreateNestedManyWithoutLibraryInput
-  membershipPlans?: Prisma.MembershipPlanCreateNestedManyWithoutLibraryInput
-  memberships?: Prisma.MembershipCreateNestedManyWithoutLibraryInput
-  bookings?: Prisma.BookingCreateNestedManyWithoutLibraryInput
-  payments?: Prisma.PaymentCreateNestedManyWithoutLibraryInput
-  refunds?: Prisma.RefundCreateNestedManyWithoutLibraryInput
-  invoices?: Prisma.InvoiceCreateNestedManyWithoutLibraryInput
-  notifications?: Prisma.NotificationCreateNestedManyWithoutLibraryInput
-  settings?: Prisma.LibrarySettingCreateNestedOneWithoutLibraryInput
-}
-
-export type LibraryUncheckedCreateWithoutSectionsInput = {
-  id?: string
-  code: string
-  name: string
-  description?: string | null
-  contactNumber?: string | null
-  email?: string | null
-  address?: string | null
-  city?: string | null
-  state?: string | null
-  pincode?: string | null
-  openingTime?: string | null
-  closingTime?: string | null
-  totalFloors?: number
-  totalSeats?: number
-  status?: $Enums.LibraryStatus
-  registeredAt?: Date | string
-  timezone?: string
-  membershipRequired?: boolean
-  expiryAlertDays?: Prisma.LibraryCreateexpiryAlertDaysInput | number[]
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  owners?: Prisma.LibraryOwnerUncheckedCreateNestedManyWithoutLibraryInput
-  employees?: Prisma.LibraryEmployeeUncheckedCreateNestedManyWithoutLibraryInput
-  userRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutLibraryInput
-  floors?: Prisma.FloorUncheckedCreateNestedManyWithoutLibraryInput
-  seatCategories?: Prisma.SeatCategoryUncheckedCreateNestedManyWithoutLibraryInput
-  seats?: Prisma.SeatUncheckedCreateNestedManyWithoutLibraryInput
-  students?: Prisma.StudentUncheckedCreateNestedManyWithoutLibraryInput
-  membershipPlans?: Prisma.MembershipPlanUncheckedCreateNestedManyWithoutLibraryInput
-  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutLibraryInput
-  bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutLibraryInput
-  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutLibraryInput
-  refunds?: Prisma.RefundUncheckedCreateNestedManyWithoutLibraryInput
-  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutLibraryInput
-  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutLibraryInput
-  settings?: Prisma.LibrarySettingUncheckedCreateNestedOneWithoutLibraryInput
-}
-
-export type LibraryCreateOrConnectWithoutSectionsInput = {
-  where: Prisma.LibraryWhereUniqueInput
-  create: Prisma.XOR<Prisma.LibraryCreateWithoutSectionsInput, Prisma.LibraryUncheckedCreateWithoutSectionsInput>
-}
-
-export type LibraryUpsertWithoutSectionsInput = {
-  update: Prisma.XOR<Prisma.LibraryUpdateWithoutSectionsInput, Prisma.LibraryUncheckedUpdateWithoutSectionsInput>
-  create: Prisma.XOR<Prisma.LibraryCreateWithoutSectionsInput, Prisma.LibraryUncheckedCreateWithoutSectionsInput>
-  where?: Prisma.LibraryWhereInput
-}
-
-export type LibraryUpdateToOneWithWhereWithoutSectionsInput = {
-  where?: Prisma.LibraryWhereInput
-  data: Prisma.XOR<Prisma.LibraryUpdateWithoutSectionsInput, Prisma.LibraryUncheckedUpdateWithoutSectionsInput>
-}
-
-export type LibraryUpdateWithoutSectionsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  code?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  contactNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  openingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  closingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  totalFloors?: Prisma.IntFieldUpdateOperationsInput | number
-  totalSeats?: Prisma.IntFieldUpdateOperationsInput | number
-  status?: Prisma.EnumLibraryStatusFieldUpdateOperationsInput | $Enums.LibraryStatus
-  registeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  timezone?: Prisma.StringFieldUpdateOperationsInput | string
-  membershipRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  expiryAlertDays?: Prisma.LibraryUpdateexpiryAlertDaysInput | number[]
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  owners?: Prisma.LibraryOwnerUpdateManyWithoutLibraryNestedInput
-  employees?: Prisma.LibraryEmployeeUpdateManyWithoutLibraryNestedInput
-  userRoles?: Prisma.UserRoleUpdateManyWithoutLibraryNestedInput
-  floors?: Prisma.FloorUpdateManyWithoutLibraryNestedInput
-  seatCategories?: Prisma.SeatCategoryUpdateManyWithoutLibraryNestedInput
-  seats?: Prisma.SeatUpdateManyWithoutLibraryNestedInput
-  students?: Prisma.StudentUpdateManyWithoutLibraryNestedInput
-  membershipPlans?: Prisma.MembershipPlanUpdateManyWithoutLibraryNestedInput
-  memberships?: Prisma.MembershipUpdateManyWithoutLibraryNestedInput
-  bookings?: Prisma.BookingUpdateManyWithoutLibraryNestedInput
-  payments?: Prisma.PaymentUpdateManyWithoutLibraryNestedInput
-  refunds?: Prisma.RefundUpdateManyWithoutLibraryNestedInput
-  invoices?: Prisma.InvoiceUpdateManyWithoutLibraryNestedInput
-  notifications?: Prisma.NotificationUpdateManyWithoutLibraryNestedInput
-  settings?: Prisma.LibrarySettingUpdateOneWithoutLibraryNestedInput
-}
-
-export type LibraryUncheckedUpdateWithoutSectionsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  code?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  contactNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  openingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  closingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  totalFloors?: Prisma.IntFieldUpdateOperationsInput | number
-  totalSeats?: Prisma.IntFieldUpdateOperationsInput | number
-  status?: Prisma.EnumLibraryStatusFieldUpdateOperationsInput | $Enums.LibraryStatus
-  registeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  timezone?: Prisma.StringFieldUpdateOperationsInput | string
-  membershipRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  expiryAlertDays?: Prisma.LibraryUpdateexpiryAlertDaysInput | number[]
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  owners?: Prisma.LibraryOwnerUncheckedUpdateManyWithoutLibraryNestedInput
-  employees?: Prisma.LibraryEmployeeUncheckedUpdateManyWithoutLibraryNestedInput
-  userRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutLibraryNestedInput
-  floors?: Prisma.FloorUncheckedUpdateManyWithoutLibraryNestedInput
-  seatCategories?: Prisma.SeatCategoryUncheckedUpdateManyWithoutLibraryNestedInput
-  seats?: Prisma.SeatUncheckedUpdateManyWithoutLibraryNestedInput
-  students?: Prisma.StudentUncheckedUpdateManyWithoutLibraryNestedInput
-  membershipPlans?: Prisma.MembershipPlanUncheckedUpdateManyWithoutLibraryNestedInput
-  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutLibraryNestedInput
-  bookings?: Prisma.BookingUncheckedUpdateManyWithoutLibraryNestedInput
-  payments?: Prisma.PaymentUncheckedUpdateManyWithoutLibraryNestedInput
-  refunds?: Prisma.RefundUncheckedUpdateManyWithoutLibraryNestedInput
-  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutLibraryNestedInput
-  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutLibraryNestedInput
-  settings?: Prisma.LibrarySettingUncheckedUpdateOneWithoutLibraryNestedInput
-}
-
-export type LibraryCreateWithoutSeatCategoriesInput = {
-  id?: string
-  code: string
-  name: string
-  description?: string | null
-  contactNumber?: string | null
-  email?: string | null
-  address?: string | null
-  city?: string | null
-  state?: string | null
-  pincode?: string | null
-  openingTime?: string | null
-  closingTime?: string | null
-  totalFloors?: number
-  totalSeats?: number
-  status?: $Enums.LibraryStatus
-  registeredAt?: Date | string
-  timezone?: string
-  membershipRequired?: boolean
-  expiryAlertDays?: Prisma.LibraryCreateexpiryAlertDaysInput | number[]
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  owners?: Prisma.LibraryOwnerCreateNestedManyWithoutLibraryInput
-  employees?: Prisma.LibraryEmployeeCreateNestedManyWithoutLibraryInput
-  userRoles?: Prisma.UserRoleCreateNestedManyWithoutLibraryInput
-  floors?: Prisma.FloorCreateNestedManyWithoutLibraryInput
-  sections?: Prisma.SectionCreateNestedManyWithoutLibraryInput
-  seats?: Prisma.SeatCreateNestedManyWithoutLibraryInput
-  students?: Prisma.StudentCreateNestedManyWithoutLibraryInput
-  membershipPlans?: Prisma.MembershipPlanCreateNestedManyWithoutLibraryInput
-  memberships?: Prisma.MembershipCreateNestedManyWithoutLibraryInput
-  bookings?: Prisma.BookingCreateNestedManyWithoutLibraryInput
-  payments?: Prisma.PaymentCreateNestedManyWithoutLibraryInput
-  refunds?: Prisma.RefundCreateNestedManyWithoutLibraryInput
-  invoices?: Prisma.InvoiceCreateNestedManyWithoutLibraryInput
-  notifications?: Prisma.NotificationCreateNestedManyWithoutLibraryInput
-  settings?: Prisma.LibrarySettingCreateNestedOneWithoutLibraryInput
-}
-
-export type LibraryUncheckedCreateWithoutSeatCategoriesInput = {
-  id?: string
-  code: string
-  name: string
-  description?: string | null
-  contactNumber?: string | null
-  email?: string | null
-  address?: string | null
-  city?: string | null
-  state?: string | null
-  pincode?: string | null
-  openingTime?: string | null
-  closingTime?: string | null
-  totalFloors?: number
-  totalSeats?: number
-  status?: $Enums.LibraryStatus
-  registeredAt?: Date | string
-  timezone?: string
-  membershipRequired?: boolean
-  expiryAlertDays?: Prisma.LibraryCreateexpiryAlertDaysInput | number[]
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  owners?: Prisma.LibraryOwnerUncheckedCreateNestedManyWithoutLibraryInput
-  employees?: Prisma.LibraryEmployeeUncheckedCreateNestedManyWithoutLibraryInput
-  userRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutLibraryInput
-  floors?: Prisma.FloorUncheckedCreateNestedManyWithoutLibraryInput
-  sections?: Prisma.SectionUncheckedCreateNestedManyWithoutLibraryInput
-  seats?: Prisma.SeatUncheckedCreateNestedManyWithoutLibraryInput
-  students?: Prisma.StudentUncheckedCreateNestedManyWithoutLibraryInput
-  membershipPlans?: Prisma.MembershipPlanUncheckedCreateNestedManyWithoutLibraryInput
-  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutLibraryInput
-  bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutLibraryInput
-  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutLibraryInput
-  refunds?: Prisma.RefundUncheckedCreateNestedManyWithoutLibraryInput
-  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutLibraryInput
-  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutLibraryInput
-  settings?: Prisma.LibrarySettingUncheckedCreateNestedOneWithoutLibraryInput
-}
-
-export type LibraryCreateOrConnectWithoutSeatCategoriesInput = {
-  where: Prisma.LibraryWhereUniqueInput
-  create: Prisma.XOR<Prisma.LibraryCreateWithoutSeatCategoriesInput, Prisma.LibraryUncheckedCreateWithoutSeatCategoriesInput>
-}
-
-export type LibraryUpsertWithoutSeatCategoriesInput = {
-  update: Prisma.XOR<Prisma.LibraryUpdateWithoutSeatCategoriesInput, Prisma.LibraryUncheckedUpdateWithoutSeatCategoriesInput>
-  create: Prisma.XOR<Prisma.LibraryCreateWithoutSeatCategoriesInput, Prisma.LibraryUncheckedCreateWithoutSeatCategoriesInput>
-  where?: Prisma.LibraryWhereInput
-}
-
-export type LibraryUpdateToOneWithWhereWithoutSeatCategoriesInput = {
-  where?: Prisma.LibraryWhereInput
-  data: Prisma.XOR<Prisma.LibraryUpdateWithoutSeatCategoriesInput, Prisma.LibraryUncheckedUpdateWithoutSeatCategoriesInput>
-}
-
-export type LibraryUpdateWithoutSeatCategoriesInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  code?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  contactNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  openingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  closingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  totalFloors?: Prisma.IntFieldUpdateOperationsInput | number
-  totalSeats?: Prisma.IntFieldUpdateOperationsInput | number
-  status?: Prisma.EnumLibraryStatusFieldUpdateOperationsInput | $Enums.LibraryStatus
-  registeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  timezone?: Prisma.StringFieldUpdateOperationsInput | string
-  membershipRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  expiryAlertDays?: Prisma.LibraryUpdateexpiryAlertDaysInput | number[]
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  owners?: Prisma.LibraryOwnerUpdateManyWithoutLibraryNestedInput
-  employees?: Prisma.LibraryEmployeeUpdateManyWithoutLibraryNestedInput
-  userRoles?: Prisma.UserRoleUpdateManyWithoutLibraryNestedInput
-  floors?: Prisma.FloorUpdateManyWithoutLibraryNestedInput
-  sections?: Prisma.SectionUpdateManyWithoutLibraryNestedInput
-  seats?: Prisma.SeatUpdateManyWithoutLibraryNestedInput
-  students?: Prisma.StudentUpdateManyWithoutLibraryNestedInput
-  membershipPlans?: Prisma.MembershipPlanUpdateManyWithoutLibraryNestedInput
-  memberships?: Prisma.MembershipUpdateManyWithoutLibraryNestedInput
-  bookings?: Prisma.BookingUpdateManyWithoutLibraryNestedInput
-  payments?: Prisma.PaymentUpdateManyWithoutLibraryNestedInput
-  refunds?: Prisma.RefundUpdateManyWithoutLibraryNestedInput
-  invoices?: Prisma.InvoiceUpdateManyWithoutLibraryNestedInput
-  notifications?: Prisma.NotificationUpdateManyWithoutLibraryNestedInput
-  settings?: Prisma.LibrarySettingUpdateOneWithoutLibraryNestedInput
-}
-
-export type LibraryUncheckedUpdateWithoutSeatCategoriesInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  code?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  contactNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  openingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  closingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  totalFloors?: Prisma.IntFieldUpdateOperationsInput | number
-  totalSeats?: Prisma.IntFieldUpdateOperationsInput | number
-  status?: Prisma.EnumLibraryStatusFieldUpdateOperationsInput | $Enums.LibraryStatus
-  registeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  timezone?: Prisma.StringFieldUpdateOperationsInput | string
-  membershipRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  expiryAlertDays?: Prisma.LibraryUpdateexpiryAlertDaysInput | number[]
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  owners?: Prisma.LibraryOwnerUncheckedUpdateManyWithoutLibraryNestedInput
-  employees?: Prisma.LibraryEmployeeUncheckedUpdateManyWithoutLibraryNestedInput
-  userRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutLibraryNestedInput
-  floors?: Prisma.FloorUncheckedUpdateManyWithoutLibraryNestedInput
-  sections?: Prisma.SectionUncheckedUpdateManyWithoutLibraryNestedInput
-  seats?: Prisma.SeatUncheckedUpdateManyWithoutLibraryNestedInput
-  students?: Prisma.StudentUncheckedUpdateManyWithoutLibraryNestedInput
-  membershipPlans?: Prisma.MembershipPlanUncheckedUpdateManyWithoutLibraryNestedInput
-  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutLibraryNestedInput
-  bookings?: Prisma.BookingUncheckedUpdateManyWithoutLibraryNestedInput
-  payments?: Prisma.PaymentUncheckedUpdateManyWithoutLibraryNestedInput
-  refunds?: Prisma.RefundUncheckedUpdateManyWithoutLibraryNestedInput
-  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutLibraryNestedInput
-  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutLibraryNestedInput
+  subscriptions?: Prisma.LibrarySubscriptionUncheckedUpdateManyWithoutLibraryNestedInput
   settings?: Prisma.LibrarySettingUncheckedUpdateOneWithoutLibraryNestedInput
 }
 
@@ -2121,7 +1696,6 @@ export type LibraryCreateWithoutSeatsInput = {
   pincode?: string | null
   openingTime?: string | null
   closingTime?: string | null
-  totalFloors?: number
   totalSeats?: number
   status?: $Enums.LibraryStatus
   registeredAt?: Date | string
@@ -2133,9 +1707,7 @@ export type LibraryCreateWithoutSeatsInput = {
   owners?: Prisma.LibraryOwnerCreateNestedManyWithoutLibraryInput
   employees?: Prisma.LibraryEmployeeCreateNestedManyWithoutLibraryInput
   userRoles?: Prisma.UserRoleCreateNestedManyWithoutLibraryInput
-  floors?: Prisma.FloorCreateNestedManyWithoutLibraryInput
-  sections?: Prisma.SectionCreateNestedManyWithoutLibraryInput
-  seatCategories?: Prisma.SeatCategoryCreateNestedManyWithoutLibraryInput
+  monthlyPlans?: Prisma.MonthlyPlanCreateNestedManyWithoutLibraryInput
   students?: Prisma.StudentCreateNestedManyWithoutLibraryInput
   membershipPlans?: Prisma.MembershipPlanCreateNestedManyWithoutLibraryInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutLibraryInput
@@ -2144,6 +1716,7 @@ export type LibraryCreateWithoutSeatsInput = {
   refunds?: Prisma.RefundCreateNestedManyWithoutLibraryInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutLibraryInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutLibraryInput
+  subscriptions?: Prisma.LibrarySubscriptionCreateNestedManyWithoutLibraryInput
   settings?: Prisma.LibrarySettingCreateNestedOneWithoutLibraryInput
 }
 
@@ -2160,7 +1733,6 @@ export type LibraryUncheckedCreateWithoutSeatsInput = {
   pincode?: string | null
   openingTime?: string | null
   closingTime?: string | null
-  totalFloors?: number
   totalSeats?: number
   status?: $Enums.LibraryStatus
   registeredAt?: Date | string
@@ -2172,9 +1744,7 @@ export type LibraryUncheckedCreateWithoutSeatsInput = {
   owners?: Prisma.LibraryOwnerUncheckedCreateNestedManyWithoutLibraryInput
   employees?: Prisma.LibraryEmployeeUncheckedCreateNestedManyWithoutLibraryInput
   userRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutLibraryInput
-  floors?: Prisma.FloorUncheckedCreateNestedManyWithoutLibraryInput
-  sections?: Prisma.SectionUncheckedCreateNestedManyWithoutLibraryInput
-  seatCategories?: Prisma.SeatCategoryUncheckedCreateNestedManyWithoutLibraryInput
+  monthlyPlans?: Prisma.MonthlyPlanUncheckedCreateNestedManyWithoutLibraryInput
   students?: Prisma.StudentUncheckedCreateNestedManyWithoutLibraryInput
   membershipPlans?: Prisma.MembershipPlanUncheckedCreateNestedManyWithoutLibraryInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutLibraryInput
@@ -2183,6 +1753,7 @@ export type LibraryUncheckedCreateWithoutSeatsInput = {
   refunds?: Prisma.RefundUncheckedCreateNestedManyWithoutLibraryInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutLibraryInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutLibraryInput
+  subscriptions?: Prisma.LibrarySubscriptionUncheckedCreateNestedManyWithoutLibraryInput
   settings?: Prisma.LibrarySettingUncheckedCreateNestedOneWithoutLibraryInput
 }
 
@@ -2215,7 +1786,6 @@ export type LibraryUpdateWithoutSeatsInput = {
   pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   openingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   closingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  totalFloors?: Prisma.IntFieldUpdateOperationsInput | number
   totalSeats?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumLibraryStatusFieldUpdateOperationsInput | $Enums.LibraryStatus
   registeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2227,9 +1797,7 @@ export type LibraryUpdateWithoutSeatsInput = {
   owners?: Prisma.LibraryOwnerUpdateManyWithoutLibraryNestedInput
   employees?: Prisma.LibraryEmployeeUpdateManyWithoutLibraryNestedInput
   userRoles?: Prisma.UserRoleUpdateManyWithoutLibraryNestedInput
-  floors?: Prisma.FloorUpdateManyWithoutLibraryNestedInput
-  sections?: Prisma.SectionUpdateManyWithoutLibraryNestedInput
-  seatCategories?: Prisma.SeatCategoryUpdateManyWithoutLibraryNestedInput
+  monthlyPlans?: Prisma.MonthlyPlanUpdateManyWithoutLibraryNestedInput
   students?: Prisma.StudentUpdateManyWithoutLibraryNestedInput
   membershipPlans?: Prisma.MembershipPlanUpdateManyWithoutLibraryNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutLibraryNestedInput
@@ -2238,6 +1806,7 @@ export type LibraryUpdateWithoutSeatsInput = {
   refunds?: Prisma.RefundUpdateManyWithoutLibraryNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutLibraryNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutLibraryNestedInput
+  subscriptions?: Prisma.LibrarySubscriptionUpdateManyWithoutLibraryNestedInput
   settings?: Prisma.LibrarySettingUpdateOneWithoutLibraryNestedInput
 }
 
@@ -2254,7 +1823,6 @@ export type LibraryUncheckedUpdateWithoutSeatsInput = {
   pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   openingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   closingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  totalFloors?: Prisma.IntFieldUpdateOperationsInput | number
   totalSeats?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumLibraryStatusFieldUpdateOperationsInput | $Enums.LibraryStatus
   registeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2266,9 +1834,7 @@ export type LibraryUncheckedUpdateWithoutSeatsInput = {
   owners?: Prisma.LibraryOwnerUncheckedUpdateManyWithoutLibraryNestedInput
   employees?: Prisma.LibraryEmployeeUncheckedUpdateManyWithoutLibraryNestedInput
   userRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutLibraryNestedInput
-  floors?: Prisma.FloorUncheckedUpdateManyWithoutLibraryNestedInput
-  sections?: Prisma.SectionUncheckedUpdateManyWithoutLibraryNestedInput
-  seatCategories?: Prisma.SeatCategoryUncheckedUpdateManyWithoutLibraryNestedInput
+  monthlyPlans?: Prisma.MonthlyPlanUncheckedUpdateManyWithoutLibraryNestedInput
   students?: Prisma.StudentUncheckedUpdateManyWithoutLibraryNestedInput
   membershipPlans?: Prisma.MembershipPlanUncheckedUpdateManyWithoutLibraryNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutLibraryNestedInput
@@ -2277,6 +1843,7 @@ export type LibraryUncheckedUpdateWithoutSeatsInput = {
   refunds?: Prisma.RefundUncheckedUpdateManyWithoutLibraryNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutLibraryNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutLibraryNestedInput
+  subscriptions?: Prisma.LibrarySubscriptionUncheckedUpdateManyWithoutLibraryNestedInput
   settings?: Prisma.LibrarySettingUncheckedUpdateOneWithoutLibraryNestedInput
 }
 
@@ -2293,7 +1860,6 @@ export type LibraryCreateWithoutStudentsInput = {
   pincode?: string | null
   openingTime?: string | null
   closingTime?: string | null
-  totalFloors?: number
   totalSeats?: number
   status?: $Enums.LibraryStatus
   registeredAt?: Date | string
@@ -2305,9 +1871,7 @@ export type LibraryCreateWithoutStudentsInput = {
   owners?: Prisma.LibraryOwnerCreateNestedManyWithoutLibraryInput
   employees?: Prisma.LibraryEmployeeCreateNestedManyWithoutLibraryInput
   userRoles?: Prisma.UserRoleCreateNestedManyWithoutLibraryInput
-  floors?: Prisma.FloorCreateNestedManyWithoutLibraryInput
-  sections?: Prisma.SectionCreateNestedManyWithoutLibraryInput
-  seatCategories?: Prisma.SeatCategoryCreateNestedManyWithoutLibraryInput
+  monthlyPlans?: Prisma.MonthlyPlanCreateNestedManyWithoutLibraryInput
   seats?: Prisma.SeatCreateNestedManyWithoutLibraryInput
   membershipPlans?: Prisma.MembershipPlanCreateNestedManyWithoutLibraryInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutLibraryInput
@@ -2316,6 +1880,7 @@ export type LibraryCreateWithoutStudentsInput = {
   refunds?: Prisma.RefundCreateNestedManyWithoutLibraryInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutLibraryInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutLibraryInput
+  subscriptions?: Prisma.LibrarySubscriptionCreateNestedManyWithoutLibraryInput
   settings?: Prisma.LibrarySettingCreateNestedOneWithoutLibraryInput
 }
 
@@ -2332,7 +1897,6 @@ export type LibraryUncheckedCreateWithoutStudentsInput = {
   pincode?: string | null
   openingTime?: string | null
   closingTime?: string | null
-  totalFloors?: number
   totalSeats?: number
   status?: $Enums.LibraryStatus
   registeredAt?: Date | string
@@ -2344,9 +1908,7 @@ export type LibraryUncheckedCreateWithoutStudentsInput = {
   owners?: Prisma.LibraryOwnerUncheckedCreateNestedManyWithoutLibraryInput
   employees?: Prisma.LibraryEmployeeUncheckedCreateNestedManyWithoutLibraryInput
   userRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutLibraryInput
-  floors?: Prisma.FloorUncheckedCreateNestedManyWithoutLibraryInput
-  sections?: Prisma.SectionUncheckedCreateNestedManyWithoutLibraryInput
-  seatCategories?: Prisma.SeatCategoryUncheckedCreateNestedManyWithoutLibraryInput
+  monthlyPlans?: Prisma.MonthlyPlanUncheckedCreateNestedManyWithoutLibraryInput
   seats?: Prisma.SeatUncheckedCreateNestedManyWithoutLibraryInput
   membershipPlans?: Prisma.MembershipPlanUncheckedCreateNestedManyWithoutLibraryInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutLibraryInput
@@ -2355,6 +1917,7 @@ export type LibraryUncheckedCreateWithoutStudentsInput = {
   refunds?: Prisma.RefundUncheckedCreateNestedManyWithoutLibraryInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutLibraryInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutLibraryInput
+  subscriptions?: Prisma.LibrarySubscriptionUncheckedCreateNestedManyWithoutLibraryInput
   settings?: Prisma.LibrarySettingUncheckedCreateNestedOneWithoutLibraryInput
 }
 
@@ -2387,7 +1950,6 @@ export type LibraryUpdateWithoutStudentsInput = {
   pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   openingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   closingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  totalFloors?: Prisma.IntFieldUpdateOperationsInput | number
   totalSeats?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumLibraryStatusFieldUpdateOperationsInput | $Enums.LibraryStatus
   registeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2399,9 +1961,7 @@ export type LibraryUpdateWithoutStudentsInput = {
   owners?: Prisma.LibraryOwnerUpdateManyWithoutLibraryNestedInput
   employees?: Prisma.LibraryEmployeeUpdateManyWithoutLibraryNestedInput
   userRoles?: Prisma.UserRoleUpdateManyWithoutLibraryNestedInput
-  floors?: Prisma.FloorUpdateManyWithoutLibraryNestedInput
-  sections?: Prisma.SectionUpdateManyWithoutLibraryNestedInput
-  seatCategories?: Prisma.SeatCategoryUpdateManyWithoutLibraryNestedInput
+  monthlyPlans?: Prisma.MonthlyPlanUpdateManyWithoutLibraryNestedInput
   seats?: Prisma.SeatUpdateManyWithoutLibraryNestedInput
   membershipPlans?: Prisma.MembershipPlanUpdateManyWithoutLibraryNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutLibraryNestedInput
@@ -2410,6 +1970,7 @@ export type LibraryUpdateWithoutStudentsInput = {
   refunds?: Prisma.RefundUpdateManyWithoutLibraryNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutLibraryNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutLibraryNestedInput
+  subscriptions?: Prisma.LibrarySubscriptionUpdateManyWithoutLibraryNestedInput
   settings?: Prisma.LibrarySettingUpdateOneWithoutLibraryNestedInput
 }
 
@@ -2426,7 +1987,6 @@ export type LibraryUncheckedUpdateWithoutStudentsInput = {
   pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   openingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   closingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  totalFloors?: Prisma.IntFieldUpdateOperationsInput | number
   totalSeats?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumLibraryStatusFieldUpdateOperationsInput | $Enums.LibraryStatus
   registeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2438,9 +1998,7 @@ export type LibraryUncheckedUpdateWithoutStudentsInput = {
   owners?: Prisma.LibraryOwnerUncheckedUpdateManyWithoutLibraryNestedInput
   employees?: Prisma.LibraryEmployeeUncheckedUpdateManyWithoutLibraryNestedInput
   userRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutLibraryNestedInput
-  floors?: Prisma.FloorUncheckedUpdateManyWithoutLibraryNestedInput
-  sections?: Prisma.SectionUncheckedUpdateManyWithoutLibraryNestedInput
-  seatCategories?: Prisma.SeatCategoryUncheckedUpdateManyWithoutLibraryNestedInput
+  monthlyPlans?: Prisma.MonthlyPlanUncheckedUpdateManyWithoutLibraryNestedInput
   seats?: Prisma.SeatUncheckedUpdateManyWithoutLibraryNestedInput
   membershipPlans?: Prisma.MembershipPlanUncheckedUpdateManyWithoutLibraryNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutLibraryNestedInput
@@ -2449,6 +2007,7 @@ export type LibraryUncheckedUpdateWithoutStudentsInput = {
   refunds?: Prisma.RefundUncheckedUpdateManyWithoutLibraryNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutLibraryNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutLibraryNestedInput
+  subscriptions?: Prisma.LibrarySubscriptionUncheckedUpdateManyWithoutLibraryNestedInput
   settings?: Prisma.LibrarySettingUncheckedUpdateOneWithoutLibraryNestedInput
 }
 
@@ -2465,7 +2024,6 @@ export type LibraryCreateWithoutMembershipPlansInput = {
   pincode?: string | null
   openingTime?: string | null
   closingTime?: string | null
-  totalFloors?: number
   totalSeats?: number
   status?: $Enums.LibraryStatus
   registeredAt?: Date | string
@@ -2477,9 +2035,7 @@ export type LibraryCreateWithoutMembershipPlansInput = {
   owners?: Prisma.LibraryOwnerCreateNestedManyWithoutLibraryInput
   employees?: Prisma.LibraryEmployeeCreateNestedManyWithoutLibraryInput
   userRoles?: Prisma.UserRoleCreateNestedManyWithoutLibraryInput
-  floors?: Prisma.FloorCreateNestedManyWithoutLibraryInput
-  sections?: Prisma.SectionCreateNestedManyWithoutLibraryInput
-  seatCategories?: Prisma.SeatCategoryCreateNestedManyWithoutLibraryInput
+  monthlyPlans?: Prisma.MonthlyPlanCreateNestedManyWithoutLibraryInput
   seats?: Prisma.SeatCreateNestedManyWithoutLibraryInput
   students?: Prisma.StudentCreateNestedManyWithoutLibraryInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutLibraryInput
@@ -2488,6 +2044,7 @@ export type LibraryCreateWithoutMembershipPlansInput = {
   refunds?: Prisma.RefundCreateNestedManyWithoutLibraryInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutLibraryInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutLibraryInput
+  subscriptions?: Prisma.LibrarySubscriptionCreateNestedManyWithoutLibraryInput
   settings?: Prisma.LibrarySettingCreateNestedOneWithoutLibraryInput
 }
 
@@ -2504,7 +2061,6 @@ export type LibraryUncheckedCreateWithoutMembershipPlansInput = {
   pincode?: string | null
   openingTime?: string | null
   closingTime?: string | null
-  totalFloors?: number
   totalSeats?: number
   status?: $Enums.LibraryStatus
   registeredAt?: Date | string
@@ -2516,9 +2072,7 @@ export type LibraryUncheckedCreateWithoutMembershipPlansInput = {
   owners?: Prisma.LibraryOwnerUncheckedCreateNestedManyWithoutLibraryInput
   employees?: Prisma.LibraryEmployeeUncheckedCreateNestedManyWithoutLibraryInput
   userRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutLibraryInput
-  floors?: Prisma.FloorUncheckedCreateNestedManyWithoutLibraryInput
-  sections?: Prisma.SectionUncheckedCreateNestedManyWithoutLibraryInput
-  seatCategories?: Prisma.SeatCategoryUncheckedCreateNestedManyWithoutLibraryInput
+  monthlyPlans?: Prisma.MonthlyPlanUncheckedCreateNestedManyWithoutLibraryInput
   seats?: Prisma.SeatUncheckedCreateNestedManyWithoutLibraryInput
   students?: Prisma.StudentUncheckedCreateNestedManyWithoutLibraryInput
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutLibraryInput
@@ -2527,6 +2081,7 @@ export type LibraryUncheckedCreateWithoutMembershipPlansInput = {
   refunds?: Prisma.RefundUncheckedCreateNestedManyWithoutLibraryInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutLibraryInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutLibraryInput
+  subscriptions?: Prisma.LibrarySubscriptionUncheckedCreateNestedManyWithoutLibraryInput
   settings?: Prisma.LibrarySettingUncheckedCreateNestedOneWithoutLibraryInput
 }
 
@@ -2559,7 +2114,6 @@ export type LibraryUpdateWithoutMembershipPlansInput = {
   pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   openingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   closingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  totalFloors?: Prisma.IntFieldUpdateOperationsInput | number
   totalSeats?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumLibraryStatusFieldUpdateOperationsInput | $Enums.LibraryStatus
   registeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2571,9 +2125,7 @@ export type LibraryUpdateWithoutMembershipPlansInput = {
   owners?: Prisma.LibraryOwnerUpdateManyWithoutLibraryNestedInput
   employees?: Prisma.LibraryEmployeeUpdateManyWithoutLibraryNestedInput
   userRoles?: Prisma.UserRoleUpdateManyWithoutLibraryNestedInput
-  floors?: Prisma.FloorUpdateManyWithoutLibraryNestedInput
-  sections?: Prisma.SectionUpdateManyWithoutLibraryNestedInput
-  seatCategories?: Prisma.SeatCategoryUpdateManyWithoutLibraryNestedInput
+  monthlyPlans?: Prisma.MonthlyPlanUpdateManyWithoutLibraryNestedInput
   seats?: Prisma.SeatUpdateManyWithoutLibraryNestedInput
   students?: Prisma.StudentUpdateManyWithoutLibraryNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutLibraryNestedInput
@@ -2582,6 +2134,7 @@ export type LibraryUpdateWithoutMembershipPlansInput = {
   refunds?: Prisma.RefundUpdateManyWithoutLibraryNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutLibraryNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutLibraryNestedInput
+  subscriptions?: Prisma.LibrarySubscriptionUpdateManyWithoutLibraryNestedInput
   settings?: Prisma.LibrarySettingUpdateOneWithoutLibraryNestedInput
 }
 
@@ -2598,7 +2151,6 @@ export type LibraryUncheckedUpdateWithoutMembershipPlansInput = {
   pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   openingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   closingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  totalFloors?: Prisma.IntFieldUpdateOperationsInput | number
   totalSeats?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumLibraryStatusFieldUpdateOperationsInput | $Enums.LibraryStatus
   registeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2610,9 +2162,7 @@ export type LibraryUncheckedUpdateWithoutMembershipPlansInput = {
   owners?: Prisma.LibraryOwnerUncheckedUpdateManyWithoutLibraryNestedInput
   employees?: Prisma.LibraryEmployeeUncheckedUpdateManyWithoutLibraryNestedInput
   userRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutLibraryNestedInput
-  floors?: Prisma.FloorUncheckedUpdateManyWithoutLibraryNestedInput
-  sections?: Prisma.SectionUncheckedUpdateManyWithoutLibraryNestedInput
-  seatCategories?: Prisma.SeatCategoryUncheckedUpdateManyWithoutLibraryNestedInput
+  monthlyPlans?: Prisma.MonthlyPlanUncheckedUpdateManyWithoutLibraryNestedInput
   seats?: Prisma.SeatUncheckedUpdateManyWithoutLibraryNestedInput
   students?: Prisma.StudentUncheckedUpdateManyWithoutLibraryNestedInput
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutLibraryNestedInput
@@ -2621,6 +2171,7 @@ export type LibraryUncheckedUpdateWithoutMembershipPlansInput = {
   refunds?: Prisma.RefundUncheckedUpdateManyWithoutLibraryNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutLibraryNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutLibraryNestedInput
+  subscriptions?: Prisma.LibrarySubscriptionUncheckedUpdateManyWithoutLibraryNestedInput
   settings?: Prisma.LibrarySettingUncheckedUpdateOneWithoutLibraryNestedInput
 }
 
@@ -2637,7 +2188,6 @@ export type LibraryCreateWithoutMembershipsInput = {
   pincode?: string | null
   openingTime?: string | null
   closingTime?: string | null
-  totalFloors?: number
   totalSeats?: number
   status?: $Enums.LibraryStatus
   registeredAt?: Date | string
@@ -2649,9 +2199,7 @@ export type LibraryCreateWithoutMembershipsInput = {
   owners?: Prisma.LibraryOwnerCreateNestedManyWithoutLibraryInput
   employees?: Prisma.LibraryEmployeeCreateNestedManyWithoutLibraryInput
   userRoles?: Prisma.UserRoleCreateNestedManyWithoutLibraryInput
-  floors?: Prisma.FloorCreateNestedManyWithoutLibraryInput
-  sections?: Prisma.SectionCreateNestedManyWithoutLibraryInput
-  seatCategories?: Prisma.SeatCategoryCreateNestedManyWithoutLibraryInput
+  monthlyPlans?: Prisma.MonthlyPlanCreateNestedManyWithoutLibraryInput
   seats?: Prisma.SeatCreateNestedManyWithoutLibraryInput
   students?: Prisma.StudentCreateNestedManyWithoutLibraryInput
   membershipPlans?: Prisma.MembershipPlanCreateNestedManyWithoutLibraryInput
@@ -2660,6 +2208,7 @@ export type LibraryCreateWithoutMembershipsInput = {
   refunds?: Prisma.RefundCreateNestedManyWithoutLibraryInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutLibraryInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutLibraryInput
+  subscriptions?: Prisma.LibrarySubscriptionCreateNestedManyWithoutLibraryInput
   settings?: Prisma.LibrarySettingCreateNestedOneWithoutLibraryInput
 }
 
@@ -2676,7 +2225,6 @@ export type LibraryUncheckedCreateWithoutMembershipsInput = {
   pincode?: string | null
   openingTime?: string | null
   closingTime?: string | null
-  totalFloors?: number
   totalSeats?: number
   status?: $Enums.LibraryStatus
   registeredAt?: Date | string
@@ -2688,9 +2236,7 @@ export type LibraryUncheckedCreateWithoutMembershipsInput = {
   owners?: Prisma.LibraryOwnerUncheckedCreateNestedManyWithoutLibraryInput
   employees?: Prisma.LibraryEmployeeUncheckedCreateNestedManyWithoutLibraryInput
   userRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutLibraryInput
-  floors?: Prisma.FloorUncheckedCreateNestedManyWithoutLibraryInput
-  sections?: Prisma.SectionUncheckedCreateNestedManyWithoutLibraryInput
-  seatCategories?: Prisma.SeatCategoryUncheckedCreateNestedManyWithoutLibraryInput
+  monthlyPlans?: Prisma.MonthlyPlanUncheckedCreateNestedManyWithoutLibraryInput
   seats?: Prisma.SeatUncheckedCreateNestedManyWithoutLibraryInput
   students?: Prisma.StudentUncheckedCreateNestedManyWithoutLibraryInput
   membershipPlans?: Prisma.MembershipPlanUncheckedCreateNestedManyWithoutLibraryInput
@@ -2699,6 +2245,7 @@ export type LibraryUncheckedCreateWithoutMembershipsInput = {
   refunds?: Prisma.RefundUncheckedCreateNestedManyWithoutLibraryInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutLibraryInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutLibraryInput
+  subscriptions?: Prisma.LibrarySubscriptionUncheckedCreateNestedManyWithoutLibraryInput
   settings?: Prisma.LibrarySettingUncheckedCreateNestedOneWithoutLibraryInput
 }
 
@@ -2731,7 +2278,6 @@ export type LibraryUpdateWithoutMembershipsInput = {
   pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   openingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   closingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  totalFloors?: Prisma.IntFieldUpdateOperationsInput | number
   totalSeats?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumLibraryStatusFieldUpdateOperationsInput | $Enums.LibraryStatus
   registeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2743,9 +2289,7 @@ export type LibraryUpdateWithoutMembershipsInput = {
   owners?: Prisma.LibraryOwnerUpdateManyWithoutLibraryNestedInput
   employees?: Prisma.LibraryEmployeeUpdateManyWithoutLibraryNestedInput
   userRoles?: Prisma.UserRoleUpdateManyWithoutLibraryNestedInput
-  floors?: Prisma.FloorUpdateManyWithoutLibraryNestedInput
-  sections?: Prisma.SectionUpdateManyWithoutLibraryNestedInput
-  seatCategories?: Prisma.SeatCategoryUpdateManyWithoutLibraryNestedInput
+  monthlyPlans?: Prisma.MonthlyPlanUpdateManyWithoutLibraryNestedInput
   seats?: Prisma.SeatUpdateManyWithoutLibraryNestedInput
   students?: Prisma.StudentUpdateManyWithoutLibraryNestedInput
   membershipPlans?: Prisma.MembershipPlanUpdateManyWithoutLibraryNestedInput
@@ -2754,6 +2298,7 @@ export type LibraryUpdateWithoutMembershipsInput = {
   refunds?: Prisma.RefundUpdateManyWithoutLibraryNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutLibraryNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutLibraryNestedInput
+  subscriptions?: Prisma.LibrarySubscriptionUpdateManyWithoutLibraryNestedInput
   settings?: Prisma.LibrarySettingUpdateOneWithoutLibraryNestedInput
 }
 
@@ -2770,7 +2315,6 @@ export type LibraryUncheckedUpdateWithoutMembershipsInput = {
   pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   openingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   closingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  totalFloors?: Prisma.IntFieldUpdateOperationsInput | number
   totalSeats?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumLibraryStatusFieldUpdateOperationsInput | $Enums.LibraryStatus
   registeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2782,9 +2326,7 @@ export type LibraryUncheckedUpdateWithoutMembershipsInput = {
   owners?: Prisma.LibraryOwnerUncheckedUpdateManyWithoutLibraryNestedInput
   employees?: Prisma.LibraryEmployeeUncheckedUpdateManyWithoutLibraryNestedInput
   userRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutLibraryNestedInput
-  floors?: Prisma.FloorUncheckedUpdateManyWithoutLibraryNestedInput
-  sections?: Prisma.SectionUncheckedUpdateManyWithoutLibraryNestedInput
-  seatCategories?: Prisma.SeatCategoryUncheckedUpdateManyWithoutLibraryNestedInput
+  monthlyPlans?: Prisma.MonthlyPlanUncheckedUpdateManyWithoutLibraryNestedInput
   seats?: Prisma.SeatUncheckedUpdateManyWithoutLibraryNestedInput
   students?: Prisma.StudentUncheckedUpdateManyWithoutLibraryNestedInput
   membershipPlans?: Prisma.MembershipPlanUncheckedUpdateManyWithoutLibraryNestedInput
@@ -2793,6 +2335,7 @@ export type LibraryUncheckedUpdateWithoutMembershipsInput = {
   refunds?: Prisma.RefundUncheckedUpdateManyWithoutLibraryNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutLibraryNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutLibraryNestedInput
+  subscriptions?: Prisma.LibrarySubscriptionUncheckedUpdateManyWithoutLibraryNestedInput
   settings?: Prisma.LibrarySettingUncheckedUpdateOneWithoutLibraryNestedInput
 }
 
@@ -2809,7 +2352,6 @@ export type LibraryCreateWithoutBookingsInput = {
   pincode?: string | null
   openingTime?: string | null
   closingTime?: string | null
-  totalFloors?: number
   totalSeats?: number
   status?: $Enums.LibraryStatus
   registeredAt?: Date | string
@@ -2821,9 +2363,7 @@ export type LibraryCreateWithoutBookingsInput = {
   owners?: Prisma.LibraryOwnerCreateNestedManyWithoutLibraryInput
   employees?: Prisma.LibraryEmployeeCreateNestedManyWithoutLibraryInput
   userRoles?: Prisma.UserRoleCreateNestedManyWithoutLibraryInput
-  floors?: Prisma.FloorCreateNestedManyWithoutLibraryInput
-  sections?: Prisma.SectionCreateNestedManyWithoutLibraryInput
-  seatCategories?: Prisma.SeatCategoryCreateNestedManyWithoutLibraryInput
+  monthlyPlans?: Prisma.MonthlyPlanCreateNestedManyWithoutLibraryInput
   seats?: Prisma.SeatCreateNestedManyWithoutLibraryInput
   students?: Prisma.StudentCreateNestedManyWithoutLibraryInput
   membershipPlans?: Prisma.MembershipPlanCreateNestedManyWithoutLibraryInput
@@ -2832,6 +2372,7 @@ export type LibraryCreateWithoutBookingsInput = {
   refunds?: Prisma.RefundCreateNestedManyWithoutLibraryInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutLibraryInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutLibraryInput
+  subscriptions?: Prisma.LibrarySubscriptionCreateNestedManyWithoutLibraryInput
   settings?: Prisma.LibrarySettingCreateNestedOneWithoutLibraryInput
 }
 
@@ -2848,7 +2389,6 @@ export type LibraryUncheckedCreateWithoutBookingsInput = {
   pincode?: string | null
   openingTime?: string | null
   closingTime?: string | null
-  totalFloors?: number
   totalSeats?: number
   status?: $Enums.LibraryStatus
   registeredAt?: Date | string
@@ -2860,9 +2400,7 @@ export type LibraryUncheckedCreateWithoutBookingsInput = {
   owners?: Prisma.LibraryOwnerUncheckedCreateNestedManyWithoutLibraryInput
   employees?: Prisma.LibraryEmployeeUncheckedCreateNestedManyWithoutLibraryInput
   userRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutLibraryInput
-  floors?: Prisma.FloorUncheckedCreateNestedManyWithoutLibraryInput
-  sections?: Prisma.SectionUncheckedCreateNestedManyWithoutLibraryInput
-  seatCategories?: Prisma.SeatCategoryUncheckedCreateNestedManyWithoutLibraryInput
+  monthlyPlans?: Prisma.MonthlyPlanUncheckedCreateNestedManyWithoutLibraryInput
   seats?: Prisma.SeatUncheckedCreateNestedManyWithoutLibraryInput
   students?: Prisma.StudentUncheckedCreateNestedManyWithoutLibraryInput
   membershipPlans?: Prisma.MembershipPlanUncheckedCreateNestedManyWithoutLibraryInput
@@ -2871,6 +2409,7 @@ export type LibraryUncheckedCreateWithoutBookingsInput = {
   refunds?: Prisma.RefundUncheckedCreateNestedManyWithoutLibraryInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutLibraryInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutLibraryInput
+  subscriptions?: Prisma.LibrarySubscriptionUncheckedCreateNestedManyWithoutLibraryInput
   settings?: Prisma.LibrarySettingUncheckedCreateNestedOneWithoutLibraryInput
 }
 
@@ -2903,7 +2442,6 @@ export type LibraryUpdateWithoutBookingsInput = {
   pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   openingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   closingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  totalFloors?: Prisma.IntFieldUpdateOperationsInput | number
   totalSeats?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumLibraryStatusFieldUpdateOperationsInput | $Enums.LibraryStatus
   registeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2915,9 +2453,7 @@ export type LibraryUpdateWithoutBookingsInput = {
   owners?: Prisma.LibraryOwnerUpdateManyWithoutLibraryNestedInput
   employees?: Prisma.LibraryEmployeeUpdateManyWithoutLibraryNestedInput
   userRoles?: Prisma.UserRoleUpdateManyWithoutLibraryNestedInput
-  floors?: Prisma.FloorUpdateManyWithoutLibraryNestedInput
-  sections?: Prisma.SectionUpdateManyWithoutLibraryNestedInput
-  seatCategories?: Prisma.SeatCategoryUpdateManyWithoutLibraryNestedInput
+  monthlyPlans?: Prisma.MonthlyPlanUpdateManyWithoutLibraryNestedInput
   seats?: Prisma.SeatUpdateManyWithoutLibraryNestedInput
   students?: Prisma.StudentUpdateManyWithoutLibraryNestedInput
   membershipPlans?: Prisma.MembershipPlanUpdateManyWithoutLibraryNestedInput
@@ -2926,6 +2462,7 @@ export type LibraryUpdateWithoutBookingsInput = {
   refunds?: Prisma.RefundUpdateManyWithoutLibraryNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutLibraryNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutLibraryNestedInput
+  subscriptions?: Prisma.LibrarySubscriptionUpdateManyWithoutLibraryNestedInput
   settings?: Prisma.LibrarySettingUpdateOneWithoutLibraryNestedInput
 }
 
@@ -2942,7 +2479,6 @@ export type LibraryUncheckedUpdateWithoutBookingsInput = {
   pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   openingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   closingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  totalFloors?: Prisma.IntFieldUpdateOperationsInput | number
   totalSeats?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumLibraryStatusFieldUpdateOperationsInput | $Enums.LibraryStatus
   registeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2954,9 +2490,7 @@ export type LibraryUncheckedUpdateWithoutBookingsInput = {
   owners?: Prisma.LibraryOwnerUncheckedUpdateManyWithoutLibraryNestedInput
   employees?: Prisma.LibraryEmployeeUncheckedUpdateManyWithoutLibraryNestedInput
   userRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutLibraryNestedInput
-  floors?: Prisma.FloorUncheckedUpdateManyWithoutLibraryNestedInput
-  sections?: Prisma.SectionUncheckedUpdateManyWithoutLibraryNestedInput
-  seatCategories?: Prisma.SeatCategoryUncheckedUpdateManyWithoutLibraryNestedInput
+  monthlyPlans?: Prisma.MonthlyPlanUncheckedUpdateManyWithoutLibraryNestedInput
   seats?: Prisma.SeatUncheckedUpdateManyWithoutLibraryNestedInput
   students?: Prisma.StudentUncheckedUpdateManyWithoutLibraryNestedInput
   membershipPlans?: Prisma.MembershipPlanUncheckedUpdateManyWithoutLibraryNestedInput
@@ -2965,6 +2499,7 @@ export type LibraryUncheckedUpdateWithoutBookingsInput = {
   refunds?: Prisma.RefundUncheckedUpdateManyWithoutLibraryNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutLibraryNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutLibraryNestedInput
+  subscriptions?: Prisma.LibrarySubscriptionUncheckedUpdateManyWithoutLibraryNestedInput
   settings?: Prisma.LibrarySettingUncheckedUpdateOneWithoutLibraryNestedInput
 }
 
@@ -2981,7 +2516,6 @@ export type LibraryCreateWithoutPaymentsInput = {
   pincode?: string | null
   openingTime?: string | null
   closingTime?: string | null
-  totalFloors?: number
   totalSeats?: number
   status?: $Enums.LibraryStatus
   registeredAt?: Date | string
@@ -2993,9 +2527,7 @@ export type LibraryCreateWithoutPaymentsInput = {
   owners?: Prisma.LibraryOwnerCreateNestedManyWithoutLibraryInput
   employees?: Prisma.LibraryEmployeeCreateNestedManyWithoutLibraryInput
   userRoles?: Prisma.UserRoleCreateNestedManyWithoutLibraryInput
-  floors?: Prisma.FloorCreateNestedManyWithoutLibraryInput
-  sections?: Prisma.SectionCreateNestedManyWithoutLibraryInput
-  seatCategories?: Prisma.SeatCategoryCreateNestedManyWithoutLibraryInput
+  monthlyPlans?: Prisma.MonthlyPlanCreateNestedManyWithoutLibraryInput
   seats?: Prisma.SeatCreateNestedManyWithoutLibraryInput
   students?: Prisma.StudentCreateNestedManyWithoutLibraryInput
   membershipPlans?: Prisma.MembershipPlanCreateNestedManyWithoutLibraryInput
@@ -3004,6 +2536,7 @@ export type LibraryCreateWithoutPaymentsInput = {
   refunds?: Prisma.RefundCreateNestedManyWithoutLibraryInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutLibraryInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutLibraryInput
+  subscriptions?: Prisma.LibrarySubscriptionCreateNestedManyWithoutLibraryInput
   settings?: Prisma.LibrarySettingCreateNestedOneWithoutLibraryInput
 }
 
@@ -3020,7 +2553,6 @@ export type LibraryUncheckedCreateWithoutPaymentsInput = {
   pincode?: string | null
   openingTime?: string | null
   closingTime?: string | null
-  totalFloors?: number
   totalSeats?: number
   status?: $Enums.LibraryStatus
   registeredAt?: Date | string
@@ -3032,9 +2564,7 @@ export type LibraryUncheckedCreateWithoutPaymentsInput = {
   owners?: Prisma.LibraryOwnerUncheckedCreateNestedManyWithoutLibraryInput
   employees?: Prisma.LibraryEmployeeUncheckedCreateNestedManyWithoutLibraryInput
   userRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutLibraryInput
-  floors?: Prisma.FloorUncheckedCreateNestedManyWithoutLibraryInput
-  sections?: Prisma.SectionUncheckedCreateNestedManyWithoutLibraryInput
-  seatCategories?: Prisma.SeatCategoryUncheckedCreateNestedManyWithoutLibraryInput
+  monthlyPlans?: Prisma.MonthlyPlanUncheckedCreateNestedManyWithoutLibraryInput
   seats?: Prisma.SeatUncheckedCreateNestedManyWithoutLibraryInput
   students?: Prisma.StudentUncheckedCreateNestedManyWithoutLibraryInput
   membershipPlans?: Prisma.MembershipPlanUncheckedCreateNestedManyWithoutLibraryInput
@@ -3043,6 +2573,7 @@ export type LibraryUncheckedCreateWithoutPaymentsInput = {
   refunds?: Prisma.RefundUncheckedCreateNestedManyWithoutLibraryInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutLibraryInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutLibraryInput
+  subscriptions?: Prisma.LibrarySubscriptionUncheckedCreateNestedManyWithoutLibraryInput
   settings?: Prisma.LibrarySettingUncheckedCreateNestedOneWithoutLibraryInput
 }
 
@@ -3075,7 +2606,6 @@ export type LibraryUpdateWithoutPaymentsInput = {
   pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   openingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   closingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  totalFloors?: Prisma.IntFieldUpdateOperationsInput | number
   totalSeats?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumLibraryStatusFieldUpdateOperationsInput | $Enums.LibraryStatus
   registeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3087,9 +2617,7 @@ export type LibraryUpdateWithoutPaymentsInput = {
   owners?: Prisma.LibraryOwnerUpdateManyWithoutLibraryNestedInput
   employees?: Prisma.LibraryEmployeeUpdateManyWithoutLibraryNestedInput
   userRoles?: Prisma.UserRoleUpdateManyWithoutLibraryNestedInput
-  floors?: Prisma.FloorUpdateManyWithoutLibraryNestedInput
-  sections?: Prisma.SectionUpdateManyWithoutLibraryNestedInput
-  seatCategories?: Prisma.SeatCategoryUpdateManyWithoutLibraryNestedInput
+  monthlyPlans?: Prisma.MonthlyPlanUpdateManyWithoutLibraryNestedInput
   seats?: Prisma.SeatUpdateManyWithoutLibraryNestedInput
   students?: Prisma.StudentUpdateManyWithoutLibraryNestedInput
   membershipPlans?: Prisma.MembershipPlanUpdateManyWithoutLibraryNestedInput
@@ -3098,6 +2626,7 @@ export type LibraryUpdateWithoutPaymentsInput = {
   refunds?: Prisma.RefundUpdateManyWithoutLibraryNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutLibraryNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutLibraryNestedInput
+  subscriptions?: Prisma.LibrarySubscriptionUpdateManyWithoutLibraryNestedInput
   settings?: Prisma.LibrarySettingUpdateOneWithoutLibraryNestedInput
 }
 
@@ -3114,7 +2643,6 @@ export type LibraryUncheckedUpdateWithoutPaymentsInput = {
   pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   openingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   closingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  totalFloors?: Prisma.IntFieldUpdateOperationsInput | number
   totalSeats?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumLibraryStatusFieldUpdateOperationsInput | $Enums.LibraryStatus
   registeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3126,9 +2654,7 @@ export type LibraryUncheckedUpdateWithoutPaymentsInput = {
   owners?: Prisma.LibraryOwnerUncheckedUpdateManyWithoutLibraryNestedInput
   employees?: Prisma.LibraryEmployeeUncheckedUpdateManyWithoutLibraryNestedInput
   userRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutLibraryNestedInput
-  floors?: Prisma.FloorUncheckedUpdateManyWithoutLibraryNestedInput
-  sections?: Prisma.SectionUncheckedUpdateManyWithoutLibraryNestedInput
-  seatCategories?: Prisma.SeatCategoryUncheckedUpdateManyWithoutLibraryNestedInput
+  monthlyPlans?: Prisma.MonthlyPlanUncheckedUpdateManyWithoutLibraryNestedInput
   seats?: Prisma.SeatUncheckedUpdateManyWithoutLibraryNestedInput
   students?: Prisma.StudentUncheckedUpdateManyWithoutLibraryNestedInput
   membershipPlans?: Prisma.MembershipPlanUncheckedUpdateManyWithoutLibraryNestedInput
@@ -3137,6 +2663,7 @@ export type LibraryUncheckedUpdateWithoutPaymentsInput = {
   refunds?: Prisma.RefundUncheckedUpdateManyWithoutLibraryNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutLibraryNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutLibraryNestedInput
+  subscriptions?: Prisma.LibrarySubscriptionUncheckedUpdateManyWithoutLibraryNestedInput
   settings?: Prisma.LibrarySettingUncheckedUpdateOneWithoutLibraryNestedInput
 }
 
@@ -3153,7 +2680,6 @@ export type LibraryCreateWithoutRefundsInput = {
   pincode?: string | null
   openingTime?: string | null
   closingTime?: string | null
-  totalFloors?: number
   totalSeats?: number
   status?: $Enums.LibraryStatus
   registeredAt?: Date | string
@@ -3165,9 +2691,7 @@ export type LibraryCreateWithoutRefundsInput = {
   owners?: Prisma.LibraryOwnerCreateNestedManyWithoutLibraryInput
   employees?: Prisma.LibraryEmployeeCreateNestedManyWithoutLibraryInput
   userRoles?: Prisma.UserRoleCreateNestedManyWithoutLibraryInput
-  floors?: Prisma.FloorCreateNestedManyWithoutLibraryInput
-  sections?: Prisma.SectionCreateNestedManyWithoutLibraryInput
-  seatCategories?: Prisma.SeatCategoryCreateNestedManyWithoutLibraryInput
+  monthlyPlans?: Prisma.MonthlyPlanCreateNestedManyWithoutLibraryInput
   seats?: Prisma.SeatCreateNestedManyWithoutLibraryInput
   students?: Prisma.StudentCreateNestedManyWithoutLibraryInput
   membershipPlans?: Prisma.MembershipPlanCreateNestedManyWithoutLibraryInput
@@ -3176,6 +2700,7 @@ export type LibraryCreateWithoutRefundsInput = {
   payments?: Prisma.PaymentCreateNestedManyWithoutLibraryInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutLibraryInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutLibraryInput
+  subscriptions?: Prisma.LibrarySubscriptionCreateNestedManyWithoutLibraryInput
   settings?: Prisma.LibrarySettingCreateNestedOneWithoutLibraryInput
 }
 
@@ -3192,7 +2717,6 @@ export type LibraryUncheckedCreateWithoutRefundsInput = {
   pincode?: string | null
   openingTime?: string | null
   closingTime?: string | null
-  totalFloors?: number
   totalSeats?: number
   status?: $Enums.LibraryStatus
   registeredAt?: Date | string
@@ -3204,9 +2728,7 @@ export type LibraryUncheckedCreateWithoutRefundsInput = {
   owners?: Prisma.LibraryOwnerUncheckedCreateNestedManyWithoutLibraryInput
   employees?: Prisma.LibraryEmployeeUncheckedCreateNestedManyWithoutLibraryInput
   userRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutLibraryInput
-  floors?: Prisma.FloorUncheckedCreateNestedManyWithoutLibraryInput
-  sections?: Prisma.SectionUncheckedCreateNestedManyWithoutLibraryInput
-  seatCategories?: Prisma.SeatCategoryUncheckedCreateNestedManyWithoutLibraryInput
+  monthlyPlans?: Prisma.MonthlyPlanUncheckedCreateNestedManyWithoutLibraryInput
   seats?: Prisma.SeatUncheckedCreateNestedManyWithoutLibraryInput
   students?: Prisma.StudentUncheckedCreateNestedManyWithoutLibraryInput
   membershipPlans?: Prisma.MembershipPlanUncheckedCreateNestedManyWithoutLibraryInput
@@ -3215,6 +2737,7 @@ export type LibraryUncheckedCreateWithoutRefundsInput = {
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutLibraryInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutLibraryInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutLibraryInput
+  subscriptions?: Prisma.LibrarySubscriptionUncheckedCreateNestedManyWithoutLibraryInput
   settings?: Prisma.LibrarySettingUncheckedCreateNestedOneWithoutLibraryInput
 }
 
@@ -3247,7 +2770,6 @@ export type LibraryUpdateWithoutRefundsInput = {
   pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   openingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   closingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  totalFloors?: Prisma.IntFieldUpdateOperationsInput | number
   totalSeats?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumLibraryStatusFieldUpdateOperationsInput | $Enums.LibraryStatus
   registeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3259,9 +2781,7 @@ export type LibraryUpdateWithoutRefundsInput = {
   owners?: Prisma.LibraryOwnerUpdateManyWithoutLibraryNestedInput
   employees?: Prisma.LibraryEmployeeUpdateManyWithoutLibraryNestedInput
   userRoles?: Prisma.UserRoleUpdateManyWithoutLibraryNestedInput
-  floors?: Prisma.FloorUpdateManyWithoutLibraryNestedInput
-  sections?: Prisma.SectionUpdateManyWithoutLibraryNestedInput
-  seatCategories?: Prisma.SeatCategoryUpdateManyWithoutLibraryNestedInput
+  monthlyPlans?: Prisma.MonthlyPlanUpdateManyWithoutLibraryNestedInput
   seats?: Prisma.SeatUpdateManyWithoutLibraryNestedInput
   students?: Prisma.StudentUpdateManyWithoutLibraryNestedInput
   membershipPlans?: Prisma.MembershipPlanUpdateManyWithoutLibraryNestedInput
@@ -3270,6 +2790,7 @@ export type LibraryUpdateWithoutRefundsInput = {
   payments?: Prisma.PaymentUpdateManyWithoutLibraryNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutLibraryNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutLibraryNestedInput
+  subscriptions?: Prisma.LibrarySubscriptionUpdateManyWithoutLibraryNestedInput
   settings?: Prisma.LibrarySettingUpdateOneWithoutLibraryNestedInput
 }
 
@@ -3286,7 +2807,6 @@ export type LibraryUncheckedUpdateWithoutRefundsInput = {
   pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   openingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   closingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  totalFloors?: Prisma.IntFieldUpdateOperationsInput | number
   totalSeats?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumLibraryStatusFieldUpdateOperationsInput | $Enums.LibraryStatus
   registeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3298,9 +2818,7 @@ export type LibraryUncheckedUpdateWithoutRefundsInput = {
   owners?: Prisma.LibraryOwnerUncheckedUpdateManyWithoutLibraryNestedInput
   employees?: Prisma.LibraryEmployeeUncheckedUpdateManyWithoutLibraryNestedInput
   userRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutLibraryNestedInput
-  floors?: Prisma.FloorUncheckedUpdateManyWithoutLibraryNestedInput
-  sections?: Prisma.SectionUncheckedUpdateManyWithoutLibraryNestedInput
-  seatCategories?: Prisma.SeatCategoryUncheckedUpdateManyWithoutLibraryNestedInput
+  monthlyPlans?: Prisma.MonthlyPlanUncheckedUpdateManyWithoutLibraryNestedInput
   seats?: Prisma.SeatUncheckedUpdateManyWithoutLibraryNestedInput
   students?: Prisma.StudentUncheckedUpdateManyWithoutLibraryNestedInput
   membershipPlans?: Prisma.MembershipPlanUncheckedUpdateManyWithoutLibraryNestedInput
@@ -3309,6 +2827,7 @@ export type LibraryUncheckedUpdateWithoutRefundsInput = {
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutLibraryNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutLibraryNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutLibraryNestedInput
+  subscriptions?: Prisma.LibrarySubscriptionUncheckedUpdateManyWithoutLibraryNestedInput
   settings?: Prisma.LibrarySettingUncheckedUpdateOneWithoutLibraryNestedInput
 }
 
@@ -3325,7 +2844,6 @@ export type LibraryCreateWithoutInvoicesInput = {
   pincode?: string | null
   openingTime?: string | null
   closingTime?: string | null
-  totalFloors?: number
   totalSeats?: number
   status?: $Enums.LibraryStatus
   registeredAt?: Date | string
@@ -3337,9 +2855,7 @@ export type LibraryCreateWithoutInvoicesInput = {
   owners?: Prisma.LibraryOwnerCreateNestedManyWithoutLibraryInput
   employees?: Prisma.LibraryEmployeeCreateNestedManyWithoutLibraryInput
   userRoles?: Prisma.UserRoleCreateNestedManyWithoutLibraryInput
-  floors?: Prisma.FloorCreateNestedManyWithoutLibraryInput
-  sections?: Prisma.SectionCreateNestedManyWithoutLibraryInput
-  seatCategories?: Prisma.SeatCategoryCreateNestedManyWithoutLibraryInput
+  monthlyPlans?: Prisma.MonthlyPlanCreateNestedManyWithoutLibraryInput
   seats?: Prisma.SeatCreateNestedManyWithoutLibraryInput
   students?: Prisma.StudentCreateNestedManyWithoutLibraryInput
   membershipPlans?: Prisma.MembershipPlanCreateNestedManyWithoutLibraryInput
@@ -3348,6 +2864,7 @@ export type LibraryCreateWithoutInvoicesInput = {
   payments?: Prisma.PaymentCreateNestedManyWithoutLibraryInput
   refunds?: Prisma.RefundCreateNestedManyWithoutLibraryInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutLibraryInput
+  subscriptions?: Prisma.LibrarySubscriptionCreateNestedManyWithoutLibraryInput
   settings?: Prisma.LibrarySettingCreateNestedOneWithoutLibraryInput
 }
 
@@ -3364,7 +2881,6 @@ export type LibraryUncheckedCreateWithoutInvoicesInput = {
   pincode?: string | null
   openingTime?: string | null
   closingTime?: string | null
-  totalFloors?: number
   totalSeats?: number
   status?: $Enums.LibraryStatus
   registeredAt?: Date | string
@@ -3376,9 +2892,7 @@ export type LibraryUncheckedCreateWithoutInvoicesInput = {
   owners?: Prisma.LibraryOwnerUncheckedCreateNestedManyWithoutLibraryInput
   employees?: Prisma.LibraryEmployeeUncheckedCreateNestedManyWithoutLibraryInput
   userRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutLibraryInput
-  floors?: Prisma.FloorUncheckedCreateNestedManyWithoutLibraryInput
-  sections?: Prisma.SectionUncheckedCreateNestedManyWithoutLibraryInput
-  seatCategories?: Prisma.SeatCategoryUncheckedCreateNestedManyWithoutLibraryInput
+  monthlyPlans?: Prisma.MonthlyPlanUncheckedCreateNestedManyWithoutLibraryInput
   seats?: Prisma.SeatUncheckedCreateNestedManyWithoutLibraryInput
   students?: Prisma.StudentUncheckedCreateNestedManyWithoutLibraryInput
   membershipPlans?: Prisma.MembershipPlanUncheckedCreateNestedManyWithoutLibraryInput
@@ -3387,6 +2901,7 @@ export type LibraryUncheckedCreateWithoutInvoicesInput = {
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutLibraryInput
   refunds?: Prisma.RefundUncheckedCreateNestedManyWithoutLibraryInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutLibraryInput
+  subscriptions?: Prisma.LibrarySubscriptionUncheckedCreateNestedManyWithoutLibraryInput
   settings?: Prisma.LibrarySettingUncheckedCreateNestedOneWithoutLibraryInput
 }
 
@@ -3419,7 +2934,6 @@ export type LibraryUpdateWithoutInvoicesInput = {
   pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   openingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   closingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  totalFloors?: Prisma.IntFieldUpdateOperationsInput | number
   totalSeats?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumLibraryStatusFieldUpdateOperationsInput | $Enums.LibraryStatus
   registeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3431,9 +2945,7 @@ export type LibraryUpdateWithoutInvoicesInput = {
   owners?: Prisma.LibraryOwnerUpdateManyWithoutLibraryNestedInput
   employees?: Prisma.LibraryEmployeeUpdateManyWithoutLibraryNestedInput
   userRoles?: Prisma.UserRoleUpdateManyWithoutLibraryNestedInput
-  floors?: Prisma.FloorUpdateManyWithoutLibraryNestedInput
-  sections?: Prisma.SectionUpdateManyWithoutLibraryNestedInput
-  seatCategories?: Prisma.SeatCategoryUpdateManyWithoutLibraryNestedInput
+  monthlyPlans?: Prisma.MonthlyPlanUpdateManyWithoutLibraryNestedInput
   seats?: Prisma.SeatUpdateManyWithoutLibraryNestedInput
   students?: Prisma.StudentUpdateManyWithoutLibraryNestedInput
   membershipPlans?: Prisma.MembershipPlanUpdateManyWithoutLibraryNestedInput
@@ -3442,6 +2954,7 @@ export type LibraryUpdateWithoutInvoicesInput = {
   payments?: Prisma.PaymentUpdateManyWithoutLibraryNestedInput
   refunds?: Prisma.RefundUpdateManyWithoutLibraryNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutLibraryNestedInput
+  subscriptions?: Prisma.LibrarySubscriptionUpdateManyWithoutLibraryNestedInput
   settings?: Prisma.LibrarySettingUpdateOneWithoutLibraryNestedInput
 }
 
@@ -3458,7 +2971,6 @@ export type LibraryUncheckedUpdateWithoutInvoicesInput = {
   pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   openingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   closingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  totalFloors?: Prisma.IntFieldUpdateOperationsInput | number
   totalSeats?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumLibraryStatusFieldUpdateOperationsInput | $Enums.LibraryStatus
   registeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3470,9 +2982,7 @@ export type LibraryUncheckedUpdateWithoutInvoicesInput = {
   owners?: Prisma.LibraryOwnerUncheckedUpdateManyWithoutLibraryNestedInput
   employees?: Prisma.LibraryEmployeeUncheckedUpdateManyWithoutLibraryNestedInput
   userRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutLibraryNestedInput
-  floors?: Prisma.FloorUncheckedUpdateManyWithoutLibraryNestedInput
-  sections?: Prisma.SectionUncheckedUpdateManyWithoutLibraryNestedInput
-  seatCategories?: Prisma.SeatCategoryUncheckedUpdateManyWithoutLibraryNestedInput
+  monthlyPlans?: Prisma.MonthlyPlanUncheckedUpdateManyWithoutLibraryNestedInput
   seats?: Prisma.SeatUncheckedUpdateManyWithoutLibraryNestedInput
   students?: Prisma.StudentUncheckedUpdateManyWithoutLibraryNestedInput
   membershipPlans?: Prisma.MembershipPlanUncheckedUpdateManyWithoutLibraryNestedInput
@@ -3481,6 +2991,7 @@ export type LibraryUncheckedUpdateWithoutInvoicesInput = {
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutLibraryNestedInput
   refunds?: Prisma.RefundUncheckedUpdateManyWithoutLibraryNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutLibraryNestedInput
+  subscriptions?: Prisma.LibrarySubscriptionUncheckedUpdateManyWithoutLibraryNestedInput
   settings?: Prisma.LibrarySettingUncheckedUpdateOneWithoutLibraryNestedInput
 }
 
@@ -3497,7 +3008,6 @@ export type LibraryCreateWithoutNotificationsInput = {
   pincode?: string | null
   openingTime?: string | null
   closingTime?: string | null
-  totalFloors?: number
   totalSeats?: number
   status?: $Enums.LibraryStatus
   registeredAt?: Date | string
@@ -3509,9 +3019,7 @@ export type LibraryCreateWithoutNotificationsInput = {
   owners?: Prisma.LibraryOwnerCreateNestedManyWithoutLibraryInput
   employees?: Prisma.LibraryEmployeeCreateNestedManyWithoutLibraryInput
   userRoles?: Prisma.UserRoleCreateNestedManyWithoutLibraryInput
-  floors?: Prisma.FloorCreateNestedManyWithoutLibraryInput
-  sections?: Prisma.SectionCreateNestedManyWithoutLibraryInput
-  seatCategories?: Prisma.SeatCategoryCreateNestedManyWithoutLibraryInput
+  monthlyPlans?: Prisma.MonthlyPlanCreateNestedManyWithoutLibraryInput
   seats?: Prisma.SeatCreateNestedManyWithoutLibraryInput
   students?: Prisma.StudentCreateNestedManyWithoutLibraryInput
   membershipPlans?: Prisma.MembershipPlanCreateNestedManyWithoutLibraryInput
@@ -3520,6 +3028,7 @@ export type LibraryCreateWithoutNotificationsInput = {
   payments?: Prisma.PaymentCreateNestedManyWithoutLibraryInput
   refunds?: Prisma.RefundCreateNestedManyWithoutLibraryInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutLibraryInput
+  subscriptions?: Prisma.LibrarySubscriptionCreateNestedManyWithoutLibraryInput
   settings?: Prisma.LibrarySettingCreateNestedOneWithoutLibraryInput
 }
 
@@ -3536,7 +3045,6 @@ export type LibraryUncheckedCreateWithoutNotificationsInput = {
   pincode?: string | null
   openingTime?: string | null
   closingTime?: string | null
-  totalFloors?: number
   totalSeats?: number
   status?: $Enums.LibraryStatus
   registeredAt?: Date | string
@@ -3548,9 +3056,7 @@ export type LibraryUncheckedCreateWithoutNotificationsInput = {
   owners?: Prisma.LibraryOwnerUncheckedCreateNestedManyWithoutLibraryInput
   employees?: Prisma.LibraryEmployeeUncheckedCreateNestedManyWithoutLibraryInput
   userRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutLibraryInput
-  floors?: Prisma.FloorUncheckedCreateNestedManyWithoutLibraryInput
-  sections?: Prisma.SectionUncheckedCreateNestedManyWithoutLibraryInput
-  seatCategories?: Prisma.SeatCategoryUncheckedCreateNestedManyWithoutLibraryInput
+  monthlyPlans?: Prisma.MonthlyPlanUncheckedCreateNestedManyWithoutLibraryInput
   seats?: Prisma.SeatUncheckedCreateNestedManyWithoutLibraryInput
   students?: Prisma.StudentUncheckedCreateNestedManyWithoutLibraryInput
   membershipPlans?: Prisma.MembershipPlanUncheckedCreateNestedManyWithoutLibraryInput
@@ -3559,6 +3065,7 @@ export type LibraryUncheckedCreateWithoutNotificationsInput = {
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutLibraryInput
   refunds?: Prisma.RefundUncheckedCreateNestedManyWithoutLibraryInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutLibraryInput
+  subscriptions?: Prisma.LibrarySubscriptionUncheckedCreateNestedManyWithoutLibraryInput
   settings?: Prisma.LibrarySettingUncheckedCreateNestedOneWithoutLibraryInput
 }
 
@@ -3591,7 +3098,6 @@ export type LibraryUpdateWithoutNotificationsInput = {
   pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   openingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   closingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  totalFloors?: Prisma.IntFieldUpdateOperationsInput | number
   totalSeats?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumLibraryStatusFieldUpdateOperationsInput | $Enums.LibraryStatus
   registeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3603,9 +3109,7 @@ export type LibraryUpdateWithoutNotificationsInput = {
   owners?: Prisma.LibraryOwnerUpdateManyWithoutLibraryNestedInput
   employees?: Prisma.LibraryEmployeeUpdateManyWithoutLibraryNestedInput
   userRoles?: Prisma.UserRoleUpdateManyWithoutLibraryNestedInput
-  floors?: Prisma.FloorUpdateManyWithoutLibraryNestedInput
-  sections?: Prisma.SectionUpdateManyWithoutLibraryNestedInput
-  seatCategories?: Prisma.SeatCategoryUpdateManyWithoutLibraryNestedInput
+  monthlyPlans?: Prisma.MonthlyPlanUpdateManyWithoutLibraryNestedInput
   seats?: Prisma.SeatUpdateManyWithoutLibraryNestedInput
   students?: Prisma.StudentUpdateManyWithoutLibraryNestedInput
   membershipPlans?: Prisma.MembershipPlanUpdateManyWithoutLibraryNestedInput
@@ -3614,6 +3118,7 @@ export type LibraryUpdateWithoutNotificationsInput = {
   payments?: Prisma.PaymentUpdateManyWithoutLibraryNestedInput
   refunds?: Prisma.RefundUpdateManyWithoutLibraryNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutLibraryNestedInput
+  subscriptions?: Prisma.LibrarySubscriptionUpdateManyWithoutLibraryNestedInput
   settings?: Prisma.LibrarySettingUpdateOneWithoutLibraryNestedInput
 }
 
@@ -3630,7 +3135,6 @@ export type LibraryUncheckedUpdateWithoutNotificationsInput = {
   pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   openingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   closingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  totalFloors?: Prisma.IntFieldUpdateOperationsInput | number
   totalSeats?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumLibraryStatusFieldUpdateOperationsInput | $Enums.LibraryStatus
   registeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3642,9 +3146,7 @@ export type LibraryUncheckedUpdateWithoutNotificationsInput = {
   owners?: Prisma.LibraryOwnerUncheckedUpdateManyWithoutLibraryNestedInput
   employees?: Prisma.LibraryEmployeeUncheckedUpdateManyWithoutLibraryNestedInput
   userRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutLibraryNestedInput
-  floors?: Prisma.FloorUncheckedUpdateManyWithoutLibraryNestedInput
-  sections?: Prisma.SectionUncheckedUpdateManyWithoutLibraryNestedInput
-  seatCategories?: Prisma.SeatCategoryUncheckedUpdateManyWithoutLibraryNestedInput
+  monthlyPlans?: Prisma.MonthlyPlanUncheckedUpdateManyWithoutLibraryNestedInput
   seats?: Prisma.SeatUncheckedUpdateManyWithoutLibraryNestedInput
   students?: Prisma.StudentUncheckedUpdateManyWithoutLibraryNestedInput
   membershipPlans?: Prisma.MembershipPlanUncheckedUpdateManyWithoutLibraryNestedInput
@@ -3653,6 +3155,7 @@ export type LibraryUncheckedUpdateWithoutNotificationsInput = {
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutLibraryNestedInput
   refunds?: Prisma.RefundUncheckedUpdateManyWithoutLibraryNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutLibraryNestedInput
+  subscriptions?: Prisma.LibrarySubscriptionUncheckedUpdateManyWithoutLibraryNestedInput
   settings?: Prisma.LibrarySettingUncheckedUpdateOneWithoutLibraryNestedInput
 }
 
@@ -3669,7 +3172,6 @@ export type LibraryCreateWithoutSettingsInput = {
   pincode?: string | null
   openingTime?: string | null
   closingTime?: string | null
-  totalFloors?: number
   totalSeats?: number
   status?: $Enums.LibraryStatus
   registeredAt?: Date | string
@@ -3681,9 +3183,7 @@ export type LibraryCreateWithoutSettingsInput = {
   owners?: Prisma.LibraryOwnerCreateNestedManyWithoutLibraryInput
   employees?: Prisma.LibraryEmployeeCreateNestedManyWithoutLibraryInput
   userRoles?: Prisma.UserRoleCreateNestedManyWithoutLibraryInput
-  floors?: Prisma.FloorCreateNestedManyWithoutLibraryInput
-  sections?: Prisma.SectionCreateNestedManyWithoutLibraryInput
-  seatCategories?: Prisma.SeatCategoryCreateNestedManyWithoutLibraryInput
+  monthlyPlans?: Prisma.MonthlyPlanCreateNestedManyWithoutLibraryInput
   seats?: Prisma.SeatCreateNestedManyWithoutLibraryInput
   students?: Prisma.StudentCreateNestedManyWithoutLibraryInput
   membershipPlans?: Prisma.MembershipPlanCreateNestedManyWithoutLibraryInput
@@ -3693,6 +3193,7 @@ export type LibraryCreateWithoutSettingsInput = {
   refunds?: Prisma.RefundCreateNestedManyWithoutLibraryInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutLibraryInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutLibraryInput
+  subscriptions?: Prisma.LibrarySubscriptionCreateNestedManyWithoutLibraryInput
 }
 
 export type LibraryUncheckedCreateWithoutSettingsInput = {
@@ -3708,7 +3209,6 @@ export type LibraryUncheckedCreateWithoutSettingsInput = {
   pincode?: string | null
   openingTime?: string | null
   closingTime?: string | null
-  totalFloors?: number
   totalSeats?: number
   status?: $Enums.LibraryStatus
   registeredAt?: Date | string
@@ -3720,9 +3220,7 @@ export type LibraryUncheckedCreateWithoutSettingsInput = {
   owners?: Prisma.LibraryOwnerUncheckedCreateNestedManyWithoutLibraryInput
   employees?: Prisma.LibraryEmployeeUncheckedCreateNestedManyWithoutLibraryInput
   userRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutLibraryInput
-  floors?: Prisma.FloorUncheckedCreateNestedManyWithoutLibraryInput
-  sections?: Prisma.SectionUncheckedCreateNestedManyWithoutLibraryInput
-  seatCategories?: Prisma.SeatCategoryUncheckedCreateNestedManyWithoutLibraryInput
+  monthlyPlans?: Prisma.MonthlyPlanUncheckedCreateNestedManyWithoutLibraryInput
   seats?: Prisma.SeatUncheckedCreateNestedManyWithoutLibraryInput
   students?: Prisma.StudentUncheckedCreateNestedManyWithoutLibraryInput
   membershipPlans?: Prisma.MembershipPlanUncheckedCreateNestedManyWithoutLibraryInput
@@ -3732,6 +3230,7 @@ export type LibraryUncheckedCreateWithoutSettingsInput = {
   refunds?: Prisma.RefundUncheckedCreateNestedManyWithoutLibraryInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutLibraryInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutLibraryInput
+  subscriptions?: Prisma.LibrarySubscriptionUncheckedCreateNestedManyWithoutLibraryInput
 }
 
 export type LibraryCreateOrConnectWithoutSettingsInput = {
@@ -3763,7 +3262,6 @@ export type LibraryUpdateWithoutSettingsInput = {
   pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   openingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   closingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  totalFloors?: Prisma.IntFieldUpdateOperationsInput | number
   totalSeats?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumLibraryStatusFieldUpdateOperationsInput | $Enums.LibraryStatus
   registeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3775,9 +3273,7 @@ export type LibraryUpdateWithoutSettingsInput = {
   owners?: Prisma.LibraryOwnerUpdateManyWithoutLibraryNestedInput
   employees?: Prisma.LibraryEmployeeUpdateManyWithoutLibraryNestedInput
   userRoles?: Prisma.UserRoleUpdateManyWithoutLibraryNestedInput
-  floors?: Prisma.FloorUpdateManyWithoutLibraryNestedInput
-  sections?: Prisma.SectionUpdateManyWithoutLibraryNestedInput
-  seatCategories?: Prisma.SeatCategoryUpdateManyWithoutLibraryNestedInput
+  monthlyPlans?: Prisma.MonthlyPlanUpdateManyWithoutLibraryNestedInput
   seats?: Prisma.SeatUpdateManyWithoutLibraryNestedInput
   students?: Prisma.StudentUpdateManyWithoutLibraryNestedInput
   membershipPlans?: Prisma.MembershipPlanUpdateManyWithoutLibraryNestedInput
@@ -3787,6 +3283,7 @@ export type LibraryUpdateWithoutSettingsInput = {
   refunds?: Prisma.RefundUpdateManyWithoutLibraryNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutLibraryNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutLibraryNestedInput
+  subscriptions?: Prisma.LibrarySubscriptionUpdateManyWithoutLibraryNestedInput
 }
 
 export type LibraryUncheckedUpdateWithoutSettingsInput = {
@@ -3802,7 +3299,6 @@ export type LibraryUncheckedUpdateWithoutSettingsInput = {
   pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   openingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   closingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  totalFloors?: Prisma.IntFieldUpdateOperationsInput | number
   totalSeats?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumLibraryStatusFieldUpdateOperationsInput | $Enums.LibraryStatus
   registeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3814,9 +3310,7 @@ export type LibraryUncheckedUpdateWithoutSettingsInput = {
   owners?: Prisma.LibraryOwnerUncheckedUpdateManyWithoutLibraryNestedInput
   employees?: Prisma.LibraryEmployeeUncheckedUpdateManyWithoutLibraryNestedInput
   userRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutLibraryNestedInput
-  floors?: Prisma.FloorUncheckedUpdateManyWithoutLibraryNestedInput
-  sections?: Prisma.SectionUncheckedUpdateManyWithoutLibraryNestedInput
-  seatCategories?: Prisma.SeatCategoryUncheckedUpdateManyWithoutLibraryNestedInput
+  monthlyPlans?: Prisma.MonthlyPlanUncheckedUpdateManyWithoutLibraryNestedInput
   seats?: Prisma.SeatUncheckedUpdateManyWithoutLibraryNestedInput
   students?: Prisma.StudentUncheckedUpdateManyWithoutLibraryNestedInput
   membershipPlans?: Prisma.MembershipPlanUncheckedUpdateManyWithoutLibraryNestedInput
@@ -3826,6 +3320,171 @@ export type LibraryUncheckedUpdateWithoutSettingsInput = {
   refunds?: Prisma.RefundUncheckedUpdateManyWithoutLibraryNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutLibraryNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutLibraryNestedInput
+  subscriptions?: Prisma.LibrarySubscriptionUncheckedUpdateManyWithoutLibraryNestedInput
+}
+
+export type LibraryCreateWithoutSubscriptionsInput = {
+  id?: string
+  code: string
+  name: string
+  description?: string | null
+  contactNumber?: string | null
+  email?: string | null
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  pincode?: string | null
+  openingTime?: string | null
+  closingTime?: string | null
+  totalSeats?: number
+  status?: $Enums.LibraryStatus
+  registeredAt?: Date | string
+  timezone?: string
+  membershipRequired?: boolean
+  expiryAlertDays?: Prisma.LibraryCreateexpiryAlertDaysInput | number[]
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  owners?: Prisma.LibraryOwnerCreateNestedManyWithoutLibraryInput
+  employees?: Prisma.LibraryEmployeeCreateNestedManyWithoutLibraryInput
+  userRoles?: Prisma.UserRoleCreateNestedManyWithoutLibraryInput
+  monthlyPlans?: Prisma.MonthlyPlanCreateNestedManyWithoutLibraryInput
+  seats?: Prisma.SeatCreateNestedManyWithoutLibraryInput
+  students?: Prisma.StudentCreateNestedManyWithoutLibraryInput
+  membershipPlans?: Prisma.MembershipPlanCreateNestedManyWithoutLibraryInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutLibraryInput
+  bookings?: Prisma.BookingCreateNestedManyWithoutLibraryInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutLibraryInput
+  refunds?: Prisma.RefundCreateNestedManyWithoutLibraryInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutLibraryInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutLibraryInput
+  settings?: Prisma.LibrarySettingCreateNestedOneWithoutLibraryInput
+}
+
+export type LibraryUncheckedCreateWithoutSubscriptionsInput = {
+  id?: string
+  code: string
+  name: string
+  description?: string | null
+  contactNumber?: string | null
+  email?: string | null
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  pincode?: string | null
+  openingTime?: string | null
+  closingTime?: string | null
+  totalSeats?: number
+  status?: $Enums.LibraryStatus
+  registeredAt?: Date | string
+  timezone?: string
+  membershipRequired?: boolean
+  expiryAlertDays?: Prisma.LibraryCreateexpiryAlertDaysInput | number[]
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  owners?: Prisma.LibraryOwnerUncheckedCreateNestedManyWithoutLibraryInput
+  employees?: Prisma.LibraryEmployeeUncheckedCreateNestedManyWithoutLibraryInput
+  userRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutLibraryInput
+  monthlyPlans?: Prisma.MonthlyPlanUncheckedCreateNestedManyWithoutLibraryInput
+  seats?: Prisma.SeatUncheckedCreateNestedManyWithoutLibraryInput
+  students?: Prisma.StudentUncheckedCreateNestedManyWithoutLibraryInput
+  membershipPlans?: Prisma.MembershipPlanUncheckedCreateNestedManyWithoutLibraryInput
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutLibraryInput
+  bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutLibraryInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutLibraryInput
+  refunds?: Prisma.RefundUncheckedCreateNestedManyWithoutLibraryInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutLibraryInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutLibraryInput
+  settings?: Prisma.LibrarySettingUncheckedCreateNestedOneWithoutLibraryInput
+}
+
+export type LibraryCreateOrConnectWithoutSubscriptionsInput = {
+  where: Prisma.LibraryWhereUniqueInput
+  create: Prisma.XOR<Prisma.LibraryCreateWithoutSubscriptionsInput, Prisma.LibraryUncheckedCreateWithoutSubscriptionsInput>
+}
+
+export type LibraryUpsertWithoutSubscriptionsInput = {
+  update: Prisma.XOR<Prisma.LibraryUpdateWithoutSubscriptionsInput, Prisma.LibraryUncheckedUpdateWithoutSubscriptionsInput>
+  create: Prisma.XOR<Prisma.LibraryCreateWithoutSubscriptionsInput, Prisma.LibraryUncheckedCreateWithoutSubscriptionsInput>
+  where?: Prisma.LibraryWhereInput
+}
+
+export type LibraryUpdateToOneWithWhereWithoutSubscriptionsInput = {
+  where?: Prisma.LibraryWhereInput
+  data: Prisma.XOR<Prisma.LibraryUpdateWithoutSubscriptionsInput, Prisma.LibraryUncheckedUpdateWithoutSubscriptionsInput>
+}
+
+export type LibraryUpdateWithoutSubscriptionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  openingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  closingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  totalSeats?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumLibraryStatusFieldUpdateOperationsInput | $Enums.LibraryStatus
+  registeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  membershipRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  expiryAlertDays?: Prisma.LibraryUpdateexpiryAlertDaysInput | number[]
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  owners?: Prisma.LibraryOwnerUpdateManyWithoutLibraryNestedInput
+  employees?: Prisma.LibraryEmployeeUpdateManyWithoutLibraryNestedInput
+  userRoles?: Prisma.UserRoleUpdateManyWithoutLibraryNestedInput
+  monthlyPlans?: Prisma.MonthlyPlanUpdateManyWithoutLibraryNestedInput
+  seats?: Prisma.SeatUpdateManyWithoutLibraryNestedInput
+  students?: Prisma.StudentUpdateManyWithoutLibraryNestedInput
+  membershipPlans?: Prisma.MembershipPlanUpdateManyWithoutLibraryNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutLibraryNestedInput
+  bookings?: Prisma.BookingUpdateManyWithoutLibraryNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutLibraryNestedInput
+  refunds?: Prisma.RefundUpdateManyWithoutLibraryNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutLibraryNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutLibraryNestedInput
+  settings?: Prisma.LibrarySettingUpdateOneWithoutLibraryNestedInput
+}
+
+export type LibraryUncheckedUpdateWithoutSubscriptionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pincode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  openingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  closingTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  totalSeats?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumLibraryStatusFieldUpdateOperationsInput | $Enums.LibraryStatus
+  registeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  membershipRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  expiryAlertDays?: Prisma.LibraryUpdateexpiryAlertDaysInput | number[]
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  owners?: Prisma.LibraryOwnerUncheckedUpdateManyWithoutLibraryNestedInput
+  employees?: Prisma.LibraryEmployeeUncheckedUpdateManyWithoutLibraryNestedInput
+  userRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutLibraryNestedInput
+  monthlyPlans?: Prisma.MonthlyPlanUncheckedUpdateManyWithoutLibraryNestedInput
+  seats?: Prisma.SeatUncheckedUpdateManyWithoutLibraryNestedInput
+  students?: Prisma.StudentUncheckedUpdateManyWithoutLibraryNestedInput
+  membershipPlans?: Prisma.MembershipPlanUncheckedUpdateManyWithoutLibraryNestedInput
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutLibraryNestedInput
+  bookings?: Prisma.BookingUncheckedUpdateManyWithoutLibraryNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutLibraryNestedInput
+  refunds?: Prisma.RefundUncheckedUpdateManyWithoutLibraryNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutLibraryNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutLibraryNestedInput
+  settings?: Prisma.LibrarySettingUncheckedUpdateOneWithoutLibraryNestedInput
 }
 
 
@@ -3837,9 +3496,7 @@ export type LibraryCountOutputType = {
   owners: number
   employees: number
   userRoles: number
-  floors: number
-  sections: number
-  seatCategories: number
+  monthlyPlans: number
   seats: number
   students: number
   membershipPlans: number
@@ -3849,15 +3506,14 @@ export type LibraryCountOutputType = {
   refunds: number
   invoices: number
   notifications: number
+  subscriptions: number
 }
 
 export type LibraryCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   owners?: boolean | LibraryCountOutputTypeCountOwnersArgs
   employees?: boolean | LibraryCountOutputTypeCountEmployeesArgs
   userRoles?: boolean | LibraryCountOutputTypeCountUserRolesArgs
-  floors?: boolean | LibraryCountOutputTypeCountFloorsArgs
-  sections?: boolean | LibraryCountOutputTypeCountSectionsArgs
-  seatCategories?: boolean | LibraryCountOutputTypeCountSeatCategoriesArgs
+  monthlyPlans?: boolean | LibraryCountOutputTypeCountMonthlyPlansArgs
   seats?: boolean | LibraryCountOutputTypeCountSeatsArgs
   students?: boolean | LibraryCountOutputTypeCountStudentsArgs
   membershipPlans?: boolean | LibraryCountOutputTypeCountMembershipPlansArgs
@@ -3867,6 +3523,7 @@ export type LibraryCountOutputTypeSelect<ExtArgs extends runtime.Types.Extension
   refunds?: boolean | LibraryCountOutputTypeCountRefundsArgs
   invoices?: boolean | LibraryCountOutputTypeCountInvoicesArgs
   notifications?: boolean | LibraryCountOutputTypeCountNotificationsArgs
+  subscriptions?: boolean | LibraryCountOutputTypeCountSubscriptionsArgs
 }
 
 /**
@@ -3903,22 +3560,8 @@ export type LibraryCountOutputTypeCountUserRolesArgs<ExtArgs extends runtime.Typ
 /**
  * LibraryCountOutputType without action
  */
-export type LibraryCountOutputTypeCountFloorsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.FloorWhereInput
-}
-
-/**
- * LibraryCountOutputType without action
- */
-export type LibraryCountOutputTypeCountSectionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.SectionWhereInput
-}
-
-/**
- * LibraryCountOutputType without action
- */
-export type LibraryCountOutputTypeCountSeatCategoriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.SeatCategoryWhereInput
+export type LibraryCountOutputTypeCountMonthlyPlansArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.MonthlyPlanWhereInput
 }
 
 /**
@@ -3984,6 +3627,13 @@ export type LibraryCountOutputTypeCountNotificationsArgs<ExtArgs extends runtime
   where?: Prisma.NotificationWhereInput
 }
 
+/**
+ * LibraryCountOutputType without action
+ */
+export type LibraryCountOutputTypeCountSubscriptionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.LibrarySubscriptionWhereInput
+}
+
 
 export type LibrarySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -3998,7 +3648,6 @@ export type LibrarySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   pincode?: boolean
   openingTime?: boolean
   closingTime?: boolean
-  totalFloors?: boolean
   totalSeats?: boolean
   status?: boolean
   registeredAt?: boolean
@@ -4010,9 +3659,7 @@ export type LibrarySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   owners?: boolean | Prisma.Library$ownersArgs<ExtArgs>
   employees?: boolean | Prisma.Library$employeesArgs<ExtArgs>
   userRoles?: boolean | Prisma.Library$userRolesArgs<ExtArgs>
-  floors?: boolean | Prisma.Library$floorsArgs<ExtArgs>
-  sections?: boolean | Prisma.Library$sectionsArgs<ExtArgs>
-  seatCategories?: boolean | Prisma.Library$seatCategoriesArgs<ExtArgs>
+  monthlyPlans?: boolean | Prisma.Library$monthlyPlansArgs<ExtArgs>
   seats?: boolean | Prisma.Library$seatsArgs<ExtArgs>
   students?: boolean | Prisma.Library$studentsArgs<ExtArgs>
   membershipPlans?: boolean | Prisma.Library$membershipPlansArgs<ExtArgs>
@@ -4022,6 +3669,7 @@ export type LibrarySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   refunds?: boolean | Prisma.Library$refundsArgs<ExtArgs>
   invoices?: boolean | Prisma.Library$invoicesArgs<ExtArgs>
   notifications?: boolean | Prisma.Library$notificationsArgs<ExtArgs>
+  subscriptions?: boolean | Prisma.Library$subscriptionsArgs<ExtArgs>
   settings?: boolean | Prisma.Library$settingsArgs<ExtArgs>
   _count?: boolean | Prisma.LibraryCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["library"]>
@@ -4039,7 +3687,6 @@ export type LibrarySelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   pincode?: boolean
   openingTime?: boolean
   closingTime?: boolean
-  totalFloors?: boolean
   totalSeats?: boolean
   status?: boolean
   registeredAt?: boolean
@@ -4063,7 +3710,6 @@ export type LibrarySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   pincode?: boolean
   openingTime?: boolean
   closingTime?: boolean
-  totalFloors?: boolean
   totalSeats?: boolean
   status?: boolean
   registeredAt?: boolean
@@ -4087,7 +3733,6 @@ export type LibrarySelectScalar = {
   pincode?: boolean
   openingTime?: boolean
   closingTime?: boolean
-  totalFloors?: boolean
   totalSeats?: boolean
   status?: boolean
   registeredAt?: boolean
@@ -4098,14 +3743,12 @@ export type LibrarySelectScalar = {
   updatedAt?: boolean
 }
 
-export type LibraryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "code" | "name" | "description" | "contactNumber" | "email" | "address" | "city" | "state" | "pincode" | "openingTime" | "closingTime" | "totalFloors" | "totalSeats" | "status" | "registeredAt" | "timezone" | "membershipRequired" | "expiryAlertDays" | "createdAt" | "updatedAt", ExtArgs["result"]["library"]>
+export type LibraryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "code" | "name" | "description" | "contactNumber" | "email" | "address" | "city" | "state" | "pincode" | "openingTime" | "closingTime" | "totalSeats" | "status" | "registeredAt" | "timezone" | "membershipRequired" | "expiryAlertDays" | "createdAt" | "updatedAt", ExtArgs["result"]["library"]>
 export type LibraryInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   owners?: boolean | Prisma.Library$ownersArgs<ExtArgs>
   employees?: boolean | Prisma.Library$employeesArgs<ExtArgs>
   userRoles?: boolean | Prisma.Library$userRolesArgs<ExtArgs>
-  floors?: boolean | Prisma.Library$floorsArgs<ExtArgs>
-  sections?: boolean | Prisma.Library$sectionsArgs<ExtArgs>
-  seatCategories?: boolean | Prisma.Library$seatCategoriesArgs<ExtArgs>
+  monthlyPlans?: boolean | Prisma.Library$monthlyPlansArgs<ExtArgs>
   seats?: boolean | Prisma.Library$seatsArgs<ExtArgs>
   students?: boolean | Prisma.Library$studentsArgs<ExtArgs>
   membershipPlans?: boolean | Prisma.Library$membershipPlansArgs<ExtArgs>
@@ -4115,6 +3758,7 @@ export type LibraryInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   refunds?: boolean | Prisma.Library$refundsArgs<ExtArgs>
   invoices?: boolean | Prisma.Library$invoicesArgs<ExtArgs>
   notifications?: boolean | Prisma.Library$notificationsArgs<ExtArgs>
+  subscriptions?: boolean | Prisma.Library$subscriptionsArgs<ExtArgs>
   settings?: boolean | Prisma.Library$settingsArgs<ExtArgs>
   _count?: boolean | Prisma.LibraryCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -4127,9 +3771,7 @@ export type $LibraryPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     owners: Prisma.$LibraryOwnerPayload<ExtArgs>[]
     employees: Prisma.$LibraryEmployeePayload<ExtArgs>[]
     userRoles: Prisma.$UserRolePayload<ExtArgs>[]
-    floors: Prisma.$FloorPayload<ExtArgs>[]
-    sections: Prisma.$SectionPayload<ExtArgs>[]
-    seatCategories: Prisma.$SeatCategoryPayload<ExtArgs>[]
+    monthlyPlans: Prisma.$MonthlyPlanPayload<ExtArgs>[]
     seats: Prisma.$SeatPayload<ExtArgs>[]
     students: Prisma.$StudentPayload<ExtArgs>[]
     membershipPlans: Prisma.$MembershipPlanPayload<ExtArgs>[]
@@ -4139,6 +3781,7 @@ export type $LibraryPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     refunds: Prisma.$RefundPayload<ExtArgs>[]
     invoices: Prisma.$InvoicePayload<ExtArgs>[]
     notifications: Prisma.$NotificationPayload<ExtArgs>[]
+    subscriptions: Prisma.$LibrarySubscriptionPayload<ExtArgs>[]
     settings: Prisma.$LibrarySettingPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -4160,7 +3803,9 @@ export type $LibraryPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
      */
     openingTime: string | null
     closingTime: string | null
-    totalFloors: number
+    /**
+     * Seat capacity. Seats are generated 1..totalSeats in increasing order.
+     */
     totalSeats: number
     status: $Enums.LibraryStatus
     /**
@@ -4579,9 +4224,7 @@ export interface Prisma__LibraryClient<T, Null = never, ExtArgs extends runtime.
   owners<T extends Prisma.Library$ownersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Library$ownersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LibraryOwnerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   employees<T extends Prisma.Library$employeesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Library$employeesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LibraryEmployeePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   userRoles<T extends Prisma.Library$userRolesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Library$userRolesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserRolePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  floors<T extends Prisma.Library$floorsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Library$floorsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FloorPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  sections<T extends Prisma.Library$sectionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Library$sectionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SectionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  seatCategories<T extends Prisma.Library$seatCategoriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Library$seatCategoriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SeatCategoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  monthlyPlans<T extends Prisma.Library$monthlyPlansArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Library$monthlyPlansArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MonthlyPlanPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   seats<T extends Prisma.Library$seatsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Library$seatsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SeatPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   students<T extends Prisma.Library$studentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Library$studentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StudentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   membershipPlans<T extends Prisma.Library$membershipPlansArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Library$membershipPlansArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MembershipPlanPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -4591,6 +4234,7 @@ export interface Prisma__LibraryClient<T, Null = never, ExtArgs extends runtime.
   refunds<T extends Prisma.Library$refundsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Library$refundsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RefundPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   invoices<T extends Prisma.Library$invoicesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Library$invoicesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   notifications<T extends Prisma.Library$notificationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Library$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  subscriptions<T extends Prisma.Library$subscriptionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Library$subscriptionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LibrarySubscriptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   settings<T extends Prisma.Library$settingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Library$settingsArgs<ExtArgs>>): Prisma.Prisma__LibrarySettingClient<runtime.Types.Result.GetResult<Prisma.$LibrarySettingPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -4633,7 +4277,6 @@ export interface LibraryFieldRefs {
   readonly pincode: Prisma.FieldRef<"Library", 'String'>
   readonly openingTime: Prisma.FieldRef<"Library", 'String'>
   readonly closingTime: Prisma.FieldRef<"Library", 'String'>
-  readonly totalFloors: Prisma.FieldRef<"Library", 'Int'>
   readonly totalSeats: Prisma.FieldRef<"Library", 'Int'>
   readonly status: Prisma.FieldRef<"Library", 'LibraryStatus'>
   readonly registeredAt: Prisma.FieldRef<"Library", 'DateTime'>
@@ -5107,75 +4750,27 @@ export type Library$userRolesArgs<ExtArgs extends runtime.Types.Extensions.Inter
 }
 
 /**
- * Library.floors
+ * Library.monthlyPlans
  */
-export type Library$floorsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Library$monthlyPlansArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Floor
+   * Select specific fields to fetch from the MonthlyPlan
    */
-  select?: Prisma.FloorSelect<ExtArgs> | null
+  select?: Prisma.MonthlyPlanSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Floor
+   * Omit specific fields from the MonthlyPlan
    */
-  omit?: Prisma.FloorOmit<ExtArgs> | null
+  omit?: Prisma.MonthlyPlanOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.FloorInclude<ExtArgs> | null
-  where?: Prisma.FloorWhereInput
-  orderBy?: Prisma.FloorOrderByWithRelationInput | Prisma.FloorOrderByWithRelationInput[]
-  cursor?: Prisma.FloorWhereUniqueInput
+  include?: Prisma.MonthlyPlanInclude<ExtArgs> | null
+  where?: Prisma.MonthlyPlanWhereInput
+  orderBy?: Prisma.MonthlyPlanOrderByWithRelationInput | Prisma.MonthlyPlanOrderByWithRelationInput[]
+  cursor?: Prisma.MonthlyPlanWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.FloorScalarFieldEnum | Prisma.FloorScalarFieldEnum[]
-}
-
-/**
- * Library.sections
- */
-export type Library$sectionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Section
-   */
-  select?: Prisma.SectionSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Section
-   */
-  omit?: Prisma.SectionOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.SectionInclude<ExtArgs> | null
-  where?: Prisma.SectionWhereInput
-  orderBy?: Prisma.SectionOrderByWithRelationInput | Prisma.SectionOrderByWithRelationInput[]
-  cursor?: Prisma.SectionWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.SectionScalarFieldEnum | Prisma.SectionScalarFieldEnum[]
-}
-
-/**
- * Library.seatCategories
- */
-export type Library$seatCategoriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the SeatCategory
-   */
-  select?: Prisma.SeatCategorySelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the SeatCategory
-   */
-  omit?: Prisma.SeatCategoryOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.SeatCategoryInclude<ExtArgs> | null
-  where?: Prisma.SeatCategoryWhereInput
-  orderBy?: Prisma.SeatCategoryOrderByWithRelationInput | Prisma.SeatCategoryOrderByWithRelationInput[]
-  cursor?: Prisma.SeatCategoryWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.SeatCategoryScalarFieldEnum | Prisma.SeatCategoryScalarFieldEnum[]
+  distinct?: Prisma.MonthlyPlanScalarFieldEnum | Prisma.MonthlyPlanScalarFieldEnum[]
 }
 
 /**
@@ -5392,6 +4987,30 @@ export type Library$notificationsArgs<ExtArgs extends runtime.Types.Extensions.I
   take?: number
   skip?: number
   distinct?: Prisma.NotificationScalarFieldEnum | Prisma.NotificationScalarFieldEnum[]
+}
+
+/**
+ * Library.subscriptions
+ */
+export type Library$subscriptionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the LibrarySubscription
+   */
+  select?: Prisma.LibrarySubscriptionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the LibrarySubscription
+   */
+  omit?: Prisma.LibrarySubscriptionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LibrarySubscriptionInclude<ExtArgs> | null
+  where?: Prisma.LibrarySubscriptionWhereInput
+  orderBy?: Prisma.LibrarySubscriptionOrderByWithRelationInput | Prisma.LibrarySubscriptionOrderByWithRelationInput[]
+  cursor?: Prisma.LibrarySubscriptionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.LibrarySubscriptionScalarFieldEnum | Prisma.LibrarySubscriptionScalarFieldEnum[]
 }
 
 /**

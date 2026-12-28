@@ -25,10 +25,6 @@ export const updateSettingsSchema = z
       .regex(/^[A-Z0-9-]{1,8}$/i, 'Use 1-8 letters, digits or hyphens')
       .optional(),
     bookingBufferMinutes: z.coerce.number().int().min(0).max(240).optional(),
-    allowHourly: z.boolean().optional(),
-    allowDaily: z.boolean().optional(),
-    allowWeekly: z.boolean().optional(),
-    allowMonthly: z.boolean().optional(),
     alerts: z.partialRecord(z.enum(notificationTypes), z.boolean()).optional(),
   })
   .refine((value) => Object.values(value).some((entry) => entry !== undefined), {
@@ -46,3 +42,20 @@ export const activityQuery = z.object({
 
 export type UpdateSettingsInput = z.infer<typeof updateSettingsSchema>;
 export type ActivityQuery = z.infer<typeof activityQuery>;
+
+/**
+ * Platform-wide settings, owned by the super admin. Kept apart from the library
+ * settings schema because the two records never share a field or a route.
+ */
+export const platformSettingsUpdateSchema = z
+  .object({
+    subscriptionExpiryAlertDays: z
+      .array(z.coerce.number().int().min(0).max(365))
+      .max(10)
+      .optional(),
+  })
+  .refine((value) => Object.values(value).some((entry) => entry !== undefined), {
+    message: 'Provide at least one setting to change',
+  });
+
+export type UpdatePlatformSettingsInput = z.infer<typeof platformSettingsUpdateSchema>;

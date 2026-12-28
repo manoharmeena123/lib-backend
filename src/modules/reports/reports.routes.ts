@@ -11,6 +11,7 @@ import {
   libraryReportQuery,
   occupancyQuery,
   revenueQuery,
+  studentRevenueQuery,
   studentsQuery,
 } from './reports.schema.js';
 import type {
@@ -18,6 +19,7 @@ import type {
   ExportFormat,
   OccupancyQuery,
   RevenueQuery,
+  StudentRevenueQuery,
   StudentsReportQuery,
 } from './reports.schema.js';
 import {
@@ -25,6 +27,7 @@ import {
   libraryReport,
   occupancyReport,
   revenueReport,
+  studentRevenueReport,
   studentsReport,
   toCsv,
 } from './reports.service.js';
@@ -41,7 +44,19 @@ import type { Report } from './reports.service.js';
 
 export const reportRouter = express.Router();
 
-reportRouter.use(authenticate, resolveTenant());
+reportRouter.use(authenticate);
+
+/**
+ * Operational reports describe the library's own students, bookings and seats.
+ * Those belong to the library, so the platform super admin is refused them —
+ * their one report is revenue across every library.
+ */
+const libraryOnly: RequestHandler = (req, _res, next) => {
+  if (req.auth?.isSuperAdmin) {
+    return next(forbidden('This report is only available to the library'));
+  }
+  return next();
+};
 
 const queryFormat = (req: Request): ExportFormat =>
   (req.validated?.query as { format?: ExportFormat } | undefined)?.format ?? 'json';
@@ -74,6 +89,7 @@ function send(req: Request, res: Response, report: Report) {
 
 reportRouter.get(
   '/revenue',
+  resolveTenant({ required: false }),
   requirePermission('report.view'),
   requireExportWhenRequested,
   validate({ query: revenueQuery }),
@@ -83,7 +99,21 @@ reportRouter.get(
 );
 
 reportRouter.get(
+  '/student-revenue',
+  libraryOnly,
+  resolveTenant(),
+  requirePermission('report.view'),
+  requireExportWhenRequested,
+  validate({ query: studentRevenueQuery }),
+  async (req, res) => {
+    send(req, res, await studentRevenueReport(req, req.validated?.query as StudentRevenueQuery));
+  },
+);
+
+reportRouter.get(
   '/bookings',
+  libraryOnly,
+  resolveTenant(),
   requirePermission('report.view'),
   requireExportWhenRequested,
   validate({ query: bookingsQuery }),
@@ -94,6 +124,8 @@ reportRouter.get(
 
 reportRouter.get(
   '/occupancy',
+  libraryOnly,
+  resolveTenant(),
   requirePermission('report.view'),
   requireExportWhenRequested,
   validate({ query: occupancyQuery }),
@@ -104,6 +136,8 @@ reportRouter.get(
 
 reportRouter.get(
   '/students',
+  libraryOnly,
+  resolveTenant(),
   requirePermission('report.view'),
   requireExportWhenRequested,
   validate({ query: studentsQuery }),
@@ -115,6 +149,8 @@ reportRouter.get(
 /** The tenant snapshot behind the owner dashboard; takes no window of its own. */
 reportRouter.get(
   '/library',
+  libraryOnly,
+  resolveTenant(),
   requirePermission('report.view'),
   requireExportWhenRequested,
   validate({ query: libraryReportQuery }),

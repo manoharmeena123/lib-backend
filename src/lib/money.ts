@@ -48,25 +48,9 @@ export function sumMoney(values: Array<Prisma.Decimal | null | undefined>): Mone
 // Durations
 // ---------------------------------------------------------------------------
 
-export const MINUTES_PER_HOUR = 60;
-
 /** Whole minutes between two instants, always >= 0. */
 export function minutesBetween(from: Date, to: Date): number {
   return Math.max(0, Math.round((to.getTime() - from.getTime()) / 60_000));
-}
-
-/**
- * Picks the booking mode from the requested length (SPEC.md §7).
- *
- * Exact multiples win: 24h is DAILY, 7d is WEEKLY, otherwise CUSTOM. The stored
- * interval stays authoritative for availability — the type only drives pricing
- * and the label shown to the owner.
- */
-export function inferBookingType(minutes: number): 'HOURLY' | 'DAILY' | 'WEEKLY' | 'MONTHLY' | 'CUSTOM' {
-  if (minutes < 24 * MINUTES_PER_HOUR) return 'HOURLY';
-  if (minutes % (7 * 24 * MINUTES_PER_HOUR) === 0) return 'WEEKLY';
-  if (minutes % (24 * MINUTES_PER_HOUR) === 0) return 'DAILY';
-  return 'CUSTOM';
 }
 
 /** "8h 30m" / "45m" — the shape the live booking table renders. */

@@ -6,8 +6,13 @@ import { notFound } from '../../utils/errors.js';
 import type { Request } from 'express';
 import { settleStatuses } from '../bookings/bookings.service.js';
 import { settleExpiry } from '../memberships/memberships.service.js';
-import type { AlertPreferencesInput, ListNotificationsQuery } from './notifications.schema.js';
-import { notificationTypes } from './notifications.schema.js';
+import { getPlatformSettings } from '../settings/platform-settings.service.js';
+import type {
+  AlertPreferencesInput,
+  ListNotificationsQuery,
+  ListPlatformNotificationsQuery,
+} from './notifications.schema.js';
+import { notificationTypes, platformNotificationTypes } from './notifications.schema.js';
 
 /**
  * Notification centre (SPEC.md §11).
@@ -20,6 +25,12 @@ import { notificationTypes } from './notifications.schema.js';
  */
 
 type AlertKey = (typeof notificationTypes)[number];
+
+const DAY = 86_400_000;
+
+/** Library inboxes never include the platform's subscription alerts. */
+const libraryTypeFilter = { notIn: [...platformNotificationTypes] };
+const platformTypeFilter = { in: [...platformNotificationTypes] };
 
 /** Absence means "on": an owner opts out of an alert rather than into all of them. */
 export async function getAlertPreferences(libraryId: string): Promise<Record<AlertKey, boolean>> {
@@ -124,12 +135,12 @@ export async function listNotifications(req: Request, query: ListNotificationsQu
   const where = {
     libraryId,
     ...(query.unreadOnly ? { isRead: false } : {}),
-    ...(query.type ? { type: query.type } : {}),
+    type: query.type ?? libraryTypeFilter,
   };
 
   const [total, unread, items] = await Promise.all([
     prisma.notification.count({ where }),
-    prisma.notification.count({ where: { libraryId, isRead: false } }),
+    prisma.notification.count({ where: { libraryId, isRead: false, type: libraryTypeFilter } }),
     prisma.notification.findMany({
       where,
       orderBy: { createdAt: 'desc' },
@@ -154,10 +165,10 @@ export async function unreadCount(req: Request) {
   const libraryId = activeLibrary(req);
 
   const [unread, byType] = await Promise.all([
-    prisma.notification.count({ where: { libraryId, isRead: false } }),
+    prisma.notification.count({ where: { libraryId, isRead: false, type: libraryTypeFilter } }),
     prisma.notification.groupBy({
       by: ['type'],
-      where: { libraryId, isRead: false },
+      where: { libraryId, isRead: false, type: libraryTypeFilter },
       _count: { _all: true },
     }),
   ]);
@@ -194,7 +205,7 @@ export async function markAllRead(req: Request) {
   const libraryId = activeLibrary(req);
 
   const result = await prisma.notification.updateMany({
-    where: { libraryId, isRead: false },
+    where: { libraryId, isRead: false, type: libraryTypeFilter },
     data: { isRead: true, readAt: new Date() },
   });
 
@@ -248,9 +259,195 @@ export async function setAlertPreferences(req: Request, input: AlertPreferencesI
 /** Oldest un-actioned alert per type, used by the dashboard hint strip. */
 export async function latestAlerts(libraryId: string, take = 5) {
   return prisma.notification.findMany({
-    where: { libraryId, isRead: false },
+    where: { libraryId, isRead: false, type: libraryTypeFilter },
     orderBy: { createdAt: 'desc' },
     take,
     select: { id: true, type: true, title: true, message: true, createdAt: true },
   });
+}
+
+// ---------------------------------------------------------------------------
+// Platform alerts (super admin): library subscription requests and expiries
+// ---------------------------------------------------------------------------
+
+/**
+ * Turns subscription state into alerts for the super admin. Runs when the platform
+ * notification centre or its badge count is read, mirroring the library sweep.
+ */
+export async function sweepPlatformAlerts(): Promise<void> {
+  const now = new Date();
+  const [platformSettings, pending, active] = await Promise.all([
+    getPlatformSettings(),
+    prisma.librarySubscription.findMany({
+      where: { status: 'PENDING' },
+      include: { library: { select: { id: true, name: true, code: true } } },
+    }),
+    prisma.librarySubscription.findMany({
+      where: { status: 'ACTIVE', endDate: { not: null } },
+      include: { library: { select: { id: true, name: true, code: true } } },
+    }),
+  ]);
+
+  // Closest threshold wins, so the sweep walks ascending regardless of how the
+  // settings screen stores the list (newest-first, like the library thresholds).
+  const thresholds = [...platformSettings.settings.subscriptionExpiryAlertDays].sort((a, b) => a - b);
+
+  const tasks: Promise<unknown>[] = [];
+
+  for (const subscription of pending) {
+    const metadata = {
+      subscriptionId: subscription.id,
+      libraryId: subscription.libraryId,
+      libraryName: subscription.library.name,
+      planName: subscription.planName,
+    };
+    tasks.push(
+      raiseNotification({
+        libraryId: subscription.libraryId,
+        type: 'SUBSCRIPTION_REQUESTED',
+        title: 'New subscription request',
+        message: `${subscription.library.name} requested the ${subscription.planName} plan for ${moneyToString(subscription.pricePaid)}.`,
+        dedupeKey: `subscription-requested:${subscription.id}`,
+        metadata,
+      }),
+    );
+  }
+
+  for (const subscription of active) {
+    if (!subscription.endDate) continue;
+    const metadata = {
+      subscriptionId: subscription.id,
+      libraryId: subscription.libraryId,
+      libraryName: subscription.library.name,
+      planName: subscription.planName,
+    };
+
+    if (subscription.endDate.getTime() <= now.getTime()) {
+      tasks.push(
+        raiseNotification({
+          libraryId: subscription.libraryId,
+          type: 'SUBSCRIPTION_EXPIRED',
+          title: 'Library subscription expired',
+          message: `${subscription.library.name}'s ${subscription.planName} plan expired on ${subscription.endDate.toISOString().slice(0, 10)}.`,
+          dedupeKey: `subscription-expired:${subscription.id}:${subscription.endDate.toISOString()}`,
+          metadata,
+        }),
+      );
+      continue;
+    }
+
+    const daysLeft = Math.ceil((subscription.endDate.getTime() - now.getTime()) / DAY);
+    const threshold = thresholds.find((value) => daysLeft <= value);
+    if (threshold === undefined) continue;
+
+    tasks.push(
+      raiseNotification({
+        libraryId: subscription.libraryId,
+        type: 'SUBSCRIPTION_EXPIRING',
+        title: 'Library subscription expiring',
+        message: `${subscription.library.name}'s ${subscription.planName} plan expires in ${daysLeft} ${daysLeft === 1 ? 'day' : 'days'}, on ${subscription.endDate.toISOString().slice(0, 10)}.`,
+        dedupeKey: `subscription-expiring:${subscription.id}:${threshold}`,
+        metadata: { ...metadata, daysLeft },
+      }),
+    );
+  }
+
+  await Promise.all(tasks);
+}
+
+const platformNotificationShape = {
+  id: true,
+  type: true,
+  title: true,
+  message: true,
+  isRead: true,
+  readAt: true,
+  createdAt: true,
+  metadata: true,
+  library: { select: { id: true, name: true, code: true } },
+};
+
+export async function listPlatformNotifications(query: ListPlatformNotificationsQuery) {
+  await sweepPlatformAlerts();
+
+  const where = {
+    type: query.type ?? platformTypeFilter,
+    ...(query.unreadOnly ? { isRead: false } : {}),
+  };
+
+  const [total, unread, items] = await Promise.all([
+    prisma.notification.count({ where }),
+    prisma.notification.count({ where: { type: platformTypeFilter, isRead: false } }),
+    prisma.notification.findMany({
+      where,
+      orderBy: { createdAt: 'desc' },
+      skip: (query.page - 1) * query.limit,
+      take: query.limit,
+      select: platformNotificationShape,
+    }),
+  ]);
+
+  return {
+    items,
+    total,
+    unread,
+    page: query.page,
+    limit: query.limit,
+    totalPages: Math.max(1, Math.ceil(total / query.limit)),
+  };
+}
+
+export async function unreadPlatformCount() {
+  await sweepPlatformAlerts();
+
+  const [unread, byType] = await Promise.all([
+    prisma.notification.count({ where: { type: platformTypeFilter, isRead: false } }),
+    prisma.notification.groupBy({
+      by: ['type'],
+      where: { type: platformTypeFilter, isRead: false },
+      _count: { _all: true },
+    }),
+  ]);
+
+  return {
+    unread,
+    breakdown: Object.fromEntries(byType.map((row) => [row.type, row._count._all])),
+  };
+}
+
+export async function markPlatformRead(notificationId: string) {
+  const notification = await prisma.notification.findFirst({
+    where: { id: notificationId, type: platformTypeFilter },
+    select: { id: true, isRead: true },
+  });
+  if (!notification) throw notFound('Notification not found');
+
+  if (notification.isRead) return { id: notification.id, isRead: true, alreadyRead: true };
+
+  return prisma.notification.update({
+    where: { id: notification.id },
+    data: { isRead: true, readAt: new Date() },
+    select: { id: true, isRead: true, readAt: true },
+  });
+}
+
+export async function markAllPlatformRead() {
+  const result = await prisma.notification.updateMany({
+    where: { type: platformTypeFilter, isRead: false },
+    data: { isRead: true, readAt: new Date() },
+  });
+
+  return { marked: result.count };
+}
+
+export async function removePlatformNotification(notificationId: string) {
+  const notification = await prisma.notification.findFirst({
+    where: { id: notificationId, type: platformTypeFilter },
+    select: { id: true, dedupeKey: true },
+  });
+  if (!notification) throw notFound('Notification not found');
+
+  await prisma.notification.delete({ where: { id: notification.id } });
+
+  return { deleted: true, dedupeKey: notification.dedupeKey };
 }

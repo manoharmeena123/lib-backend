@@ -3,6 +3,7 @@ import { prisma } from '../../lib/prisma.js';
 import { conflict, forbidden, notFound } from '../../utils/errors.js';
 import { randomTemporaryPassword } from '../../utils/jwt.js';
 import { hashPassword } from '../../utils/password.js';
+import { ensureDefaultPlans } from '../seats/seats.service.js';
 import type { AuthContext } from '../../types/auth.js';
 import {
   createLibrarySchema,
@@ -97,7 +98,6 @@ export async function listLibraries(query: ListQuery, auth: AuthContext) {
       city: library.city,
       state: library.state,
       status: library.status,
-      totalFloors: library.totalFloors,
       totalSeats: library.totalSeats,
       timezone: library.timezone,
       email: library.email,
@@ -165,26 +165,31 @@ export async function getLibrary(libraryId: string, auth: AuthContext) {
 export async function createLibrary(input: CreateInput, req?: Parameters<typeof recordActivity>[0]['req']) {
   const code = await generateLibraryCode(input.name);
 
-  const library = await prisma.library.create({
-    data: {
-      name: input.name,
-      code,
-      description: input.description ?? null,
-      contactNumber: input.contactNumber ?? null,
-      email: input.email ?? null,
-      address: input.address ?? null,
-      city: input.city ?? null,
-      state: input.state ?? null,
-      pincode: input.pincode ?? null,
-      openingTime: input.openingTime ?? null,
-      closingTime: input.closingTime ?? null,
-      totalFloors: input.totalFloors,
-      timezone: input.timezone,
-      membershipRequired: input.membershipRequired,
-      // Newly created tenants start inactive until an owner exists and the
-      // super admin activates them (SPEC.md §5 workflow).
-      status: 'PENDING',
-    },
+  const library = await prisma.$transaction(async (tx) => {
+    const created = await tx.library.create({
+      data: {
+        name: input.name,
+        code,
+        description: input.description ?? null,
+        contactNumber: input.contactNumber ?? null,
+        email: input.email ?? null,
+        address: input.address ?? null,
+        city: input.city ?? null,
+        state: input.state ?? null,
+        pincode: input.pincode ?? null,
+        openingTime: input.openingTime ?? null,
+        closingTime: input.closingTime ?? null,
+        timezone: input.timezone,
+        membershipRequired: input.membershipRequired,
+        // Newly created tenants start inactive until an owner exists and the
+        // super admin activates them (SPEC.md §5 workflow).
+        status: 'PENDING',
+      },
+    });
+
+    // The library sells seats from day one: start it with the standard price list.
+    await ensureDefaultPlans(tx, created.id);
+    return created;
   });
 
   await recordActivity({
@@ -219,7 +224,6 @@ export async function updateLibrary(
       pincode: input.pincode,
       openingTime: input.openingTime,
       closingTime: input.closingTime,
-      totalFloors: input.totalFloors,
       timezone: input.timezone,
       membershipRequired: input.membershipRequired,
       expiryAlertDays: input.expiryAlertDays,

@@ -11,6 +11,12 @@ const moneyField = z
 
 const isoDate = z.coerce.date();
 
+/** Wall-clock start of a subscription's daily window, e.g. "09:30". */
+const clockTime = z
+  .string()
+  .trim()
+  .regex(/^([01]\d|2[0-3]):([0-5]\d)$/, 'Use a 24-hour time, e.g. 09:30');
+
 export const listBookingsQuery = z.object({
   page: z.coerce.number().int().min(1).default(1),
   limit: z.coerce.number().int().min(1).max(100).default(20),
@@ -26,26 +32,19 @@ export const listBookingsQuery = z.object({
 });
 
 /**
- * A booking is an interval, never a count of hours (§7): the client sends the
- * start and end instants and the server derives duration and price.
+ * A booking is a monthly subscription, not an interval the caller chooses (§7):
+ * the client sends the plan, the day it starts and — for a part-day plan — the time
+ * the window opens each day. The server derives the term, the price and the hold.
  */
-export const createBookingSchema = z
-  .object({
-    studentId: uuid,
-    seatId: uuid,
-    startDate: isoDate,
-    endDate: isoDate,
-    discount: moneyField.default('0'),
-    remarks: z.string().trim().max(300).optional(),
-  })
-  .refine((value) => value.endDate.getTime() > value.startDate.getTime(), {
-    message: 'The end time must be after the start time',
-    path: ['endDate'],
-  })
-  .refine(
-    (value) => value.endDate.getTime() - value.startDate.getTime() <= 400 * 24 * 60 * 60 * 1000,
-    { message: 'A booking cannot exceed 400 days', path: ['endDate'] },
-  );
+export const createBookingSchema = z.object({
+  studentId: uuid,
+  seatId: uuid,
+  planId: uuid,
+  startDate: isoDate,
+  windowStart: clockTime.optional(),
+  discount: moneyField.default('0'),
+  remarks: z.string().trim().max(300).optional(),
+});
 
 export const updateBookingSchema = z
   .object({
@@ -54,22 +53,14 @@ export const updateBookingSchema = z
   })
   .refine((value) => Object.keys(value).length > 0, { message: 'Provide at least one field' });
 
-export const rescheduleSchema = z
-  .object({ startDate: isoDate, endDate: isoDate })
-  .refine((value) => value.endDate.getTime() > value.startDate.getTime(), {
-    message: 'The end time must be after the start time',
-    path: ['endDate'],
-  });
+/**
+ * Moving an unstarted subscription to a later day. The term and the daily window
+ * travel with it, so only the start is accepted and the end stays derived.
+ */
+export const rescheduleSchema = z.object({ startDate: isoDate });
 
-export const extendBookingSchema = z
-  .object({
-    /** Either an exact new end, or a number of minutes to add. */
-    endDate: isoDate.optional(),
-    extendMinutes: z.coerce.number().int().min(15).max(400 * 24 * 60).optional(),
-  })
-  .refine((value) => Boolean(value.endDate) !== Boolean(value.extendMinutes), {
-    message: 'Provide either a new end date or a number of minutes to add',
-  });
+/** Renewing always appends exactly one more term of the plan that was sold. */
+export const extendBookingSchema = z.object({});
 
 export const cancelBookingSchema = z.object({
   reason: z.string().trim().max(300).optional(),
@@ -77,12 +68,16 @@ export const cancelBookingSchema = z.object({
 
 export const bookingIdParams = z.object({ id: uuid });
 
-/** Availability across the whole floor plan, for the booking dialog. */
+/**
+ * Seats free for the subscription being sold, for the booking dialog.
+ *
+ * Every active seat can take any plan — there are no floors or categories to
+ * narrow the list by.
+ */
 export const openSeatsQuery = z.object({
-  from: isoDate,
-  to: isoDate,
-  floorId: uuid.optional(),
-  categoryId: uuid.optional(),
+  planId: uuid,
+  startDate: isoDate,
+  windowStart: clockTime.optional(),
 });
 
 export type ListBookingsQuery = z.infer<typeof listBookingsQuery>;

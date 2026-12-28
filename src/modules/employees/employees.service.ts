@@ -135,9 +135,10 @@ export async function listEmployees(req: Request, query: ListEmployeesQuery) {
 /**
  * Adds staff, creating the account when the email is unknown.
  *
- * Returns the generated password exactly once, in this response. It is not stored in
- * plaintext and there is no later endpoint to read it back — the owner must hand it
- * over immediately, and the account forces a change on first sign-in.
+ * When the owner supplies a password for a brand-new account it is used as-is and
+ * the employee signs in with it immediately. Otherwise a temporary password is
+ * generated, returned once in this response, and the account forces a change on
+ * first sign-in. Neither password is stored in plaintext.
  */
 export async function createEmployee(req: Request, input: CreateEmployeeInput) {
   const libraryId = await requireTenantOwner(req);
@@ -173,20 +174,33 @@ export async function createEmployee(req: Request, input: CreateEmployeeInput) {
 
   if (existing) {
     userId = existing.id;
+    if (input.password) {
+      await prisma.user.update({
+        where: { id: existing.id },
+        data: {
+          passwordHash: await hashPassword(input.password),
+          mustChangePassword: false,
+          tokenVersion: { increment: 1 },
+        },
+      });
+    }
   } else {
-    temporaryPassword = randomTemporaryPassword();
+    const ownerChosenPassword = input.password;
+    temporaryPassword = ownerChosenPassword ?? randomTemporaryPassword();
     const user = await prisma.user.create({
       data: {
         email,
         fullName: input.fullName,
         phone: input.phone ?? null,
         passwordHash: await hashPassword(temporaryPassword),
-        mustChangePassword: true,
+        mustChangePassword: !ownerChosenPassword,
       },
       select: { id: true },
     });
     userId = user.id;
     createdAccount = true;
+    // An owner-chosen password is not a one-time secret, so it is not echoed back.
+    if (ownerChosenPassword) temporaryPassword = null;
   }
 
   // Captured as a const so the transaction closure sees a narrowed string.
@@ -318,14 +332,21 @@ export async function updateEmployee(req: Request, employeeId: string, input: Up
       select: employeeSelect,
     });
 
-    // The account itself is only touched for profile fields; suspending staff is a
-    // library-scoped decision and must not disable logins elsewhere.
-    if (input.fullName || input.phone !== undefined) {
+    // The account itself is only touched for profile fields and a password reset;
+    // suspending staff is a library-scoped decision and must not disable logins elsewhere.
+    if (input.fullName || input.phone !== undefined || input.password) {
       await tx.user.update({
         where: { id: employee.userId },
         data: {
           ...(input.fullName ? { fullName: input.fullName } : {}),
           ...(input.phone !== undefined ? { phone: input.phone || null } : {}),
+          ...(input.password
+            ? {
+                passwordHash: await hashPassword(input.password),
+                mustChangePassword: false,
+                tokenVersion: { increment: 1 },
+              }
+            : {}),
         },
       });
     }

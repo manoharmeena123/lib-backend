@@ -41,10 +41,6 @@ export type LibrarySettingMinAggregateOutputType = {
   currency: string | null
   invoicePrefix: string | null
   bookingBufferMinutes: number | null
-  allowHourly: boolean | null
-  allowDaily: boolean | null
-  allowWeekly: boolean | null
-  allowMonthly: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -55,10 +51,6 @@ export type LibrarySettingMaxAggregateOutputType = {
   currency: string | null
   invoicePrefix: string | null
   bookingBufferMinutes: number | null
-  allowHourly: boolean | null
-  allowDaily: boolean | null
-  allowWeekly: boolean | null
-  allowMonthly: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -69,10 +61,6 @@ export type LibrarySettingCountAggregateOutputType = {
   currency: number
   invoicePrefix: number
   bookingBufferMinutes: number
-  allowHourly: number
-  allowDaily: number
-  allowWeekly: number
-  allowMonthly: number
   alertPreferences: number
   createdAt: number
   updatedAt: number
@@ -94,10 +82,6 @@ export type LibrarySettingMinAggregateInputType = {
   currency?: true
   invoicePrefix?: true
   bookingBufferMinutes?: true
-  allowHourly?: true
-  allowDaily?: true
-  allowWeekly?: true
-  allowMonthly?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -108,10 +92,6 @@ export type LibrarySettingMaxAggregateInputType = {
   currency?: true
   invoicePrefix?: true
   bookingBufferMinutes?: true
-  allowHourly?: true
-  allowDaily?: true
-  allowWeekly?: true
-  allowMonthly?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -122,10 +102,6 @@ export type LibrarySettingCountAggregateInputType = {
   currency?: true
   invoicePrefix?: true
   bookingBufferMinutes?: true
-  allowHourly?: true
-  allowDaily?: true
-  allowWeekly?: true
-  allowMonthly?: true
   alertPreferences?: true
   createdAt?: true
   updatedAt?: true
@@ -224,10 +200,6 @@ export type LibrarySettingGroupByOutputType = {
   currency: string
   invoicePrefix: string
   bookingBufferMinutes: number
-  allowHourly: boolean
-  allowDaily: boolean
-  allowWeekly: boolean
-  allowMonthly: boolean
   alertPreferences: runtime.JsonValue | null
   createdAt: Date
   updatedAt: Date
@@ -262,10 +234,6 @@ export type LibrarySettingWhereInput = {
   currency?: Prisma.StringFilter<"LibrarySetting"> | string
   invoicePrefix?: Prisma.StringFilter<"LibrarySetting"> | string
   bookingBufferMinutes?: Prisma.IntFilter<"LibrarySetting"> | number
-  allowHourly?: Prisma.BoolFilter<"LibrarySetting"> | boolean
-  allowDaily?: Prisma.BoolFilter<"LibrarySetting"> | boolean
-  allowWeekly?: Prisma.BoolFilter<"LibrarySetting"> | boolean
-  allowMonthly?: Prisma.BoolFilter<"LibrarySetting"> | boolean
   alertPreferences?: Prisma.JsonNullableFilter<"LibrarySetting">
   createdAt?: Prisma.DateTimeFilter<"LibrarySetting"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"LibrarySetting"> | Date | string
@@ -278,10 +246,6 @@ export type LibrarySettingOrderByWithRelationInput = {
   currency?: Prisma.SortOrder
   invoicePrefix?: Prisma.SortOrder
   bookingBufferMinutes?: Prisma.SortOrder
-  allowHourly?: Prisma.SortOrder
-  allowDaily?: Prisma.SortOrder
-  allowWeekly?: Prisma.SortOrder
-  allowMonthly?: Prisma.SortOrder
   alertPreferences?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -297,10 +261,6 @@ export type LibrarySettingWhereUniqueInput = Prisma.AtLeast<{
   currency?: Prisma.StringFilter<"LibrarySetting"> | string
   invoicePrefix?: Prisma.StringFilter<"LibrarySetting"> | string
   bookingBufferMinutes?: Prisma.IntFilter<"LibrarySetting"> | number
-  allowHourly?: Prisma.BoolFilter<"LibrarySetting"> | boolean
-  allowDaily?: Prisma.BoolFilter<"LibrarySetting"> | boolean
-  allowWeekly?: Prisma.BoolFilter<"LibrarySetting"> | boolean
-  allowMonthly?: Prisma.BoolFilter<"LibrarySetting"> | boolean
   alertPreferences?: Prisma.JsonNullableFilter<"LibrarySetting">
   createdAt?: Prisma.DateTimeFilter<"LibrarySetting"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"LibrarySetting"> | Date | string
@@ -313,10 +273,6 @@ export type LibrarySettingOrderByWithAggregationInput = {
   currency?: Prisma.SortOrder
   invoicePrefix?: Prisma.SortOrder
   bookingBufferMinutes?: Prisma.SortOrder
-  allowHourly?: Prisma.SortOrder
-  allowDaily?: Prisma.SortOrder
-  allowWeekly?: Prisma.SortOrder
-  allowMonthly?: Prisma.SortOrder
   alertPreferences?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -336,10 +292,6 @@ export type LibrarySettingScalarWhereWithAggregatesInput = {
   currency?: Prisma.StringWithAggregatesFilter<"LibrarySetting"> | string
   invoicePrefix?: Prisma.StringWithAggregatesFilter<"LibrarySetting"> | string
   bookingBufferMinutes?: Prisma.IntWithAggregatesFilter<"LibrarySetting"> | number
-  allowHourly?: Prisma.BoolWithAggregatesFilter<"LibrarySetting"> | boolean
-  allowDaily?: Prisma.BoolWithAggregatesFilter<"LibrarySetting"> | boolean
-  allowWeekly?: Prisma.BoolWithAggregatesFilter<"LibrarySetting"> | boolean
-  allowMonthly?: Prisma.BoolWithAggregatesFilter<"LibrarySetting"> | boolean
   alertPreferences?: Prisma.JsonNullableWithAggregatesFilter<"LibrarySetting">
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"LibrarySetting"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"LibrarySetting"> | Date | string
@@ -350,10 +302,6 @@ export type LibrarySettingCreateInput = {
   currency?: string
   invoicePrefix?: string
   bookingBufferMinutes?: number
-  allowHourly?: boolean
-  allowDaily?: boolean
-  allowWeekly?: boolean
-  allowMonthly?: boolean
   alertPreferences?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -366,10 +314,6 @@ export type LibrarySettingUncheckedCreateInput = {
   currency?: string
   invoicePrefix?: string
   bookingBufferMinutes?: number
-  allowHourly?: boolean
-  allowDaily?: boolean
-  allowWeekly?: boolean
-  allowMonthly?: boolean
   alertPreferences?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -380,10 +324,6 @@ export type LibrarySettingUpdateInput = {
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   invoicePrefix?: Prisma.StringFieldUpdateOperationsInput | string
   bookingBufferMinutes?: Prisma.IntFieldUpdateOperationsInput | number
-  allowHourly?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  allowDaily?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  allowWeekly?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  allowMonthly?: Prisma.BoolFieldUpdateOperationsInput | boolean
   alertPreferences?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -396,10 +336,6 @@ export type LibrarySettingUncheckedUpdateInput = {
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   invoicePrefix?: Prisma.StringFieldUpdateOperationsInput | string
   bookingBufferMinutes?: Prisma.IntFieldUpdateOperationsInput | number
-  allowHourly?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  allowDaily?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  allowWeekly?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  allowMonthly?: Prisma.BoolFieldUpdateOperationsInput | boolean
   alertPreferences?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -411,10 +347,6 @@ export type LibrarySettingCreateManyInput = {
   currency?: string
   invoicePrefix?: string
   bookingBufferMinutes?: number
-  allowHourly?: boolean
-  allowDaily?: boolean
-  allowWeekly?: boolean
-  allowMonthly?: boolean
   alertPreferences?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -425,10 +357,6 @@ export type LibrarySettingUpdateManyMutationInput = {
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   invoicePrefix?: Prisma.StringFieldUpdateOperationsInput | string
   bookingBufferMinutes?: Prisma.IntFieldUpdateOperationsInput | number
-  allowHourly?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  allowDaily?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  allowWeekly?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  allowMonthly?: Prisma.BoolFieldUpdateOperationsInput | boolean
   alertPreferences?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -440,10 +368,6 @@ export type LibrarySettingUncheckedUpdateManyInput = {
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   invoicePrefix?: Prisma.StringFieldUpdateOperationsInput | string
   bookingBufferMinutes?: Prisma.IntFieldUpdateOperationsInput | number
-  allowHourly?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  allowDaily?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  allowWeekly?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  allowMonthly?: Prisma.BoolFieldUpdateOperationsInput | boolean
   alertPreferences?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -460,10 +384,6 @@ export type LibrarySettingCountOrderByAggregateInput = {
   currency?: Prisma.SortOrder
   invoicePrefix?: Prisma.SortOrder
   bookingBufferMinutes?: Prisma.SortOrder
-  allowHourly?: Prisma.SortOrder
-  allowDaily?: Prisma.SortOrder
-  allowWeekly?: Prisma.SortOrder
-  allowMonthly?: Prisma.SortOrder
   alertPreferences?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -479,10 +399,6 @@ export type LibrarySettingMaxOrderByAggregateInput = {
   currency?: Prisma.SortOrder
   invoicePrefix?: Prisma.SortOrder
   bookingBufferMinutes?: Prisma.SortOrder
-  allowHourly?: Prisma.SortOrder
-  allowDaily?: Prisma.SortOrder
-  allowWeekly?: Prisma.SortOrder
-  allowMonthly?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -493,10 +409,6 @@ export type LibrarySettingMinOrderByAggregateInput = {
   currency?: Prisma.SortOrder
   invoicePrefix?: Prisma.SortOrder
   bookingBufferMinutes?: Prisma.SortOrder
-  allowHourly?: Prisma.SortOrder
-  allowDaily?: Prisma.SortOrder
-  allowWeekly?: Prisma.SortOrder
-  allowMonthly?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -542,10 +454,6 @@ export type LibrarySettingCreateWithoutLibraryInput = {
   currency?: string
   invoicePrefix?: string
   bookingBufferMinutes?: number
-  allowHourly?: boolean
-  allowDaily?: boolean
-  allowWeekly?: boolean
-  allowMonthly?: boolean
   alertPreferences?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -556,10 +464,6 @@ export type LibrarySettingUncheckedCreateWithoutLibraryInput = {
   currency?: string
   invoicePrefix?: string
   bookingBufferMinutes?: number
-  allowHourly?: boolean
-  allowDaily?: boolean
-  allowWeekly?: boolean
-  allowMonthly?: boolean
   alertPreferences?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -586,10 +490,6 @@ export type LibrarySettingUpdateWithoutLibraryInput = {
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   invoicePrefix?: Prisma.StringFieldUpdateOperationsInput | string
   bookingBufferMinutes?: Prisma.IntFieldUpdateOperationsInput | number
-  allowHourly?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  allowDaily?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  allowWeekly?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  allowMonthly?: Prisma.BoolFieldUpdateOperationsInput | boolean
   alertPreferences?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -600,10 +500,6 @@ export type LibrarySettingUncheckedUpdateWithoutLibraryInput = {
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   invoicePrefix?: Prisma.StringFieldUpdateOperationsInput | string
   bookingBufferMinutes?: Prisma.IntFieldUpdateOperationsInput | number
-  allowHourly?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  allowDaily?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  allowWeekly?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  allowMonthly?: Prisma.BoolFieldUpdateOperationsInput | boolean
   alertPreferences?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -617,10 +513,6 @@ export type LibrarySettingSelect<ExtArgs extends runtime.Types.Extensions.Intern
   currency?: boolean
   invoicePrefix?: boolean
   bookingBufferMinutes?: boolean
-  allowHourly?: boolean
-  allowDaily?: boolean
-  allowWeekly?: boolean
-  allowMonthly?: boolean
   alertPreferences?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -633,10 +525,6 @@ export type LibrarySettingSelectCreateManyAndReturn<ExtArgs extends runtime.Type
   currency?: boolean
   invoicePrefix?: boolean
   bookingBufferMinutes?: boolean
-  allowHourly?: boolean
-  allowDaily?: boolean
-  allowWeekly?: boolean
-  allowMonthly?: boolean
   alertPreferences?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -649,10 +537,6 @@ export type LibrarySettingSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
   currency?: boolean
   invoicePrefix?: boolean
   bookingBufferMinutes?: boolean
-  allowHourly?: boolean
-  allowDaily?: boolean
-  allowWeekly?: boolean
-  allowMonthly?: boolean
   alertPreferences?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -665,16 +549,12 @@ export type LibrarySettingSelectScalar = {
   currency?: boolean
   invoicePrefix?: boolean
   bookingBufferMinutes?: boolean
-  allowHourly?: boolean
-  allowDaily?: boolean
-  allowWeekly?: boolean
-  allowMonthly?: boolean
   alertPreferences?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type LibrarySettingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "libraryId" | "currency" | "invoicePrefix" | "bookingBufferMinutes" | "allowHourly" | "allowDaily" | "allowWeekly" | "allowMonthly" | "alertPreferences" | "createdAt" | "updatedAt", ExtArgs["result"]["librarySetting"]>
+export type LibrarySettingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "libraryId" | "currency" | "invoicePrefix" | "bookingBufferMinutes" | "alertPreferences" | "createdAt" | "updatedAt", ExtArgs["result"]["librarySetting"]>
 export type LibrarySettingInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   library?: boolean | Prisma.LibraryDefaultArgs<ExtArgs>
 }
@@ -699,13 +579,6 @@ export type $LibrarySettingPayload<ExtArgs extends runtime.Types.Extensions.Inte
      * Cool-down between one booking ending and the next starting on a seat.
      */
     bookingBufferMinutes: number
-    /**
-     * Which duration modes the owner has switched on (§7).
-     */
-    allowHourly: boolean
-    allowDaily: boolean
-    allowWeekly: boolean
-    allowMonthly: boolean
     /**
      * Owner-configurable alert toggles (§11 "Allow owners to configure alert preferences").
      */
@@ -1141,10 +1014,6 @@ export interface LibrarySettingFieldRefs {
   readonly currency: Prisma.FieldRef<"LibrarySetting", 'String'>
   readonly invoicePrefix: Prisma.FieldRef<"LibrarySetting", 'String'>
   readonly bookingBufferMinutes: Prisma.FieldRef<"LibrarySetting", 'Int'>
-  readonly allowHourly: Prisma.FieldRef<"LibrarySetting", 'Boolean'>
-  readonly allowDaily: Prisma.FieldRef<"LibrarySetting", 'Boolean'>
-  readonly allowWeekly: Prisma.FieldRef<"LibrarySetting", 'Boolean'>
-  readonly allowMonthly: Prisma.FieldRef<"LibrarySetting", 'Boolean'>
   readonly alertPreferences: Prisma.FieldRef<"LibrarySetting", 'Json'>
   readonly createdAt: Prisma.FieldRef<"LibrarySetting", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"LibrarySetting", 'DateTime'>

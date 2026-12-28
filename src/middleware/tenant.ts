@@ -1,6 +1,7 @@
 import type { RequestHandler } from 'express';
 
 import { permissionsFor } from '../lib/principal.js';
+import { prisma } from '../lib/prisma.js';
 import { AppError, forbidden, notFound, unauthorized } from '../utils/errors.js';
 
 /**
@@ -31,12 +32,38 @@ function claimedLibraryId(req: Parameters<RequestHandler>[0]): string | null {
 interface TenantOptions {
   /** When true (default) a resolvable library scope is mandatory. */
   required?: boolean;
+  /** Skip the active-plan check for a write (only buying a plan may do that). */
+  allowWithoutPlan?: boolean;
+}
+
+/** Methods that never change data, so an expired plan still allows them. */
+const READ_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
+
+/**
+ * A library has to be on an active platform plan to change anything of its own.
+ * Reads stay open so the owner can still look around and renew, and a super admin
+ * supporting a tenant is never locked out by that tenant's billing.
+ */
+async function assertPlanActive(
+  auth: NonNullable<Parameters<RequestHandler>[0]['auth']>,
+  libraryId: string,
+): Promise<void> {
+  if (auth.isSuperAdmin) return;
+
+  const active = await prisma.librarySubscription.findFirst({
+    where: { libraryId, status: 'ACTIVE', endDate: { gt: new Date() } },
+    select: { id: true },
+  });
+
+  if (!active) {
+    throw new AppError(403, 'PLAN_EXPIRED', 'Your library plan has expired — renew to continue');
+  }
 }
 
 export function resolveTenant(options: TenantOptions = {}): RequestHandler {
-  const { required = true } = options;
+  const { required = true, allowWithoutPlan = false } = options;
 
-  return (req, _res, next) => {
+  return async (req, _res, next) => {
     try {
       const auth = req.auth;
       if (!auth) throw unauthorized();
@@ -72,6 +99,10 @@ export function resolveTenant(options: TenantOptions = {}): RequestHandler {
 
       auth.activeLibraryId = claimed;
       auth.permissions = permissionsFor(auth, claimed);
+
+      if (!allowWithoutPlan && !READ_METHODS.has(req.method)) {
+        await assertPlanActive(auth, claimed);
+      }
 
       next();
     } catch (error) {
@@ -115,6 +146,10 @@ export function resolveTenantOwnedBy(
 
       auth.activeLibraryId = libraryId;
       auth.permissions = permissionsFor(auth, libraryId);
+
+      if (!READ_METHODS.has(req.method)) {
+        await assertPlanActive(auth, libraryId);
+      }
 
       next();
     } catch (error) {

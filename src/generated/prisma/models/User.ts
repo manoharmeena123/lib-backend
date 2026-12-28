@@ -275,6 +275,8 @@ export type UserWhereInput = {
   createdBookings?: Prisma.BookingListRelationFilter
   collectedPayments?: Prisma.PaymentListRelationFilter
   processedRefunds?: Prisma.RefundListRelationFilter
+  requestedSubscriptions?: Prisma.LibrarySubscriptionListRelationFilter
+  activatedSubscriptions?: Prisma.LibrarySubscriptionListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -300,6 +302,8 @@ export type UserOrderByWithRelationInput = {
   createdBookings?: Prisma.BookingOrderByRelationAggregateInput
   collectedPayments?: Prisma.PaymentOrderByRelationAggregateInput
   processedRefunds?: Prisma.RefundOrderByRelationAggregateInput
+  requestedSubscriptions?: Prisma.LibrarySubscriptionOrderByRelationAggregateInput
+  activatedSubscriptions?: Prisma.LibrarySubscriptionOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -328,6 +332,8 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   createdBookings?: Prisma.BookingListRelationFilter
   collectedPayments?: Prisma.PaymentListRelationFilter
   processedRefunds?: Prisma.RefundListRelationFilter
+  requestedSubscriptions?: Prisma.LibrarySubscriptionListRelationFilter
+  activatedSubscriptions?: Prisma.LibrarySubscriptionListRelationFilter
 }, "id" | "email" | "phone">
 
 export type UserOrderByWithAggregationInput = {
@@ -389,6 +395,8 @@ export type UserCreateInput = {
   createdBookings?: Prisma.BookingCreateNestedManyWithoutCreatedByInput
   collectedPayments?: Prisma.PaymentCreateNestedManyWithoutCollectedByInput
   processedRefunds?: Prisma.RefundCreateNestedManyWithoutProcessedByInput
+  requestedSubscriptions?: Prisma.LibrarySubscriptionCreateNestedManyWithoutRequestedByInput
+  activatedSubscriptions?: Prisma.LibrarySubscriptionCreateNestedManyWithoutActivatedByInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -414,6 +422,8 @@ export type UserUncheckedCreateInput = {
   createdBookings?: Prisma.BookingUncheckedCreateNestedManyWithoutCreatedByInput
   collectedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCollectedByInput
   processedRefunds?: Prisma.RefundUncheckedCreateNestedManyWithoutProcessedByInput
+  requestedSubscriptions?: Prisma.LibrarySubscriptionUncheckedCreateNestedManyWithoutRequestedByInput
+  activatedSubscriptions?: Prisma.LibrarySubscriptionUncheckedCreateNestedManyWithoutActivatedByInput
 }
 
 export type UserUpdateInput = {
@@ -439,6 +449,8 @@ export type UserUpdateInput = {
   createdBookings?: Prisma.BookingUpdateManyWithoutCreatedByNestedInput
   collectedPayments?: Prisma.PaymentUpdateManyWithoutCollectedByNestedInput
   processedRefunds?: Prisma.RefundUpdateManyWithoutProcessedByNestedInput
+  requestedSubscriptions?: Prisma.LibrarySubscriptionUpdateManyWithoutRequestedByNestedInput
+  activatedSubscriptions?: Prisma.LibrarySubscriptionUpdateManyWithoutActivatedByNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -464,6 +476,8 @@ export type UserUncheckedUpdateInput = {
   createdBookings?: Prisma.BookingUncheckedUpdateManyWithoutCreatedByNestedInput
   collectedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCollectedByNestedInput
   processedRefunds?: Prisma.RefundUncheckedUpdateManyWithoutProcessedByNestedInput
+  requestedSubscriptions?: Prisma.LibrarySubscriptionUncheckedUpdateManyWithoutRequestedByNestedInput
+  activatedSubscriptions?: Prisma.LibrarySubscriptionUncheckedUpdateManyWithoutActivatedByNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -764,6 +778,38 @@ export type UserUpdateOneWithoutProcessedRefundsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutProcessedRefundsInput, Prisma.UserUpdateWithoutProcessedRefundsInput>, Prisma.UserUncheckedUpdateWithoutProcessedRefundsInput>
 }
 
+export type UserCreateNestedOneWithoutRequestedSubscriptionsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRequestedSubscriptionsInput, Prisma.UserUncheckedCreateWithoutRequestedSubscriptionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRequestedSubscriptionsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutActivatedSubscriptionsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutActivatedSubscriptionsInput, Prisma.UserUncheckedCreateWithoutActivatedSubscriptionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutActivatedSubscriptionsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutRequestedSubscriptionsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRequestedSubscriptionsInput, Prisma.UserUncheckedCreateWithoutRequestedSubscriptionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRequestedSubscriptionsInput
+  upsert?: Prisma.UserUpsertWithoutRequestedSubscriptionsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutRequestedSubscriptionsInput, Prisma.UserUpdateWithoutRequestedSubscriptionsInput>, Prisma.UserUncheckedUpdateWithoutRequestedSubscriptionsInput>
+}
+
+export type UserUpdateOneWithoutActivatedSubscriptionsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutActivatedSubscriptionsInput, Prisma.UserUncheckedCreateWithoutActivatedSubscriptionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutActivatedSubscriptionsInput
+  upsert?: Prisma.UserUpsertWithoutActivatedSubscriptionsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutActivatedSubscriptionsInput, Prisma.UserUpdateWithoutActivatedSubscriptionsInput>, Prisma.UserUncheckedUpdateWithoutActivatedSubscriptionsInput>
+}
+
 export type UserCreateWithoutUserRolesInput = {
   id?: string
   email: string
@@ -786,6 +832,8 @@ export type UserCreateWithoutUserRolesInput = {
   createdBookings?: Prisma.BookingCreateNestedManyWithoutCreatedByInput
   collectedPayments?: Prisma.PaymentCreateNestedManyWithoutCollectedByInput
   processedRefunds?: Prisma.RefundCreateNestedManyWithoutProcessedByInput
+  requestedSubscriptions?: Prisma.LibrarySubscriptionCreateNestedManyWithoutRequestedByInput
+  activatedSubscriptions?: Prisma.LibrarySubscriptionCreateNestedManyWithoutActivatedByInput
 }
 
 export type UserUncheckedCreateWithoutUserRolesInput = {
@@ -810,6 +858,8 @@ export type UserUncheckedCreateWithoutUserRolesInput = {
   createdBookings?: Prisma.BookingUncheckedCreateNestedManyWithoutCreatedByInput
   collectedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCollectedByInput
   processedRefunds?: Prisma.RefundUncheckedCreateNestedManyWithoutProcessedByInput
+  requestedSubscriptions?: Prisma.LibrarySubscriptionUncheckedCreateNestedManyWithoutRequestedByInput
+  activatedSubscriptions?: Prisma.LibrarySubscriptionUncheckedCreateNestedManyWithoutActivatedByInput
 }
 
 export type UserCreateOrConnectWithoutUserRolesInput = {
@@ -850,6 +900,8 @@ export type UserUpdateWithoutUserRolesInput = {
   createdBookings?: Prisma.BookingUpdateManyWithoutCreatedByNestedInput
   collectedPayments?: Prisma.PaymentUpdateManyWithoutCollectedByNestedInput
   processedRefunds?: Prisma.RefundUpdateManyWithoutProcessedByNestedInput
+  requestedSubscriptions?: Prisma.LibrarySubscriptionUpdateManyWithoutRequestedByNestedInput
+  activatedSubscriptions?: Prisma.LibrarySubscriptionUpdateManyWithoutActivatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUserRolesInput = {
@@ -874,6 +926,8 @@ export type UserUncheckedUpdateWithoutUserRolesInput = {
   createdBookings?: Prisma.BookingUncheckedUpdateManyWithoutCreatedByNestedInput
   collectedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCollectedByNestedInput
   processedRefunds?: Prisma.RefundUncheckedUpdateManyWithoutProcessedByNestedInput
+  requestedSubscriptions?: Prisma.LibrarySubscriptionUncheckedUpdateManyWithoutRequestedByNestedInput
+  activatedSubscriptions?: Prisma.LibrarySubscriptionUncheckedUpdateManyWithoutActivatedByNestedInput
 }
 
 export type UserCreateWithoutOwnedLibrariesInput = {
@@ -898,6 +952,8 @@ export type UserCreateWithoutOwnedLibrariesInput = {
   createdBookings?: Prisma.BookingCreateNestedManyWithoutCreatedByInput
   collectedPayments?: Prisma.PaymentCreateNestedManyWithoutCollectedByInput
   processedRefunds?: Prisma.RefundCreateNestedManyWithoutProcessedByInput
+  requestedSubscriptions?: Prisma.LibrarySubscriptionCreateNestedManyWithoutRequestedByInput
+  activatedSubscriptions?: Prisma.LibrarySubscriptionCreateNestedManyWithoutActivatedByInput
 }
 
 export type UserUncheckedCreateWithoutOwnedLibrariesInput = {
@@ -922,6 +978,8 @@ export type UserUncheckedCreateWithoutOwnedLibrariesInput = {
   createdBookings?: Prisma.BookingUncheckedCreateNestedManyWithoutCreatedByInput
   collectedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCollectedByInput
   processedRefunds?: Prisma.RefundUncheckedCreateNestedManyWithoutProcessedByInput
+  requestedSubscriptions?: Prisma.LibrarySubscriptionUncheckedCreateNestedManyWithoutRequestedByInput
+  activatedSubscriptions?: Prisma.LibrarySubscriptionUncheckedCreateNestedManyWithoutActivatedByInput
 }
 
 export type UserCreateOrConnectWithoutOwnedLibrariesInput = {
@@ -951,6 +1009,8 @@ export type UserCreateWithoutAssignedOwnersInput = {
   createdBookings?: Prisma.BookingCreateNestedManyWithoutCreatedByInput
   collectedPayments?: Prisma.PaymentCreateNestedManyWithoutCollectedByInput
   processedRefunds?: Prisma.RefundCreateNestedManyWithoutProcessedByInput
+  requestedSubscriptions?: Prisma.LibrarySubscriptionCreateNestedManyWithoutRequestedByInput
+  activatedSubscriptions?: Prisma.LibrarySubscriptionCreateNestedManyWithoutActivatedByInput
 }
 
 export type UserUncheckedCreateWithoutAssignedOwnersInput = {
@@ -975,6 +1035,8 @@ export type UserUncheckedCreateWithoutAssignedOwnersInput = {
   createdBookings?: Prisma.BookingUncheckedCreateNestedManyWithoutCreatedByInput
   collectedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCollectedByInput
   processedRefunds?: Prisma.RefundUncheckedCreateNestedManyWithoutProcessedByInput
+  requestedSubscriptions?: Prisma.LibrarySubscriptionUncheckedCreateNestedManyWithoutRequestedByInput
+  activatedSubscriptions?: Prisma.LibrarySubscriptionUncheckedCreateNestedManyWithoutActivatedByInput
 }
 
 export type UserCreateOrConnectWithoutAssignedOwnersInput = {
@@ -1015,6 +1077,8 @@ export type UserUpdateWithoutOwnedLibrariesInput = {
   createdBookings?: Prisma.BookingUpdateManyWithoutCreatedByNestedInput
   collectedPayments?: Prisma.PaymentUpdateManyWithoutCollectedByNestedInput
   processedRefunds?: Prisma.RefundUpdateManyWithoutProcessedByNestedInput
+  requestedSubscriptions?: Prisma.LibrarySubscriptionUpdateManyWithoutRequestedByNestedInput
+  activatedSubscriptions?: Prisma.LibrarySubscriptionUpdateManyWithoutActivatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutOwnedLibrariesInput = {
@@ -1039,6 +1103,8 @@ export type UserUncheckedUpdateWithoutOwnedLibrariesInput = {
   createdBookings?: Prisma.BookingUncheckedUpdateManyWithoutCreatedByNestedInput
   collectedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCollectedByNestedInput
   processedRefunds?: Prisma.RefundUncheckedUpdateManyWithoutProcessedByNestedInput
+  requestedSubscriptions?: Prisma.LibrarySubscriptionUncheckedUpdateManyWithoutRequestedByNestedInput
+  activatedSubscriptions?: Prisma.LibrarySubscriptionUncheckedUpdateManyWithoutActivatedByNestedInput
 }
 
 export type UserUpsertWithoutAssignedOwnersInput = {
@@ -1074,6 +1140,8 @@ export type UserUpdateWithoutAssignedOwnersInput = {
   createdBookings?: Prisma.BookingUpdateManyWithoutCreatedByNestedInput
   collectedPayments?: Prisma.PaymentUpdateManyWithoutCollectedByNestedInput
   processedRefunds?: Prisma.RefundUpdateManyWithoutProcessedByNestedInput
+  requestedSubscriptions?: Prisma.LibrarySubscriptionUpdateManyWithoutRequestedByNestedInput
+  activatedSubscriptions?: Prisma.LibrarySubscriptionUpdateManyWithoutActivatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAssignedOwnersInput = {
@@ -1098,6 +1166,8 @@ export type UserUncheckedUpdateWithoutAssignedOwnersInput = {
   createdBookings?: Prisma.BookingUncheckedUpdateManyWithoutCreatedByNestedInput
   collectedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCollectedByNestedInput
   processedRefunds?: Prisma.RefundUncheckedUpdateManyWithoutProcessedByNestedInput
+  requestedSubscriptions?: Prisma.LibrarySubscriptionUncheckedUpdateManyWithoutRequestedByNestedInput
+  activatedSubscriptions?: Prisma.LibrarySubscriptionUncheckedUpdateManyWithoutActivatedByNestedInput
 }
 
 export type UserCreateWithoutEmployeeRecordsInput = {
@@ -1122,6 +1192,8 @@ export type UserCreateWithoutEmployeeRecordsInput = {
   createdBookings?: Prisma.BookingCreateNestedManyWithoutCreatedByInput
   collectedPayments?: Prisma.PaymentCreateNestedManyWithoutCollectedByInput
   processedRefunds?: Prisma.RefundCreateNestedManyWithoutProcessedByInput
+  requestedSubscriptions?: Prisma.LibrarySubscriptionCreateNestedManyWithoutRequestedByInput
+  activatedSubscriptions?: Prisma.LibrarySubscriptionCreateNestedManyWithoutActivatedByInput
 }
 
 export type UserUncheckedCreateWithoutEmployeeRecordsInput = {
@@ -1146,6 +1218,8 @@ export type UserUncheckedCreateWithoutEmployeeRecordsInput = {
   createdBookings?: Prisma.BookingUncheckedCreateNestedManyWithoutCreatedByInput
   collectedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCollectedByInput
   processedRefunds?: Prisma.RefundUncheckedCreateNestedManyWithoutProcessedByInput
+  requestedSubscriptions?: Prisma.LibrarySubscriptionUncheckedCreateNestedManyWithoutRequestedByInput
+  activatedSubscriptions?: Prisma.LibrarySubscriptionUncheckedCreateNestedManyWithoutActivatedByInput
 }
 
 export type UserCreateOrConnectWithoutEmployeeRecordsInput = {
@@ -1175,6 +1249,8 @@ export type UserCreateWithoutManagedEmployeesInput = {
   createdBookings?: Prisma.BookingCreateNestedManyWithoutCreatedByInput
   collectedPayments?: Prisma.PaymentCreateNestedManyWithoutCollectedByInput
   processedRefunds?: Prisma.RefundCreateNestedManyWithoutProcessedByInput
+  requestedSubscriptions?: Prisma.LibrarySubscriptionCreateNestedManyWithoutRequestedByInput
+  activatedSubscriptions?: Prisma.LibrarySubscriptionCreateNestedManyWithoutActivatedByInput
 }
 
 export type UserUncheckedCreateWithoutManagedEmployeesInput = {
@@ -1199,6 +1275,8 @@ export type UserUncheckedCreateWithoutManagedEmployeesInput = {
   createdBookings?: Prisma.BookingUncheckedCreateNestedManyWithoutCreatedByInput
   collectedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCollectedByInput
   processedRefunds?: Prisma.RefundUncheckedCreateNestedManyWithoutProcessedByInput
+  requestedSubscriptions?: Prisma.LibrarySubscriptionUncheckedCreateNestedManyWithoutRequestedByInput
+  activatedSubscriptions?: Prisma.LibrarySubscriptionUncheckedCreateNestedManyWithoutActivatedByInput
 }
 
 export type UserCreateOrConnectWithoutManagedEmployeesInput = {
@@ -1239,6 +1317,8 @@ export type UserUpdateWithoutEmployeeRecordsInput = {
   createdBookings?: Prisma.BookingUpdateManyWithoutCreatedByNestedInput
   collectedPayments?: Prisma.PaymentUpdateManyWithoutCollectedByNestedInput
   processedRefunds?: Prisma.RefundUpdateManyWithoutProcessedByNestedInput
+  requestedSubscriptions?: Prisma.LibrarySubscriptionUpdateManyWithoutRequestedByNestedInput
+  activatedSubscriptions?: Prisma.LibrarySubscriptionUpdateManyWithoutActivatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutEmployeeRecordsInput = {
@@ -1263,6 +1343,8 @@ export type UserUncheckedUpdateWithoutEmployeeRecordsInput = {
   createdBookings?: Prisma.BookingUncheckedUpdateManyWithoutCreatedByNestedInput
   collectedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCollectedByNestedInput
   processedRefunds?: Prisma.RefundUncheckedUpdateManyWithoutProcessedByNestedInput
+  requestedSubscriptions?: Prisma.LibrarySubscriptionUncheckedUpdateManyWithoutRequestedByNestedInput
+  activatedSubscriptions?: Prisma.LibrarySubscriptionUncheckedUpdateManyWithoutActivatedByNestedInput
 }
 
 export type UserUpsertWithoutManagedEmployeesInput = {
@@ -1298,6 +1380,8 @@ export type UserUpdateWithoutManagedEmployeesInput = {
   createdBookings?: Prisma.BookingUpdateManyWithoutCreatedByNestedInput
   collectedPayments?: Prisma.PaymentUpdateManyWithoutCollectedByNestedInput
   processedRefunds?: Prisma.RefundUpdateManyWithoutProcessedByNestedInput
+  requestedSubscriptions?: Prisma.LibrarySubscriptionUpdateManyWithoutRequestedByNestedInput
+  activatedSubscriptions?: Prisma.LibrarySubscriptionUpdateManyWithoutActivatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutManagedEmployeesInput = {
@@ -1322,6 +1406,8 @@ export type UserUncheckedUpdateWithoutManagedEmployeesInput = {
   createdBookings?: Prisma.BookingUncheckedUpdateManyWithoutCreatedByNestedInput
   collectedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCollectedByNestedInput
   processedRefunds?: Prisma.RefundUncheckedUpdateManyWithoutProcessedByNestedInput
+  requestedSubscriptions?: Prisma.LibrarySubscriptionUncheckedUpdateManyWithoutRequestedByNestedInput
+  activatedSubscriptions?: Prisma.LibrarySubscriptionUncheckedUpdateManyWithoutActivatedByNestedInput
 }
 
 export type UserCreateWithoutEmployeePermissionsInput = {
@@ -1346,6 +1432,8 @@ export type UserCreateWithoutEmployeePermissionsInput = {
   createdBookings?: Prisma.BookingCreateNestedManyWithoutCreatedByInput
   collectedPayments?: Prisma.PaymentCreateNestedManyWithoutCollectedByInput
   processedRefunds?: Prisma.RefundCreateNestedManyWithoutProcessedByInput
+  requestedSubscriptions?: Prisma.LibrarySubscriptionCreateNestedManyWithoutRequestedByInput
+  activatedSubscriptions?: Prisma.LibrarySubscriptionCreateNestedManyWithoutActivatedByInput
 }
 
 export type UserUncheckedCreateWithoutEmployeePermissionsInput = {
@@ -1370,6 +1458,8 @@ export type UserUncheckedCreateWithoutEmployeePermissionsInput = {
   createdBookings?: Prisma.BookingUncheckedCreateNestedManyWithoutCreatedByInput
   collectedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCollectedByInput
   processedRefunds?: Prisma.RefundUncheckedCreateNestedManyWithoutProcessedByInput
+  requestedSubscriptions?: Prisma.LibrarySubscriptionUncheckedCreateNestedManyWithoutRequestedByInput
+  activatedSubscriptions?: Prisma.LibrarySubscriptionUncheckedCreateNestedManyWithoutActivatedByInput
 }
 
 export type UserCreateOrConnectWithoutEmployeePermissionsInput = {
@@ -1410,6 +1500,8 @@ export type UserUpdateWithoutEmployeePermissionsInput = {
   createdBookings?: Prisma.BookingUpdateManyWithoutCreatedByNestedInput
   collectedPayments?: Prisma.PaymentUpdateManyWithoutCollectedByNestedInput
   processedRefunds?: Prisma.RefundUpdateManyWithoutProcessedByNestedInput
+  requestedSubscriptions?: Prisma.LibrarySubscriptionUpdateManyWithoutRequestedByNestedInput
+  activatedSubscriptions?: Prisma.LibrarySubscriptionUpdateManyWithoutActivatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutEmployeePermissionsInput = {
@@ -1434,6 +1526,8 @@ export type UserUncheckedUpdateWithoutEmployeePermissionsInput = {
   createdBookings?: Prisma.BookingUncheckedUpdateManyWithoutCreatedByNestedInput
   collectedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCollectedByNestedInput
   processedRefunds?: Prisma.RefundUncheckedUpdateManyWithoutProcessedByNestedInput
+  requestedSubscriptions?: Prisma.LibrarySubscriptionUncheckedUpdateManyWithoutRequestedByNestedInput
+  activatedSubscriptions?: Prisma.LibrarySubscriptionUncheckedUpdateManyWithoutActivatedByNestedInput
 }
 
 export type UserCreateWithoutRefreshTokensInput = {
@@ -1458,6 +1552,8 @@ export type UserCreateWithoutRefreshTokensInput = {
   createdBookings?: Prisma.BookingCreateNestedManyWithoutCreatedByInput
   collectedPayments?: Prisma.PaymentCreateNestedManyWithoutCollectedByInput
   processedRefunds?: Prisma.RefundCreateNestedManyWithoutProcessedByInput
+  requestedSubscriptions?: Prisma.LibrarySubscriptionCreateNestedManyWithoutRequestedByInput
+  activatedSubscriptions?: Prisma.LibrarySubscriptionCreateNestedManyWithoutActivatedByInput
 }
 
 export type UserUncheckedCreateWithoutRefreshTokensInput = {
@@ -1482,6 +1578,8 @@ export type UserUncheckedCreateWithoutRefreshTokensInput = {
   createdBookings?: Prisma.BookingUncheckedCreateNestedManyWithoutCreatedByInput
   collectedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCollectedByInput
   processedRefunds?: Prisma.RefundUncheckedCreateNestedManyWithoutProcessedByInput
+  requestedSubscriptions?: Prisma.LibrarySubscriptionUncheckedCreateNestedManyWithoutRequestedByInput
+  activatedSubscriptions?: Prisma.LibrarySubscriptionUncheckedCreateNestedManyWithoutActivatedByInput
 }
 
 export type UserCreateOrConnectWithoutRefreshTokensInput = {
@@ -1522,6 +1620,8 @@ export type UserUpdateWithoutRefreshTokensInput = {
   createdBookings?: Prisma.BookingUpdateManyWithoutCreatedByNestedInput
   collectedPayments?: Prisma.PaymentUpdateManyWithoutCollectedByNestedInput
   processedRefunds?: Prisma.RefundUpdateManyWithoutProcessedByNestedInput
+  requestedSubscriptions?: Prisma.LibrarySubscriptionUpdateManyWithoutRequestedByNestedInput
+  activatedSubscriptions?: Prisma.LibrarySubscriptionUpdateManyWithoutActivatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRefreshTokensInput = {
@@ -1546,6 +1646,8 @@ export type UserUncheckedUpdateWithoutRefreshTokensInput = {
   createdBookings?: Prisma.BookingUncheckedUpdateManyWithoutCreatedByNestedInput
   collectedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCollectedByNestedInput
   processedRefunds?: Prisma.RefundUncheckedUpdateManyWithoutProcessedByNestedInput
+  requestedSubscriptions?: Prisma.LibrarySubscriptionUncheckedUpdateManyWithoutRequestedByNestedInput
+  activatedSubscriptions?: Prisma.LibrarySubscriptionUncheckedUpdateManyWithoutActivatedByNestedInput
 }
 
 export type UserCreateWithoutActivityLogsInput = {
@@ -1570,6 +1672,8 @@ export type UserCreateWithoutActivityLogsInput = {
   createdBookings?: Prisma.BookingCreateNestedManyWithoutCreatedByInput
   collectedPayments?: Prisma.PaymentCreateNestedManyWithoutCollectedByInput
   processedRefunds?: Prisma.RefundCreateNestedManyWithoutProcessedByInput
+  requestedSubscriptions?: Prisma.LibrarySubscriptionCreateNestedManyWithoutRequestedByInput
+  activatedSubscriptions?: Prisma.LibrarySubscriptionCreateNestedManyWithoutActivatedByInput
 }
 
 export type UserUncheckedCreateWithoutActivityLogsInput = {
@@ -1594,6 +1698,8 @@ export type UserUncheckedCreateWithoutActivityLogsInput = {
   createdBookings?: Prisma.BookingUncheckedCreateNestedManyWithoutCreatedByInput
   collectedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCollectedByInput
   processedRefunds?: Prisma.RefundUncheckedCreateNestedManyWithoutProcessedByInput
+  requestedSubscriptions?: Prisma.LibrarySubscriptionUncheckedCreateNestedManyWithoutRequestedByInput
+  activatedSubscriptions?: Prisma.LibrarySubscriptionUncheckedCreateNestedManyWithoutActivatedByInput
 }
 
 export type UserCreateOrConnectWithoutActivityLogsInput = {
@@ -1634,6 +1740,8 @@ export type UserUpdateWithoutActivityLogsInput = {
   createdBookings?: Prisma.BookingUpdateManyWithoutCreatedByNestedInput
   collectedPayments?: Prisma.PaymentUpdateManyWithoutCollectedByNestedInput
   processedRefunds?: Prisma.RefundUpdateManyWithoutProcessedByNestedInput
+  requestedSubscriptions?: Prisma.LibrarySubscriptionUpdateManyWithoutRequestedByNestedInput
+  activatedSubscriptions?: Prisma.LibrarySubscriptionUpdateManyWithoutActivatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutActivityLogsInput = {
@@ -1658,6 +1766,8 @@ export type UserUncheckedUpdateWithoutActivityLogsInput = {
   createdBookings?: Prisma.BookingUncheckedUpdateManyWithoutCreatedByNestedInput
   collectedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCollectedByNestedInput
   processedRefunds?: Prisma.RefundUncheckedUpdateManyWithoutProcessedByNestedInput
+  requestedSubscriptions?: Prisma.LibrarySubscriptionUncheckedUpdateManyWithoutRequestedByNestedInput
+  activatedSubscriptions?: Prisma.LibrarySubscriptionUncheckedUpdateManyWithoutActivatedByNestedInput
 }
 
 export type UserCreateWithoutCreatedBookingsInput = {
@@ -1682,6 +1792,8 @@ export type UserCreateWithoutCreatedBookingsInput = {
   employeePermissions?: Prisma.EmployeePermissionCreateNestedManyWithoutUserInput
   collectedPayments?: Prisma.PaymentCreateNestedManyWithoutCollectedByInput
   processedRefunds?: Prisma.RefundCreateNestedManyWithoutProcessedByInput
+  requestedSubscriptions?: Prisma.LibrarySubscriptionCreateNestedManyWithoutRequestedByInput
+  activatedSubscriptions?: Prisma.LibrarySubscriptionCreateNestedManyWithoutActivatedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedBookingsInput = {
@@ -1706,6 +1818,8 @@ export type UserUncheckedCreateWithoutCreatedBookingsInput = {
   employeePermissions?: Prisma.EmployeePermissionUncheckedCreateNestedManyWithoutUserInput
   collectedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCollectedByInput
   processedRefunds?: Prisma.RefundUncheckedCreateNestedManyWithoutProcessedByInput
+  requestedSubscriptions?: Prisma.LibrarySubscriptionUncheckedCreateNestedManyWithoutRequestedByInput
+  activatedSubscriptions?: Prisma.LibrarySubscriptionUncheckedCreateNestedManyWithoutActivatedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedBookingsInput = {
@@ -1746,6 +1860,8 @@ export type UserUpdateWithoutCreatedBookingsInput = {
   employeePermissions?: Prisma.EmployeePermissionUpdateManyWithoutUserNestedInput
   collectedPayments?: Prisma.PaymentUpdateManyWithoutCollectedByNestedInput
   processedRefunds?: Prisma.RefundUpdateManyWithoutProcessedByNestedInput
+  requestedSubscriptions?: Prisma.LibrarySubscriptionUpdateManyWithoutRequestedByNestedInput
+  activatedSubscriptions?: Prisma.LibrarySubscriptionUpdateManyWithoutActivatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedBookingsInput = {
@@ -1770,6 +1886,8 @@ export type UserUncheckedUpdateWithoutCreatedBookingsInput = {
   employeePermissions?: Prisma.EmployeePermissionUncheckedUpdateManyWithoutUserNestedInput
   collectedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCollectedByNestedInput
   processedRefunds?: Prisma.RefundUncheckedUpdateManyWithoutProcessedByNestedInput
+  requestedSubscriptions?: Prisma.LibrarySubscriptionUncheckedUpdateManyWithoutRequestedByNestedInput
+  activatedSubscriptions?: Prisma.LibrarySubscriptionUncheckedUpdateManyWithoutActivatedByNestedInput
 }
 
 export type UserCreateWithoutCollectedPaymentsInput = {
@@ -1794,6 +1912,8 @@ export type UserCreateWithoutCollectedPaymentsInput = {
   employeePermissions?: Prisma.EmployeePermissionCreateNestedManyWithoutUserInput
   createdBookings?: Prisma.BookingCreateNestedManyWithoutCreatedByInput
   processedRefunds?: Prisma.RefundCreateNestedManyWithoutProcessedByInput
+  requestedSubscriptions?: Prisma.LibrarySubscriptionCreateNestedManyWithoutRequestedByInput
+  activatedSubscriptions?: Prisma.LibrarySubscriptionCreateNestedManyWithoutActivatedByInput
 }
 
 export type UserUncheckedCreateWithoutCollectedPaymentsInput = {
@@ -1818,6 +1938,8 @@ export type UserUncheckedCreateWithoutCollectedPaymentsInput = {
   employeePermissions?: Prisma.EmployeePermissionUncheckedCreateNestedManyWithoutUserInput
   createdBookings?: Prisma.BookingUncheckedCreateNestedManyWithoutCreatedByInput
   processedRefunds?: Prisma.RefundUncheckedCreateNestedManyWithoutProcessedByInput
+  requestedSubscriptions?: Prisma.LibrarySubscriptionUncheckedCreateNestedManyWithoutRequestedByInput
+  activatedSubscriptions?: Prisma.LibrarySubscriptionUncheckedCreateNestedManyWithoutActivatedByInput
 }
 
 export type UserCreateOrConnectWithoutCollectedPaymentsInput = {
@@ -1858,6 +1980,8 @@ export type UserUpdateWithoutCollectedPaymentsInput = {
   employeePermissions?: Prisma.EmployeePermissionUpdateManyWithoutUserNestedInput
   createdBookings?: Prisma.BookingUpdateManyWithoutCreatedByNestedInput
   processedRefunds?: Prisma.RefundUpdateManyWithoutProcessedByNestedInput
+  requestedSubscriptions?: Prisma.LibrarySubscriptionUpdateManyWithoutRequestedByNestedInput
+  activatedSubscriptions?: Prisma.LibrarySubscriptionUpdateManyWithoutActivatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCollectedPaymentsInput = {
@@ -1882,6 +2006,8 @@ export type UserUncheckedUpdateWithoutCollectedPaymentsInput = {
   employeePermissions?: Prisma.EmployeePermissionUncheckedUpdateManyWithoutUserNestedInput
   createdBookings?: Prisma.BookingUncheckedUpdateManyWithoutCreatedByNestedInput
   processedRefunds?: Prisma.RefundUncheckedUpdateManyWithoutProcessedByNestedInput
+  requestedSubscriptions?: Prisma.LibrarySubscriptionUncheckedUpdateManyWithoutRequestedByNestedInput
+  activatedSubscriptions?: Prisma.LibrarySubscriptionUncheckedUpdateManyWithoutActivatedByNestedInput
 }
 
 export type UserCreateWithoutProcessedRefundsInput = {
@@ -1906,6 +2032,8 @@ export type UserCreateWithoutProcessedRefundsInput = {
   employeePermissions?: Prisma.EmployeePermissionCreateNestedManyWithoutUserInput
   createdBookings?: Prisma.BookingCreateNestedManyWithoutCreatedByInput
   collectedPayments?: Prisma.PaymentCreateNestedManyWithoutCollectedByInput
+  requestedSubscriptions?: Prisma.LibrarySubscriptionCreateNestedManyWithoutRequestedByInput
+  activatedSubscriptions?: Prisma.LibrarySubscriptionCreateNestedManyWithoutActivatedByInput
 }
 
 export type UserUncheckedCreateWithoutProcessedRefundsInput = {
@@ -1930,6 +2058,8 @@ export type UserUncheckedCreateWithoutProcessedRefundsInput = {
   employeePermissions?: Prisma.EmployeePermissionUncheckedCreateNestedManyWithoutUserInput
   createdBookings?: Prisma.BookingUncheckedCreateNestedManyWithoutCreatedByInput
   collectedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCollectedByInput
+  requestedSubscriptions?: Prisma.LibrarySubscriptionUncheckedCreateNestedManyWithoutRequestedByInput
+  activatedSubscriptions?: Prisma.LibrarySubscriptionUncheckedCreateNestedManyWithoutActivatedByInput
 }
 
 export type UserCreateOrConnectWithoutProcessedRefundsInput = {
@@ -1970,6 +2100,8 @@ export type UserUpdateWithoutProcessedRefundsInput = {
   employeePermissions?: Prisma.EmployeePermissionUpdateManyWithoutUserNestedInput
   createdBookings?: Prisma.BookingUpdateManyWithoutCreatedByNestedInput
   collectedPayments?: Prisma.PaymentUpdateManyWithoutCollectedByNestedInput
+  requestedSubscriptions?: Prisma.LibrarySubscriptionUpdateManyWithoutRequestedByNestedInput
+  activatedSubscriptions?: Prisma.LibrarySubscriptionUpdateManyWithoutActivatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutProcessedRefundsInput = {
@@ -1994,6 +2126,248 @@ export type UserUncheckedUpdateWithoutProcessedRefundsInput = {
   employeePermissions?: Prisma.EmployeePermissionUncheckedUpdateManyWithoutUserNestedInput
   createdBookings?: Prisma.BookingUncheckedUpdateManyWithoutCreatedByNestedInput
   collectedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCollectedByNestedInput
+  requestedSubscriptions?: Prisma.LibrarySubscriptionUncheckedUpdateManyWithoutRequestedByNestedInput
+  activatedSubscriptions?: Prisma.LibrarySubscriptionUncheckedUpdateManyWithoutActivatedByNestedInput
+}
+
+export type UserCreateWithoutRequestedSubscriptionsInput = {
+  id?: string
+  email: string
+  phone?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  mustChangePassword?: boolean
+  lastLoginAt?: Date | string | null
+  tokenVersion?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  userRoles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  ownedLibraries?: Prisma.LibraryOwnerCreateNestedManyWithoutUserInput
+  assignedOwners?: Prisma.LibraryOwnerCreateNestedManyWithoutAssignedByInput
+  employeeRecords?: Prisma.LibraryEmployeeCreateNestedManyWithoutUserInput
+  managedEmployees?: Prisma.LibraryEmployeeCreateNestedManyWithoutManagedByInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+  activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutActorInput
+  employeePermissions?: Prisma.EmployeePermissionCreateNestedManyWithoutUserInput
+  createdBookings?: Prisma.BookingCreateNestedManyWithoutCreatedByInput
+  collectedPayments?: Prisma.PaymentCreateNestedManyWithoutCollectedByInput
+  processedRefunds?: Prisma.RefundCreateNestedManyWithoutProcessedByInput
+  activatedSubscriptions?: Prisma.LibrarySubscriptionCreateNestedManyWithoutActivatedByInput
+}
+
+export type UserUncheckedCreateWithoutRequestedSubscriptionsInput = {
+  id?: string
+  email: string
+  phone?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  mustChangePassword?: boolean
+  lastLoginAt?: Date | string | null
+  tokenVersion?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  userRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  ownedLibraries?: Prisma.LibraryOwnerUncheckedCreateNestedManyWithoutUserInput
+  assignedOwners?: Prisma.LibraryOwnerUncheckedCreateNestedManyWithoutAssignedByInput
+  employeeRecords?: Prisma.LibraryEmployeeUncheckedCreateNestedManyWithoutUserInput
+  managedEmployees?: Prisma.LibraryEmployeeUncheckedCreateNestedManyWithoutManagedByInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutActorInput
+  employeePermissions?: Prisma.EmployeePermissionUncheckedCreateNestedManyWithoutUserInput
+  createdBookings?: Prisma.BookingUncheckedCreateNestedManyWithoutCreatedByInput
+  collectedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCollectedByInput
+  processedRefunds?: Prisma.RefundUncheckedCreateNestedManyWithoutProcessedByInput
+  activatedSubscriptions?: Prisma.LibrarySubscriptionUncheckedCreateNestedManyWithoutActivatedByInput
+}
+
+export type UserCreateOrConnectWithoutRequestedSubscriptionsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutRequestedSubscriptionsInput, Prisma.UserUncheckedCreateWithoutRequestedSubscriptionsInput>
+}
+
+export type UserCreateWithoutActivatedSubscriptionsInput = {
+  id?: string
+  email: string
+  phone?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  mustChangePassword?: boolean
+  lastLoginAt?: Date | string | null
+  tokenVersion?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  userRoles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  ownedLibraries?: Prisma.LibraryOwnerCreateNestedManyWithoutUserInput
+  assignedOwners?: Prisma.LibraryOwnerCreateNestedManyWithoutAssignedByInput
+  employeeRecords?: Prisma.LibraryEmployeeCreateNestedManyWithoutUserInput
+  managedEmployees?: Prisma.LibraryEmployeeCreateNestedManyWithoutManagedByInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+  activityLogs?: Prisma.ActivityLogCreateNestedManyWithoutActorInput
+  employeePermissions?: Prisma.EmployeePermissionCreateNestedManyWithoutUserInput
+  createdBookings?: Prisma.BookingCreateNestedManyWithoutCreatedByInput
+  collectedPayments?: Prisma.PaymentCreateNestedManyWithoutCollectedByInput
+  processedRefunds?: Prisma.RefundCreateNestedManyWithoutProcessedByInput
+  requestedSubscriptions?: Prisma.LibrarySubscriptionCreateNestedManyWithoutRequestedByInput
+}
+
+export type UserUncheckedCreateWithoutActivatedSubscriptionsInput = {
+  id?: string
+  email: string
+  phone?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  mustChangePassword?: boolean
+  lastLoginAt?: Date | string | null
+  tokenVersion?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  userRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  ownedLibraries?: Prisma.LibraryOwnerUncheckedCreateNestedManyWithoutUserInput
+  assignedOwners?: Prisma.LibraryOwnerUncheckedCreateNestedManyWithoutAssignedByInput
+  employeeRecords?: Prisma.LibraryEmployeeUncheckedCreateNestedManyWithoutUserInput
+  managedEmployees?: Prisma.LibraryEmployeeUncheckedCreateNestedManyWithoutManagedByInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  activityLogs?: Prisma.ActivityLogUncheckedCreateNestedManyWithoutActorInput
+  employeePermissions?: Prisma.EmployeePermissionUncheckedCreateNestedManyWithoutUserInput
+  createdBookings?: Prisma.BookingUncheckedCreateNestedManyWithoutCreatedByInput
+  collectedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCollectedByInput
+  processedRefunds?: Prisma.RefundUncheckedCreateNestedManyWithoutProcessedByInput
+  requestedSubscriptions?: Prisma.LibrarySubscriptionUncheckedCreateNestedManyWithoutRequestedByInput
+}
+
+export type UserCreateOrConnectWithoutActivatedSubscriptionsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutActivatedSubscriptionsInput, Prisma.UserUncheckedCreateWithoutActivatedSubscriptionsInput>
+}
+
+export type UserUpsertWithoutRequestedSubscriptionsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutRequestedSubscriptionsInput, Prisma.UserUncheckedUpdateWithoutRequestedSubscriptionsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutRequestedSubscriptionsInput, Prisma.UserUncheckedCreateWithoutRequestedSubscriptionsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutRequestedSubscriptionsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutRequestedSubscriptionsInput, Prisma.UserUncheckedUpdateWithoutRequestedSubscriptionsInput>
+}
+
+export type UserUpdateWithoutRequestedSubscriptionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  userRoles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  ownedLibraries?: Prisma.LibraryOwnerUpdateManyWithoutUserNestedInput
+  assignedOwners?: Prisma.LibraryOwnerUpdateManyWithoutAssignedByNestedInput
+  employeeRecords?: Prisma.LibraryEmployeeUpdateManyWithoutUserNestedInput
+  managedEmployees?: Prisma.LibraryEmployeeUpdateManyWithoutManagedByNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+  activityLogs?: Prisma.ActivityLogUpdateManyWithoutActorNestedInput
+  employeePermissions?: Prisma.EmployeePermissionUpdateManyWithoutUserNestedInput
+  createdBookings?: Prisma.BookingUpdateManyWithoutCreatedByNestedInput
+  collectedPayments?: Prisma.PaymentUpdateManyWithoutCollectedByNestedInput
+  processedRefunds?: Prisma.RefundUpdateManyWithoutProcessedByNestedInput
+  activatedSubscriptions?: Prisma.LibrarySubscriptionUpdateManyWithoutActivatedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutRequestedSubscriptionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  userRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  ownedLibraries?: Prisma.LibraryOwnerUncheckedUpdateManyWithoutUserNestedInput
+  assignedOwners?: Prisma.LibraryOwnerUncheckedUpdateManyWithoutAssignedByNestedInput
+  employeeRecords?: Prisma.LibraryEmployeeUncheckedUpdateManyWithoutUserNestedInput
+  managedEmployees?: Prisma.LibraryEmployeeUncheckedUpdateManyWithoutManagedByNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutActorNestedInput
+  employeePermissions?: Prisma.EmployeePermissionUncheckedUpdateManyWithoutUserNestedInput
+  createdBookings?: Prisma.BookingUncheckedUpdateManyWithoutCreatedByNestedInput
+  collectedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCollectedByNestedInput
+  processedRefunds?: Prisma.RefundUncheckedUpdateManyWithoutProcessedByNestedInput
+  activatedSubscriptions?: Prisma.LibrarySubscriptionUncheckedUpdateManyWithoutActivatedByNestedInput
+}
+
+export type UserUpsertWithoutActivatedSubscriptionsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutActivatedSubscriptionsInput, Prisma.UserUncheckedUpdateWithoutActivatedSubscriptionsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutActivatedSubscriptionsInput, Prisma.UserUncheckedCreateWithoutActivatedSubscriptionsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutActivatedSubscriptionsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutActivatedSubscriptionsInput, Prisma.UserUncheckedUpdateWithoutActivatedSubscriptionsInput>
+}
+
+export type UserUpdateWithoutActivatedSubscriptionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  userRoles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  ownedLibraries?: Prisma.LibraryOwnerUpdateManyWithoutUserNestedInput
+  assignedOwners?: Prisma.LibraryOwnerUpdateManyWithoutAssignedByNestedInput
+  employeeRecords?: Prisma.LibraryEmployeeUpdateManyWithoutUserNestedInput
+  managedEmployees?: Prisma.LibraryEmployeeUpdateManyWithoutManagedByNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+  activityLogs?: Prisma.ActivityLogUpdateManyWithoutActorNestedInput
+  employeePermissions?: Prisma.EmployeePermissionUpdateManyWithoutUserNestedInput
+  createdBookings?: Prisma.BookingUpdateManyWithoutCreatedByNestedInput
+  collectedPayments?: Prisma.PaymentUpdateManyWithoutCollectedByNestedInput
+  processedRefunds?: Prisma.RefundUpdateManyWithoutProcessedByNestedInput
+  requestedSubscriptions?: Prisma.LibrarySubscriptionUpdateManyWithoutRequestedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutActivatedSubscriptionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  userRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  ownedLibraries?: Prisma.LibraryOwnerUncheckedUpdateManyWithoutUserNestedInput
+  assignedOwners?: Prisma.LibraryOwnerUncheckedUpdateManyWithoutAssignedByNestedInput
+  employeeRecords?: Prisma.LibraryEmployeeUncheckedUpdateManyWithoutUserNestedInput
+  managedEmployees?: Prisma.LibraryEmployeeUncheckedUpdateManyWithoutManagedByNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  activityLogs?: Prisma.ActivityLogUncheckedUpdateManyWithoutActorNestedInput
+  employeePermissions?: Prisma.EmployeePermissionUncheckedUpdateManyWithoutUserNestedInput
+  createdBookings?: Prisma.BookingUncheckedUpdateManyWithoutCreatedByNestedInput
+  collectedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCollectedByNestedInput
+  processedRefunds?: Prisma.RefundUncheckedUpdateManyWithoutProcessedByNestedInput
+  requestedSubscriptions?: Prisma.LibrarySubscriptionUncheckedUpdateManyWithoutRequestedByNestedInput
 }
 
 
@@ -2013,6 +2387,8 @@ export type UserCountOutputType = {
   createdBookings: number
   collectedPayments: number
   processedRefunds: number
+  requestedSubscriptions: number
+  activatedSubscriptions: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2027,6 +2403,8 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   createdBookings?: boolean | UserCountOutputTypeCountCreatedBookingsArgs
   collectedPayments?: boolean | UserCountOutputTypeCountCollectedPaymentsArgs
   processedRefunds?: boolean | UserCountOutputTypeCountProcessedRefundsArgs
+  requestedSubscriptions?: boolean | UserCountOutputTypeCountRequestedSubscriptionsArgs
+  activatedSubscriptions?: boolean | UserCountOutputTypeCountActivatedSubscriptionsArgs
 }
 
 /**
@@ -2116,6 +2494,20 @@ export type UserCountOutputTypeCountProcessedRefundsArgs<ExtArgs extends runtime
   where?: Prisma.RefundWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountRequestedSubscriptionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.LibrarySubscriptionWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountActivatedSubscriptionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.LibrarySubscriptionWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -2140,6 +2532,8 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   createdBookings?: boolean | Prisma.User$createdBookingsArgs<ExtArgs>
   collectedPayments?: boolean | Prisma.User$collectedPaymentsArgs<ExtArgs>
   processedRefunds?: boolean | Prisma.User$processedRefundsArgs<ExtArgs>
+  requestedSubscriptions?: boolean | Prisma.User$requestedSubscriptionsArgs<ExtArgs>
+  activatedSubscriptions?: boolean | Prisma.User$activatedSubscriptionsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -2198,6 +2592,8 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   createdBookings?: boolean | Prisma.User$createdBookingsArgs<ExtArgs>
   collectedPayments?: boolean | Prisma.User$collectedPaymentsArgs<ExtArgs>
   processedRefunds?: boolean | Prisma.User$processedRefundsArgs<ExtArgs>
+  requestedSubscriptions?: boolean | Prisma.User$requestedSubscriptionsArgs<ExtArgs>
+  activatedSubscriptions?: boolean | Prisma.User$activatedSubscriptionsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -2221,6 +2617,8 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     createdBookings: Prisma.$BookingPayload<ExtArgs>[]
     collectedPayments: Prisma.$PaymentPayload<ExtArgs>[]
     processedRefunds: Prisma.$RefundPayload<ExtArgs>[]
+    requestedSubscriptions: Prisma.$LibrarySubscriptionPayload<ExtArgs>[]
+    activatedSubscriptions: Prisma.$LibrarySubscriptionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2652,6 +3050,8 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   createdBookings<T extends Prisma.User$createdBookingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdBookingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BookingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   collectedPayments<T extends Prisma.User$collectedPaymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$collectedPaymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   processedRefunds<T extends Prisma.User$processedRefundsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$processedRefundsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RefundPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  requestedSubscriptions<T extends Prisma.User$requestedSubscriptionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$requestedSubscriptionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LibrarySubscriptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  activatedSubscriptions<T extends Prisma.User$activatedSubscriptionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$activatedSubscriptionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LibrarySubscriptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3346,6 +3746,54 @@ export type User$processedRefundsArgs<ExtArgs extends runtime.Types.Extensions.I
   take?: number
   skip?: number
   distinct?: Prisma.RefundScalarFieldEnum | Prisma.RefundScalarFieldEnum[]
+}
+
+/**
+ * User.requestedSubscriptions
+ */
+export type User$requestedSubscriptionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the LibrarySubscription
+   */
+  select?: Prisma.LibrarySubscriptionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the LibrarySubscription
+   */
+  omit?: Prisma.LibrarySubscriptionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LibrarySubscriptionInclude<ExtArgs> | null
+  where?: Prisma.LibrarySubscriptionWhereInput
+  orderBy?: Prisma.LibrarySubscriptionOrderByWithRelationInput | Prisma.LibrarySubscriptionOrderByWithRelationInput[]
+  cursor?: Prisma.LibrarySubscriptionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.LibrarySubscriptionScalarFieldEnum | Prisma.LibrarySubscriptionScalarFieldEnum[]
+}
+
+/**
+ * User.activatedSubscriptions
+ */
+export type User$activatedSubscriptionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the LibrarySubscription
+   */
+  select?: Prisma.LibrarySubscriptionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the LibrarySubscription
+   */
+  omit?: Prisma.LibrarySubscriptionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LibrarySubscriptionInclude<ExtArgs> | null
+  where?: Prisma.LibrarySubscriptionWhereInput
+  orderBy?: Prisma.LibrarySubscriptionOrderByWithRelationInput | Prisma.LibrarySubscriptionOrderByWithRelationInput[]
+  cursor?: Prisma.LibrarySubscriptionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.LibrarySubscriptionScalarFieldEnum | Prisma.LibrarySubscriptionScalarFieldEnum[]
 }
 
 /**

@@ -17,11 +17,18 @@ export const listMembershipsQuery = z.object({
   search: z.string().trim().max(120).optional(),
 });
 
+/**
+ * Hours a day a member of this plan may hold a seat. Omitted means the plan puts no
+ * cap on the daily window; a seat plan above the cap cannot be sold to them (§7, §9).
+ */
+const dailyHoursField = z.coerce.number().int().min(1).max(24).nullish();
+
 export const createPlanSchema = z.object({
   name: z.string().trim().min(2).max(80),
   cycle: z.enum(['DAILY', 'WEEKLY', 'MONTHLY', 'QUARTERLY', 'SIX_MONTHS', 'ANNUAL', 'CUSTOM']),
   durationDays: z.coerce.number().int().min(1).max(3650),
   price: moneyField,
+  dailyHours: dailyHoursField,
   description: z.string().trim().max(300).optional(),
   isActive: z.boolean().default(true),
 });
@@ -32,6 +39,8 @@ export const updatePlanSchema = z
     cycle: z.enum(['DAILY', 'WEEKLY', 'MONTHLY', 'QUARTERLY', 'SIX_MONTHS', 'ANNUAL', 'CUSTOM']).optional(),
     durationDays: z.coerce.number().int().min(1).max(3650).optional(),
     price: moneyField.optional(),
+    // Sending null clears the cap; leaving the key out keeps whatever is stored.
+    dailyHours: dailyHoursField,
     description: z.string().trim().max(300).nullish(),
     isActive: z.boolean().optional(),
   })

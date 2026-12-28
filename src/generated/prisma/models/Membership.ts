@@ -29,10 +29,12 @@ export type AggregateMembership = {
 
 export type MembershipAvgAggregateOutputType = {
   pricePaid: runtime.Decimal | null
+  dailyHours: number | null
 }
 
 export type MembershipSumAggregateOutputType = {
   pricePaid: runtime.Decimal | null
+  dailyHours: number | null
 }
 
 export type MembershipMinAggregateOutputType = {
@@ -42,6 +44,7 @@ export type MembershipMinAggregateOutputType = {
   planId: string | null
   planName: string | null
   pricePaid: runtime.Decimal | null
+  dailyHours: number | null
   startDate: Date | null
   expiryDate: Date | null
   renewalDate: Date | null
@@ -60,6 +63,7 @@ export type MembershipMaxAggregateOutputType = {
   planId: string | null
   planName: string | null
   pricePaid: runtime.Decimal | null
+  dailyHours: number | null
   startDate: Date | null
   expiryDate: Date | null
   renewalDate: Date | null
@@ -78,6 +82,7 @@ export type MembershipCountAggregateOutputType = {
   planId: number
   planName: number
   pricePaid: number
+  dailyHours: number
   startDate: number
   expiryDate: number
   renewalDate: number
@@ -93,10 +98,12 @@ export type MembershipCountAggregateOutputType = {
 
 export type MembershipAvgAggregateInputType = {
   pricePaid?: true
+  dailyHours?: true
 }
 
 export type MembershipSumAggregateInputType = {
   pricePaid?: true
+  dailyHours?: true
 }
 
 export type MembershipMinAggregateInputType = {
@@ -106,6 +113,7 @@ export type MembershipMinAggregateInputType = {
   planId?: true
   planName?: true
   pricePaid?: true
+  dailyHours?: true
   startDate?: true
   expiryDate?: true
   renewalDate?: true
@@ -124,6 +132,7 @@ export type MembershipMaxAggregateInputType = {
   planId?: true
   planName?: true
   pricePaid?: true
+  dailyHours?: true
   startDate?: true
   expiryDate?: true
   renewalDate?: true
@@ -142,6 +151,7 @@ export type MembershipCountAggregateInputType = {
   planId?: true
   planName?: true
   pricePaid?: true
+  dailyHours?: true
   startDate?: true
   expiryDate?: true
   renewalDate?: true
@@ -247,6 +257,7 @@ export type MembershipGroupByOutputType = {
   planId: string | null
   planName: string
   pricePaid: runtime.Decimal
+  dailyHours: number | null
   startDate: Date
   expiryDate: Date
   renewalDate: Date | null
@@ -288,6 +299,7 @@ export type MembershipWhereInput = {
   planId?: Prisma.UuidNullableFilter<"Membership"> | string | null
   planName?: Prisma.StringFilter<"Membership"> | string
   pricePaid?: Prisma.DecimalFilter<"Membership"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  dailyHours?: Prisma.IntNullableFilter<"Membership"> | number | null
   startDate?: Prisma.DateTimeFilter<"Membership"> | Date | string
   expiryDate?: Prisma.DateTimeFilter<"Membership"> | Date | string
   renewalDate?: Prisma.DateTimeNullableFilter<"Membership"> | Date | string | null
@@ -312,6 +324,7 @@ export type MembershipOrderByWithRelationInput = {
   planId?: Prisma.SortOrderInput | Prisma.SortOrder
   planName?: Prisma.SortOrder
   pricePaid?: Prisma.SortOrder
+  dailyHours?: Prisma.SortOrderInput | Prisma.SortOrder
   startDate?: Prisma.SortOrder
   expiryDate?: Prisma.SortOrder
   renewalDate?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -339,6 +352,7 @@ export type MembershipWhereUniqueInput = Prisma.AtLeast<{
   planId?: Prisma.UuidNullableFilter<"Membership"> | string | null
   planName?: Prisma.StringFilter<"Membership"> | string
   pricePaid?: Prisma.DecimalFilter<"Membership"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  dailyHours?: Prisma.IntNullableFilter<"Membership"> | number | null
   startDate?: Prisma.DateTimeFilter<"Membership"> | Date | string
   expiryDate?: Prisma.DateTimeFilter<"Membership"> | Date | string
   renewalDate?: Prisma.DateTimeNullableFilter<"Membership"> | Date | string | null
@@ -363,6 +377,7 @@ export type MembershipOrderByWithAggregationInput = {
   planId?: Prisma.SortOrderInput | Prisma.SortOrder
   planName?: Prisma.SortOrder
   pricePaid?: Prisma.SortOrder
+  dailyHours?: Prisma.SortOrderInput | Prisma.SortOrder
   startDate?: Prisma.SortOrder
   expiryDate?: Prisma.SortOrder
   renewalDate?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -389,6 +404,7 @@ export type MembershipScalarWhereWithAggregatesInput = {
   planId?: Prisma.UuidNullableWithAggregatesFilter<"Membership"> | string | null
   planName?: Prisma.StringWithAggregatesFilter<"Membership"> | string
   pricePaid?: Prisma.DecimalWithAggregatesFilter<"Membership"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  dailyHours?: Prisma.IntNullableWithAggregatesFilter<"Membership"> | number | null
   startDate?: Prisma.DateTimeWithAggregatesFilter<"Membership"> | Date | string
   expiryDate?: Prisma.DateTimeWithAggregatesFilter<"Membership"> | Date | string
   renewalDate?: Prisma.DateTimeNullableWithAggregatesFilter<"Membership"> | Date | string | null
@@ -404,6 +420,7 @@ export type MembershipCreateInput = {
   id?: string
   planName: string
   pricePaid: runtime.Decimal | runtime.DecimalJsLike | number | string
+  dailyHours?: number | null
   startDate: Date | string
   expiryDate: Date | string
   renewalDate?: Date | string | null
@@ -427,6 +444,7 @@ export type MembershipUncheckedCreateInput = {
   planId?: string | null
   planName: string
   pricePaid: runtime.Decimal | runtime.DecimalJsLike | number | string
+  dailyHours?: number | null
   startDate: Date | string
   expiryDate: Date | string
   renewalDate?: Date | string | null
@@ -444,6 +462,7 @@ export type MembershipUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   planName?: Prisma.StringFieldUpdateOperationsInput | string
   pricePaid?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  dailyHours?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   expiryDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   renewalDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -467,6 +486,7 @@ export type MembershipUncheckedUpdateInput = {
   planId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   planName?: Prisma.StringFieldUpdateOperationsInput | string
   pricePaid?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  dailyHours?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   expiryDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   renewalDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -487,6 +507,7 @@ export type MembershipCreateManyInput = {
   planId?: string | null
   planName: string
   pricePaid: runtime.Decimal | runtime.DecimalJsLike | number | string
+  dailyHours?: number | null
   startDate: Date | string
   expiryDate: Date | string
   renewalDate?: Date | string | null
@@ -502,6 +523,7 @@ export type MembershipUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   planName?: Prisma.StringFieldUpdateOperationsInput | string
   pricePaid?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  dailyHours?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   expiryDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   renewalDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -519,6 +541,7 @@ export type MembershipUncheckedUpdateManyInput = {
   planId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   planName?: Prisma.StringFieldUpdateOperationsInput | string
   pricePaid?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  dailyHours?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   expiryDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   renewalDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -552,6 +575,7 @@ export type MembershipCountOrderByAggregateInput = {
   planId?: Prisma.SortOrder
   planName?: Prisma.SortOrder
   pricePaid?: Prisma.SortOrder
+  dailyHours?: Prisma.SortOrder
   startDate?: Prisma.SortOrder
   expiryDate?: Prisma.SortOrder
   renewalDate?: Prisma.SortOrder
@@ -565,6 +589,7 @@ export type MembershipCountOrderByAggregateInput = {
 
 export type MembershipAvgOrderByAggregateInput = {
   pricePaid?: Prisma.SortOrder
+  dailyHours?: Prisma.SortOrder
 }
 
 export type MembershipMaxOrderByAggregateInput = {
@@ -574,6 +599,7 @@ export type MembershipMaxOrderByAggregateInput = {
   planId?: Prisma.SortOrder
   planName?: Prisma.SortOrder
   pricePaid?: Prisma.SortOrder
+  dailyHours?: Prisma.SortOrder
   startDate?: Prisma.SortOrder
   expiryDate?: Prisma.SortOrder
   renewalDate?: Prisma.SortOrder
@@ -592,6 +618,7 @@ export type MembershipMinOrderByAggregateInput = {
   planId?: Prisma.SortOrder
   planName?: Prisma.SortOrder
   pricePaid?: Prisma.SortOrder
+  dailyHours?: Prisma.SortOrder
   startDate?: Prisma.SortOrder
   expiryDate?: Prisma.SortOrder
   renewalDate?: Prisma.SortOrder
@@ -605,6 +632,7 @@ export type MembershipMinOrderByAggregateInput = {
 
 export type MembershipSumOrderByAggregateInput = {
   pricePaid?: Prisma.SortOrder
+  dailyHours?: Prisma.SortOrder
 }
 
 export type MembershipCreateNestedManyWithoutLibraryInput = {
@@ -819,6 +847,7 @@ export type MembershipCreateWithoutLibraryInput = {
   id?: string
   planName: string
   pricePaid: runtime.Decimal | runtime.DecimalJsLike | number | string
+  dailyHours?: number | null
   startDate: Date | string
   expiryDate: Date | string
   renewalDate?: Date | string | null
@@ -840,6 +869,7 @@ export type MembershipUncheckedCreateWithoutLibraryInput = {
   planId?: string | null
   planName: string
   pricePaid: runtime.Decimal | runtime.DecimalJsLike | number | string
+  dailyHours?: number | null
   startDate: Date | string
   expiryDate: Date | string
   renewalDate?: Date | string | null
@@ -889,6 +919,7 @@ export type MembershipScalarWhereInput = {
   planId?: Prisma.UuidNullableFilter<"Membership"> | string | null
   planName?: Prisma.StringFilter<"Membership"> | string
   pricePaid?: Prisma.DecimalFilter<"Membership"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  dailyHours?: Prisma.IntNullableFilter<"Membership"> | number | null
   startDate?: Prisma.DateTimeFilter<"Membership"> | Date | string
   expiryDate?: Prisma.DateTimeFilter<"Membership"> | Date | string
   renewalDate?: Prisma.DateTimeNullableFilter<"Membership"> | Date | string | null
@@ -904,6 +935,7 @@ export type MembershipCreateWithoutStudentInput = {
   id?: string
   planName: string
   pricePaid: runtime.Decimal | runtime.DecimalJsLike | number | string
+  dailyHours?: number | null
   startDate: Date | string
   expiryDate: Date | string
   renewalDate?: Date | string | null
@@ -925,6 +957,7 @@ export type MembershipUncheckedCreateWithoutStudentInput = {
   planId?: string | null
   planName: string
   pricePaid: runtime.Decimal | runtime.DecimalJsLike | number | string
+  dailyHours?: number | null
   startDate: Date | string
   expiryDate: Date | string
   renewalDate?: Date | string | null
@@ -968,6 +1001,7 @@ export type MembershipCreateWithoutPlanInput = {
   id?: string
   planName: string
   pricePaid: runtime.Decimal | runtime.DecimalJsLike | number | string
+  dailyHours?: number | null
   startDate: Date | string
   expiryDate: Date | string
   renewalDate?: Date | string | null
@@ -989,6 +1023,7 @@ export type MembershipUncheckedCreateWithoutPlanInput = {
   studentId: string
   planName: string
   pricePaid: runtime.Decimal | runtime.DecimalJsLike | number | string
+  dailyHours?: number | null
   startDate: Date | string
   expiryDate: Date | string
   renewalDate?: Date | string | null
@@ -1032,6 +1067,7 @@ export type MembershipCreateWithoutRenewedByInput = {
   id?: string
   planName: string
   pricePaid: runtime.Decimal | runtime.DecimalJsLike | number | string
+  dailyHours?: number | null
   startDate: Date | string
   expiryDate: Date | string
   renewalDate?: Date | string | null
@@ -1054,6 +1090,7 @@ export type MembershipUncheckedCreateWithoutRenewedByInput = {
   planId?: string | null
   planName: string
   pricePaid: runtime.Decimal | runtime.DecimalJsLike | number | string
+  dailyHours?: number | null
   startDate: Date | string
   expiryDate: Date | string
   renewalDate?: Date | string | null
@@ -1075,6 +1112,7 @@ export type MembershipCreateWithoutPreviousInput = {
   id?: string
   planName: string
   pricePaid: runtime.Decimal | runtime.DecimalJsLike | number | string
+  dailyHours?: number | null
   startDate: Date | string
   expiryDate: Date | string
   renewalDate?: Date | string | null
@@ -1097,6 +1135,7 @@ export type MembershipUncheckedCreateWithoutPreviousInput = {
   planId?: string | null
   planName: string
   pricePaid: runtime.Decimal | runtime.DecimalJsLike | number | string
+  dailyHours?: number | null
   startDate: Date | string
   expiryDate: Date | string
   renewalDate?: Date | string | null
@@ -1134,6 +1173,7 @@ export type MembershipUpdateWithoutRenewedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   planName?: Prisma.StringFieldUpdateOperationsInput | string
   pricePaid?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  dailyHours?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   expiryDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   renewalDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1156,6 +1196,7 @@ export type MembershipUncheckedUpdateWithoutRenewedByInput = {
   planId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   planName?: Prisma.StringFieldUpdateOperationsInput | string
   pricePaid?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  dailyHours?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   expiryDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   renewalDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1188,6 +1229,7 @@ export type MembershipCreateWithoutPaymentsInput = {
   id?: string
   planName: string
   pricePaid: runtime.Decimal | runtime.DecimalJsLike | number | string
+  dailyHours?: number | null
   startDate: Date | string
   expiryDate: Date | string
   renewalDate?: Date | string | null
@@ -1210,6 +1252,7 @@ export type MembershipUncheckedCreateWithoutPaymentsInput = {
   planId?: string | null
   planName: string
   pricePaid: runtime.Decimal | runtime.DecimalJsLike | number | string
+  dailyHours?: number | null
   startDate: Date | string
   expiryDate: Date | string
   renewalDate?: Date | string | null
@@ -1242,6 +1285,7 @@ export type MembershipUpdateWithoutPaymentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   planName?: Prisma.StringFieldUpdateOperationsInput | string
   pricePaid?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  dailyHours?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   expiryDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   renewalDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1264,6 +1308,7 @@ export type MembershipUncheckedUpdateWithoutPaymentsInput = {
   planId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   planName?: Prisma.StringFieldUpdateOperationsInput | string
   pricePaid?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  dailyHours?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   expiryDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   renewalDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1282,6 +1327,7 @@ export type MembershipCreateManyLibraryInput = {
   planId?: string | null
   planName: string
   pricePaid: runtime.Decimal | runtime.DecimalJsLike | number | string
+  dailyHours?: number | null
   startDate: Date | string
   expiryDate: Date | string
   renewalDate?: Date | string | null
@@ -1297,6 +1343,7 @@ export type MembershipUpdateWithoutLibraryInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   planName?: Prisma.StringFieldUpdateOperationsInput | string
   pricePaid?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  dailyHours?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   expiryDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   renewalDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1318,6 +1365,7 @@ export type MembershipUncheckedUpdateWithoutLibraryInput = {
   planId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   planName?: Prisma.StringFieldUpdateOperationsInput | string
   pricePaid?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  dailyHours?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   expiryDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   renewalDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1337,6 +1385,7 @@ export type MembershipUncheckedUpdateManyWithoutLibraryInput = {
   planId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   planName?: Prisma.StringFieldUpdateOperationsInput | string
   pricePaid?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  dailyHours?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   expiryDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   renewalDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1354,6 +1403,7 @@ export type MembershipCreateManyStudentInput = {
   planId?: string | null
   planName: string
   pricePaid: runtime.Decimal | runtime.DecimalJsLike | number | string
+  dailyHours?: number | null
   startDate: Date | string
   expiryDate: Date | string
   renewalDate?: Date | string | null
@@ -1369,6 +1419,7 @@ export type MembershipUpdateWithoutStudentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   planName?: Prisma.StringFieldUpdateOperationsInput | string
   pricePaid?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  dailyHours?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   expiryDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   renewalDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1390,6 +1441,7 @@ export type MembershipUncheckedUpdateWithoutStudentInput = {
   planId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   planName?: Prisma.StringFieldUpdateOperationsInput | string
   pricePaid?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  dailyHours?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   expiryDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   renewalDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1409,6 +1461,7 @@ export type MembershipUncheckedUpdateManyWithoutStudentInput = {
   planId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   planName?: Prisma.StringFieldUpdateOperationsInput | string
   pricePaid?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  dailyHours?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   expiryDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   renewalDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1426,6 +1479,7 @@ export type MembershipCreateManyPlanInput = {
   studentId: string
   planName: string
   pricePaid: runtime.Decimal | runtime.DecimalJsLike | number | string
+  dailyHours?: number | null
   startDate: Date | string
   expiryDate: Date | string
   renewalDate?: Date | string | null
@@ -1441,6 +1495,7 @@ export type MembershipUpdateWithoutPlanInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   planName?: Prisma.StringFieldUpdateOperationsInput | string
   pricePaid?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  dailyHours?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   expiryDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   renewalDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1462,6 +1517,7 @@ export type MembershipUncheckedUpdateWithoutPlanInput = {
   studentId?: Prisma.StringFieldUpdateOperationsInput | string
   planName?: Prisma.StringFieldUpdateOperationsInput | string
   pricePaid?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  dailyHours?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   expiryDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   renewalDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1481,6 +1537,7 @@ export type MembershipUncheckedUpdateManyWithoutPlanInput = {
   studentId?: Prisma.StringFieldUpdateOperationsInput | string
   planName?: Prisma.StringFieldUpdateOperationsInput | string
   pricePaid?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  dailyHours?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   expiryDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   renewalDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1499,6 +1556,7 @@ export type MembershipCreateManyPreviousInput = {
   planId?: string | null
   planName: string
   pricePaid: runtime.Decimal | runtime.DecimalJsLike | number | string
+  dailyHours?: number | null
   startDate: Date | string
   expiryDate: Date | string
   renewalDate?: Date | string | null
@@ -1513,6 +1571,7 @@ export type MembershipUpdateWithoutPreviousInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   planName?: Prisma.StringFieldUpdateOperationsInput | string
   pricePaid?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  dailyHours?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   expiryDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   renewalDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1535,6 +1594,7 @@ export type MembershipUncheckedUpdateWithoutPreviousInput = {
   planId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   planName?: Prisma.StringFieldUpdateOperationsInput | string
   pricePaid?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  dailyHours?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   expiryDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   renewalDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1554,6 +1614,7 @@ export type MembershipUncheckedUpdateManyWithoutPreviousInput = {
   planId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   planName?: Prisma.StringFieldUpdateOperationsInput | string
   pricePaid?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  dailyHours?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   expiryDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   renewalDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1611,6 +1672,7 @@ export type MembershipSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   planId?: boolean
   planName?: boolean
   pricePaid?: boolean
+  dailyHours?: boolean
   startDate?: boolean
   expiryDate?: boolean
   renewalDate?: boolean
@@ -1636,6 +1698,7 @@ export type MembershipSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   planId?: boolean
   planName?: boolean
   pricePaid?: boolean
+  dailyHours?: boolean
   startDate?: boolean
   expiryDate?: boolean
   renewalDate?: boolean
@@ -1658,6 +1721,7 @@ export type MembershipSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   planId?: boolean
   planName?: boolean
   pricePaid?: boolean
+  dailyHours?: boolean
   startDate?: boolean
   expiryDate?: boolean
   renewalDate?: boolean
@@ -1680,6 +1744,7 @@ export type MembershipSelectScalar = {
   planId?: boolean
   planName?: boolean
   pricePaid?: boolean
+  dailyHours?: boolean
   startDate?: boolean
   expiryDate?: boolean
   renewalDate?: boolean
@@ -1691,7 +1756,7 @@ export type MembershipSelectScalar = {
   updatedAt?: boolean
 }
 
-export type MembershipOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "libraryId" | "studentId" | "planId" | "planName" | "pricePaid" | "startDate" | "expiryDate" | "renewalDate" | "status" | "paymentStatus" | "notes" | "previousId" | "createdAt" | "updatedAt", ExtArgs["result"]["membership"]>
+export type MembershipOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "libraryId" | "studentId" | "planId" | "planName" | "pricePaid" | "dailyHours" | "startDate" | "expiryDate" | "renewalDate" | "status" | "paymentStatus" | "notes" | "previousId" | "createdAt" | "updatedAt", ExtArgs["result"]["membership"]>
 export type MembershipInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   library?: boolean | Prisma.LibraryDefaultArgs<ExtArgs>
   student?: boolean | Prisma.StudentDefaultArgs<ExtArgs>
@@ -1734,6 +1799,11 @@ export type $MembershipPayload<ExtArgs extends runtime.Types.Extensions.Internal
      */
     planName: string
     pricePaid: runtime.Decimal
+    /**
+     * Copied from the plan for the same reason: the cap that applied at issue time is
+     * the one that stays in force for the life of the membership.
+     */
+    dailyHours: number | null
     startDate: Date
     expiryDate: Date
     renewalDate: Date | null
@@ -2181,6 +2251,7 @@ export interface MembershipFieldRefs {
   readonly planId: Prisma.FieldRef<"Membership", 'String'>
   readonly planName: Prisma.FieldRef<"Membership", 'String'>
   readonly pricePaid: Prisma.FieldRef<"Membership", 'Decimal'>
+  readonly dailyHours: Prisma.FieldRef<"Membership", 'Int'>
   readonly startDate: Prisma.FieldRef<"Membership", 'DateTime'>
   readonly expiryDate: Prisma.FieldRef<"Membership", 'DateTime'>
   readonly renewalDate: Prisma.FieldRef<"Membership", 'DateTime'>

@@ -107,21 +107,14 @@ export type RefreshToken = Prisma.RefreshTokenModel
  */
 export type ActivityLog = Prisma.ActivityLogModel
 /**
- * Model Floor
+ * Model MonthlyPlan
+ * A monthly seat subscription on offer in a library (SPEC.md §7).
  * 
+ * `dailyHours` is the access window the student gets every day of the month, so
+ * 6 means "6 hours a day for a month" and 24 means the seat is reserved around the
+ * clock. Price is a flat monthly amount in Decimal, never float (§17.12).
  */
-export type Floor = Prisma.FloorModel
-/**
- * Model Section
- * 
- */
-export type Section = Prisma.SectionModel
-/**
- * Model SeatCategory
- * Priced seat category (SPEC.md §B4–B5: configure categories, set hourly/daily/
- * weekly/monthly pricing). Prices are Decimal, never float (SPEC.md §17.12).
- */
-export type SeatCategory = Prisma.SeatCategoryModel
+export type MonthlyPlan = Prisma.MonthlyPlanModel
 /**
  * Model Seat
  * 
@@ -174,3 +167,24 @@ export type Notification = Prisma.NotificationModel
  * libraries table rather than a key/value bag.
  */
 export type LibrarySetting = Prisma.LibrarySettingModel
+/**
+ * Model PlatformSetting
+ * Platform-wide settings, owned by the super admin. A single row keyed `platform`
+ * so the platform keeps one configuration record while library controls stay in
+ * `library_settings`.
+ */
+export type PlatformSetting = Prisma.PlatformSettingModel
+/**
+ * Model PlatformPlan
+ * A plan the super admin offers to library owners (one flat price for a term).
+ */
+export type PlatformPlan = Prisma.PlatformPlanModel
+/**
+ * Model LibrarySubscription
+ * A library's purchase of a platform plan.
+ * 
+ * The owner requests one (PENDING); the super admin activates it, which stamps the
+ * start and end dates. Plan name, price and duration are copied at request time so a
+ * later edit to the plan cannot rewrite what was bought.
+ */
+export type LibrarySubscription = Prisma.LibrarySubscriptionModel

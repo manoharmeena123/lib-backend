@@ -10,6 +10,7 @@ import {
 } from '../modules/memberships/memberships.routes.js';
 import { notificationRouter } from '../modules/notifications/notifications.routes.js';
 import { paymentRouter } from '../modules/payments/payments.routes.js';
+import { platformRouter } from '../modules/platform/platform.routes.js';
 import { reportRouter } from '../modules/reports/reports.routes.js';
 import { settingRouter } from '../modules/settings/settings.routes.js';
 import { seatRouter } from '../modules/seats/seats.routes.js';
@@ -42,6 +43,7 @@ apiRouter.use('/employees', employeeRouter);
 apiRouter.use('/notifications', notificationRouter);
 apiRouter.use('/reports', reportRouter);
 apiRouter.use('/settings', settingRouter);
+apiRouter.use('/platform', platformRouter);
 
 /** Liveness/readiness probe: verifies the process *and* database connectivity. */
 apiRouter.get('/health', async (_req, res) => {

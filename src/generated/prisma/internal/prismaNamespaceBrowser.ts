@@ -62,9 +62,7 @@ export const ModelName = {
   EmployeePermission: 'EmployeePermission',
   RefreshToken: 'RefreshToken',
   ActivityLog: 'ActivityLog',
-  Floor: 'Floor',
-  Section: 'Section',
-  SeatCategory: 'SeatCategory',
+  MonthlyPlan: 'MonthlyPlan',
   Seat: 'Seat',
   Student: 'Student',
   MembershipPlan: 'MembershipPlan',
@@ -74,7 +72,10 @@ export const ModelName = {
   Refund: 'Refund',
   Invoice: 'Invoice',
   Notification: 'Notification',
-  LibrarySetting: 'LibrarySetting'
+  LibrarySetting: 'LibrarySetting',
+  PlatformSetting: 'PlatformSetting',
+  PlatformPlan: 'PlatformPlan',
+  LibrarySubscription: 'LibrarySubscription'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -165,7 +166,6 @@ export const LibraryScalarFieldEnum = {
   pincode: 'pincode',
   openingTime: 'openingTime',
   closingTime: 'closingTime',
-  totalFloors: 'totalFloors',
   totalSeats: 'totalSeats',
   status: 'status',
   registeredAt: 'registeredAt',
@@ -250,60 +250,29 @@ export const ActivityLogScalarFieldEnum = {
 export type ActivityLogScalarFieldEnum = (typeof ActivityLogScalarFieldEnum)[keyof typeof ActivityLogScalarFieldEnum]
 
 
-export const FloorScalarFieldEnum = {
-  id: 'id',
-  libraryId: 'libraryId',
-  name: 'name',
-  level: 'level',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type FloorScalarFieldEnum = (typeof FloorScalarFieldEnum)[keyof typeof FloorScalarFieldEnum]
-
-
-export const SectionScalarFieldEnum = {
-  id: 'id',
-  libraryId: 'libraryId',
-  floorId: 'floorId',
-  name: 'name',
-  description: 'description',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type SectionScalarFieldEnum = (typeof SectionScalarFieldEnum)[keyof typeof SectionScalarFieldEnum]
-
-
-export const SeatCategoryScalarFieldEnum = {
+export const MonthlyPlanScalarFieldEnum = {
   id: 'id',
   libraryId: 'libraryId',
   name: 'name',
   description: 'description',
-  isDefault: 'isDefault',
-  hourlyRate: 'hourlyRate',
-  dailyRate: 'dailyRate',
-  weeklyRate: 'weeklyRate',
-  monthlyRate: 'monthlyRate',
+  dailyHours: 'dailyHours',
+  price: 'price',
+  durationMonths: 'durationMonths',
+  isActive: 'isActive',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
-export type SeatCategoryScalarFieldEnum = (typeof SeatCategoryScalarFieldEnum)[keyof typeof SeatCategoryScalarFieldEnum]
+export type MonthlyPlanScalarFieldEnum = (typeof MonthlyPlanScalarFieldEnum)[keyof typeof MonthlyPlanScalarFieldEnum]
 
 
 export const SeatScalarFieldEnum = {
   id: 'id',
   libraryId: 'libraryId',
-  floorId: 'floorId',
-  sectionId: 'sectionId',
-  categoryId: 'categoryId',
   code: 'code',
   status: 'status',
   isActive: 'isActive',
   remarks: 'remarks',
-  posX: 'posX',
-  posY: 'posY',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -339,6 +308,7 @@ export const MembershipPlanScalarFieldEnum = {
   cycle: 'cycle',
   durationDays: 'durationDays',
   price: 'price',
+  dailyHours: 'dailyHours',
   description: 'description',
   isActive: 'isActive',
   createdAt: 'createdAt',
@@ -355,6 +325,7 @@ export const MembershipScalarFieldEnum = {
   planId: 'planId',
   planName: 'planName',
   pricePaid: 'pricePaid',
+  dailyHours: 'dailyHours',
   startDate: 'startDate',
   expiryDate: 'expiryDate',
   renewalDate: 'renewalDate',
@@ -375,6 +346,10 @@ export const BookingScalarFieldEnum = {
   studentId: 'studentId',
   seatId: 'seatId',
   type: 'type',
+  planId: 'planId',
+  membershipPlanId: 'membershipPlanId',
+  dailyStartMinutes: 'dailyStartMinutes',
+  dailyEndMinutes: 'dailyEndMinutes',
   startDate: 'startDate',
   endDate: 'endDate',
   durationMinutes: 'durationMinutes',
@@ -478,16 +453,60 @@ export const LibrarySettingScalarFieldEnum = {
   currency: 'currency',
   invoicePrefix: 'invoicePrefix',
   bookingBufferMinutes: 'bookingBufferMinutes',
-  allowHourly: 'allowHourly',
-  allowDaily: 'allowDaily',
-  allowWeekly: 'allowWeekly',
-  allowMonthly: 'allowMonthly',
   alertPreferences: 'alertPreferences',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type LibrarySettingScalarFieldEnum = (typeof LibrarySettingScalarFieldEnum)[keyof typeof LibrarySettingScalarFieldEnum]
+
+
+export const PlatformSettingScalarFieldEnum = {
+  id: 'id',
+  subscriptionExpiryAlertDays: 'subscriptionExpiryAlertDays',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PlatformSettingScalarFieldEnum = (typeof PlatformSettingScalarFieldEnum)[keyof typeof PlatformSettingScalarFieldEnum]
+
+
+export const PlatformPlanScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  description: 'description',
+  price: 'price',
+  durationMonths: 'durationMonths',
+  maxSeats: 'maxSeats',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PlatformPlanScalarFieldEnum = (typeof PlatformPlanScalarFieldEnum)[keyof typeof PlatformPlanScalarFieldEnum]
+
+
+export const LibrarySubscriptionScalarFieldEnum = {
+  id: 'id',
+  libraryId: 'libraryId',
+  planId: 'planId',
+  planName: 'planName',
+  pricePaid: 'pricePaid',
+  durationMonths: 'durationMonths',
+  maxSeats: 'maxSeats',
+  status: 'status',
+  startDate: 'startDate',
+  endDate: 'endDate',
+  paymentStatus: 'paymentStatus',
+  notes: 'notes',
+  requestedById: 'requestedById',
+  activatedById: 'activatedById',
+  activatedAt: 'activatedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type LibrarySubscriptionScalarFieldEnum = (typeof LibrarySubscriptionScalarFieldEnum)[keyof typeof LibrarySubscriptionScalarFieldEnum]
 
 
 export const SortOrder = {

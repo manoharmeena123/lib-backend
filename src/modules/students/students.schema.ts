@@ -6,7 +6,7 @@ const uuid = z.string().regex(/^[0-9a-f-]{36}$/i, 'Invalid identifier');
 const phoneField = z
   .string()
   .trim()
-  .regex(/^\+?\d{7,15}$/, 'Enter a valid mobile number');
+  .regex(/^\d{10}$/, 'Enter a valid 10-digit mobile number');
 
 export const listStudentsQuery = z.object({
   page: z.coerce.number().int().min(1).default(1),

@@ -29,6 +29,7 @@ export const createUserSchema = z.object({
 
 export const updateUserSchema = z
   .object({
+    email: emailField.optional(),
     fullName: z.string().trim().min(2).max(120).optional(),
     phone: phoneField.nullish(),
     isActive: z.boolean().optional(),
@@ -36,6 +37,8 @@ export const updateUserSchema = z
   .refine((value) => Object.keys(value).length > 0, {
     message: 'Provide at least one field to update',
   });
+
+export const changePasswordSchema = z.object({ password });
 
 export const listUsersQuery = z.object({
   page: z.coerce.number().int().min(1).default(1),
@@ -54,3 +57,4 @@ export const userIdParams = z.object({ id: uuid });
 export type ListUsersQuery = z.infer<typeof listUsersQuery>;
 export type CreateUserInput = z.infer<typeof createUserSchema>;
 export type UpdateUserInput = z.infer<typeof updateUserSchema>;
+export type ChangePasswordInput = z.infer<typeof changePasswordSchema>;

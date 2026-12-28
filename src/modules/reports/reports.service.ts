@@ -3,11 +3,13 @@ import { moneyToString } from '../../lib/money.js';
 import { prisma } from '../../lib/prisma.js';
 import { activeLibrary } from '../../middleware/tenant.js';
 import { notFound } from '../../utils/errors.js';
+import { bySeatNumber } from '../seats/seats.service.js';
 import type { Request } from 'express';
 import type {
   BookingsReportQuery,
   OccupancyQuery,
   RevenueQuery,
+  StudentRevenueQuery,
   StudentsReportQuery,
 } from './reports.schema.js';
 
@@ -57,6 +59,10 @@ interface SeriesRow {
 }
 
 export async function revenueReport(req: Request, query: RevenueQuery): Promise<Report> {
+  // The super admin manages the platform, so their revenue report is every
+  // library's collections together rather than a single tenant's ledger.
+  if (req.auth?.isSuperAdmin) return platformRevenueReport(query);
+
   const libraryId = activeLibrary(req);
   const from = since(query.days);
   const to = new Date();
@@ -123,6 +129,164 @@ export async function revenueReport(req: Request, query: RevenueQuery): Promise<
   };
 }
 
+interface PlatformRevenueRow {
+  name: string;
+  code: string;
+  revenue: string;
+  transactions: number;
+}
+
+/** Super admin view: collections across every library, broken down per library. */
+async function platformRevenueReport(query: RevenueQuery): Promise<Report> {
+  const from = since(query.days);
+  const to = new Date();
+
+  const [perLibrary, methods, collected, pending, failed, refunds] = await Promise.all([
+    prisma.$queryRaw<PlatformRevenueRow[]>`
+      SELECT l."name", l."code",
+             COALESCE(SUM(p."amount"), 0)::text AS revenue,
+             COUNT(p."id")::int AS transactions
+      FROM "libraries" l
+      LEFT JOIN "payments" p ON p."libraryId" = l."id"
+        AND p.status = 'PAID'
+        AND p."paidAt" >= ${from}
+      GROUP BY l."id", l."name", l."code"
+      ORDER BY COALESCE(SUM(p."amount"), 0) DESC, l."name" ASC
+    `,
+    prisma.$queryRaw<{ method: string; total: string; transactions: number }[]>`
+      SELECT p.method, COALESCE(SUM(p."amount"), 0)::text AS total, COUNT(*)::int AS transactions
+      FROM "payments" p
+      WHERE p.status = 'PAID'
+        AND p."paidAt" >= ${from}
+      GROUP BY p.method
+      ORDER BY COALESCE(SUM(p."amount"), 0) DESC
+    `,
+    prisma.payment.aggregate({
+      where: { status: 'PAID', paidAt: { gte: from } },
+      _sum: { amount: true },
+      _count: true,
+    }),
+    prisma.payment.aggregate({ where: { status: 'PENDING' }, _sum: { amount: true } }),
+    prisma.payment.aggregate({ where: { status: 'FAILED' }, _sum: { amount: true } }),
+    prisma.refund.aggregate({
+      where: { status: 'COMPLETED', createdAt: { gte: from } },
+      _sum: { amount: true },
+    }),
+  ]);
+
+  const zero = new Prisma.Decimal(0);
+
+  return {
+    title: 'Revenue — all libraries',
+    summary: [
+      { label: 'Collected', value: moneyToString(collected._sum.amount ?? zero), hint: `all libraries · last ${query.days} days` },
+      { label: 'Transactions', value: collected._count },
+      { label: 'Pending', value: moneyToString(pending._sum.amount ?? zero), hint: 'recorded, not yet received' },
+      { label: 'Failed', value: moneyToString(failed._sum.amount ?? zero) },
+      { label: 'Refunded', value: moneyToString(refunds._sum.amount ?? zero) },
+    ],
+    tableTitle: 'Revenue by library',
+    table: perLibrary.map((row) => ({
+      library: row.name,
+      code: row.code,
+      revenue: row.revenue,
+      transactions: row.transactions,
+    })),
+    extraTitle: 'Payment method breakdown',
+    extra: methods.map((row) => ({
+      method: row.method,
+      total: row.total,
+      transactions: row.transactions,
+    })),
+    window: { from, to },
+  };
+}
+
+interface StudentRevenueRow {
+  student: string;
+  code: string;
+  mobile: string | null;
+  revenue: string;
+  transactions: number;
+  lastPayment: string | null;
+}
+
+/** Library view: what each student has actually paid in the window. */
+export async function studentRevenueReport(req: Request, query: StudentRevenueQuery): Promise<Report> {
+  const libraryId = activeLibrary(req);
+  const from = since(query.days);
+  const to = new Date();
+
+  const [students, sources, collected, refunds] = await Promise.all([
+    prisma.$queryRaw<StudentRevenueRow[]>`
+      SELECT s."fullName" AS student, s."code", s."mobile",
+             COALESCE(SUM(p."amount"), 0)::text AS revenue,
+             COUNT(*)::int AS transactions,
+             to_char(MAX(p."paidAt") AT TIME ZONE 'UTC', 'YYYY-MM-DD') AS "lastPayment"
+      FROM "payments" p
+      JOIN "students" s ON s."id" = p."studentId"
+      WHERE p."libraryId" = ${libraryId}::uuid
+        AND p.status = 'PAID'
+        AND p."paidAt" >= ${from}
+      GROUP BY s."id", s."fullName", s."code", s."mobile"
+      ORDER BY COALESCE(SUM(p."amount"), 0) DESC, s."fullName" ASC
+    `,
+    prisma.$queryRaw<{ source: string; revenue: string; transactions: number }[]>`
+      SELECT CASE WHEN p."membershipId" IS NOT NULL THEN 'Membership'
+                  WHEN p."bookingId" IS NOT NULL THEN 'Booking'
+                  ELSE 'Other' END AS source,
+             COALESCE(SUM(p."amount"), 0)::text AS revenue,
+             COUNT(*)::int AS transactions
+      FROM "payments" p
+      WHERE p."libraryId" = ${libraryId}::uuid
+        AND p.status = 'PAID'
+        AND p."paidAt" >= ${from}
+      GROUP BY 1
+      ORDER BY COALESCE(SUM(p."amount"), 0) DESC
+    `,
+    prisma.payment.aggregate({
+      where: { libraryId, status: 'PAID', paidAt: { gte: from } },
+      _sum: { amount: true },
+      _count: true,
+    }),
+    prisma.refund.aggregate({
+      where: { libraryId, status: 'COMPLETED', createdAt: { gte: from } },
+      _sum: { amount: true },
+    }),
+  ]);
+
+  const zero = new Prisma.Decimal(0);
+  const total = collected._sum.amount ?? zero;
+  const average = students.length ? total.div(students.length) : zero;
+
+  return {
+    title: 'Students Revenue',
+    summary: [
+      { label: 'Collected', value: moneyToString(total), hint: `from students · last ${query.days} days` },
+      { label: 'Transactions', value: collected._count },
+      { label: 'Students paid', value: students.length },
+      { label: 'Average per student', value: moneyToString(average) },
+      { label: 'Refunded', value: moneyToString(refunds._sum.amount ?? zero) },
+    ],
+    tableTitle: 'Revenue by student',
+    table: students.map((row) => ({
+      student: row.student,
+      code: row.code,
+      mobile: row.mobile ?? '',
+      revenue: row.revenue,
+      transactions: row.transactions,
+      lastPayment: row.lastPayment ?? '',
+    })),
+    extraTitle: 'Revenue by source',
+    extra: sources.map((row) => ({
+      source: row.source,
+      revenue: row.revenue,
+      transactions: row.transactions,
+    })),
+    window: { from, to },
+  };
+}
+
 interface BookingSeriesRow {
   period: string;
   bookings: number;
@@ -130,36 +294,12 @@ interface BookingSeriesRow {
   revenue: string;
 }
 
-/** Restricts a booking query to seats on one floor or in one section. */
-function seatFilter(query: { floorId?: string; sectionId?: string }) {
-  if (!query.floorId && !query.sectionId) return Prisma.empty;
-
-  return Prisma.sql`AND b."seatId" IN (
-    SELECT s."id" FROM "seats" s
-    WHERE (${query.floorId ?? null}::uuid IS NULL OR s."floorId" = ${query.floorId ?? null}::uuid)
-      AND (${query.sectionId ?? null}::uuid IS NULL OR s."sectionId" = ${query.sectionId ?? null}::uuid)
-  )`;
-}
-
 export async function bookingsReport(req: Request, query: BookingsReportQuery): Promise<Report> {
   const libraryId = activeLibrary(req);
   const from = since(query.days);
   const to = new Date();
-  const seatScope = seatFilter(query);
 
-  const where: Prisma.BookingWhereInput = {
-    libraryId,
-    ...(query.floorId || query.sectionId
-      ? {
-          seat: {
-            is: {
-              ...(query.floorId ? { floorId: query.floorId } : {}),
-              ...(query.sectionId ? { sectionId: query.sectionId } : {}),
-            },
-          },
-        }
-      : {}),
-  };
+  const where: Prisma.BookingWhereInput = { libraryId };
 
   const [series, statusCounts, liveNow, amount, createdInWindow, averageValue] = await Promise.all([
     prisma.$queryRaw<BookingSeriesRow[]>`
@@ -170,7 +310,6 @@ export async function bookingsReport(req: Request, query: BookingsReportQuery): 
       FROM "bookings" b
       WHERE b."libraryId" = ${libraryId}::uuid
         AND b."startDate" >= ${from}
-        ${seatScope}
       GROUP BY 1
       ORDER BY 1 ASC
     `,
@@ -234,13 +373,16 @@ export async function bookingsReport(req: Request, query: BookingsReportQuery): 
  * Capacity assumes the seat exists around the clock. `libraries.openingTime` and
  * `closingTime` are stored but deliberately not applied here: without a per-day
  * calendar, treating them as every-day hours would silently overstate the percentage.
+ *
+ * Seats are one flat numbered grid, so the breakdown is per seat rather than per
+ * floor or section.
  */
 export async function occupancyReport(req: Request, query: OccupancyQuery): Promise<Report> {
   const libraryId = activeLibrary(req);
   const from = since(query.days);
   const to = new Date();
 
-  const [seatGroups, liveOccupied, floors, sections, maintenance] = await Promise.all([
+  const [seatGroups, liveOccupied, seatRows, maintenance] = await Promise.all([
     prisma.seat.groupBy({
       by: ['status'],
       where: { libraryId, isActive: true },
@@ -250,41 +392,27 @@ export async function occupancyReport(req: Request, query: OccupancyQuery): Prom
       where: { libraryId, status: 'ACTIVE', startDate: { lte: to }, endDate: { gte: to } },
       select: { seatId: true },
     }),
-    prisma.$queryRaw<{ floor: string; seats: number; bookedMinutes: number }[]>`
-      SELECT COALESCE(f."name", 'Unassigned') AS floor,
-             COUNT(DISTINCT s."id")::int AS seats,
+    prisma.$queryRaw<{ id: string; seat: string; bookedMinutes: number }[]>`
+      SELECT s."id", s."code" AS seat,
              COALESCE(SUM(EXTRACT(EPOCH FROM (LEAST(b."endDate", ${to}) - GREATEST(b."startDate", ${from})) / 60)
                         * CASE WHEN b."status" = 'CANCELLED' THEN 0 ELSE 1 END), 0)::int AS "bookedMinutes"
       FROM "seats" s
-      LEFT JOIN "floors" f ON f."id" = s."floorId"
       LEFT JOIN "bookings" b ON b."seatId" = s."id"
         AND b."startDate" < ${to} AND b."endDate" > ${from}
       WHERE s."libraryId" = ${libraryId}::uuid AND s."isActive"
-      GROUP BY 1
-      ORDER BY 2 DESC
-    `,
-    prisma.$queryRaw<{ section: string; seats: number; bookedMinutes: number }[]>`
-      SELECT COALESCE(sec."name", 'Unassigned') AS section,
-             COUNT(DISTINCT s."id")::int AS seats,
-             COALESCE(SUM(EXTRACT(EPOCH FROM (LEAST(b."endDate", ${to}) - GREATEST(b."startDate", ${from})) / 60)
-                        * CASE WHEN b."status" = 'CANCELLED' THEN 0 ELSE 1 END), 0)::int AS "bookedMinutes"
-      FROM "seats" s
-      LEFT JOIN "sections" sec ON sec."id" = s."sectionId"
-      LEFT JOIN "bookings" b ON b."seatId" = s."id"
-        AND b."startDate" < ${to} AND b."endDate" > ${from}
-      WHERE s."libraryId" = ${libraryId}::uuid AND s."isActive"
-      GROUP BY 1
-      ORDER BY 2 DESC
+      GROUP BY s."id", s."code"
     `,
     prisma.seat.count({ where: { libraryId, status: 'MAINTENANCE' } }),
   ]);
 
   const totalSeats = seatGroups.reduce((total, group) => total + group._count._all, 0);
   const occupied = liveOccupied.length;
+  const occupiedIds = new Set(liveOccupied.map((row) => row.seatId));
 
   // One seat for one window day is `days * 1440` bookable minutes.
   const capacityMinutes = totalSeats * query.days * 24 * 60;
-  const windowBookedMinutes = floors.reduce((total, row) => total + row.bookedMinutes, 0);
+  const windowBookedMinutes = seatRows.reduce((total, row) => total + row.bookedMinutes, 0);
+  const seatsByNumber = [...seatRows].sort((a, b) => bySeatNumber({ code: a.seat }, { code: b.seat }));
 
   return {
     title: 'Occupancy',
@@ -303,20 +431,17 @@ export async function occupancyReport(req: Request, query: OccupancyQuery): Prom
         hint: 'booked seat-minutes ÷ available seat-minutes',
       },
     ],
-    tableTitle: 'By floor',
-    table: floors.map((row) => ({
-      floor: row.floor,
-      seats: row.seats,
+    tableTitle: 'By seat',
+    table: seatsByNumber.map((row) => ({
+      seat: row.seat,
+      occupiedNow: occupiedIds.has(row.id) ? 'Yes' : 'No',
       bookedMinutes: row.bookedMinutes,
-      utilisation: row.seats && capacityMinutes
-        ? `${Math.round((row.bookedMinutes / (row.seats * query.days * 24 * 60)) * 100)}%`
-        : '0%',
+      utilisation: `${Math.round((row.bookedMinutes / (query.days * 24 * 60)) * 100)}%`,
     })),
-    extraTitle: 'By section',
-    extra: sections.map((row) => ({
-      section: row.section,
-      seats: row.seats,
-      bookedMinutes: row.bookedMinutes,
+    extraTitle: 'Seat status',
+    extra: seatGroups.map((row) => ({
+      status: row.status,
+      seats: row._count._all,
     })),
     window: { from, to },
   };
@@ -415,7 +540,6 @@ export async function libraryReport(req: Request): Promise<Report> {
           city: true,
           status: true,
           timezone: true,
-          totalFloors: true,
           totalSeats: true,
           membershipRequired: true,
           registeredAt: true,
@@ -452,7 +576,7 @@ export async function libraryReport(req: Request): Promise<Report> {
     title: `${library.name} at a glance`,
     summary: [
       { label: 'Students', value: students },
-      { label: 'Seats', value: seats, hint: library.totalSeats ? `declared ${library.totalSeats}` : undefined },
+      { label: 'Seats', value: seats },
       { label: 'Available now', value: counts.get('AVAILABLE') ?? Math.max(0, seats - activeBookings) },
       {
         label: 'Occupancy now',
@@ -476,7 +600,7 @@ export async function libraryReport(req: Request): Promise<Report> {
         value: library.membershipRequired ? 'Yes' : 'No',
       },
       { setting: 'Timezone', value: library.timezone },
-      { setting: 'Floors', value: library.totalFloors },
+      { setting: 'Seat capacity', value: library.totalSeats },
       { setting: 'Status', value: library.status },
       { setting: 'Registered', value: library.registeredAt.toISOString().slice(0, 10) },
     ],

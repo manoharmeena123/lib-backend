@@ -23,7 +23,6 @@ export const createLibrarySchema = z.object({
     .optional(),
   openingTime: timeOfDay.optional(),
   closingTime: timeOfDay.optional(),
-  totalFloors: z.coerce.number().int().min(1).max(50).default(1),
   timezone: z.string().trim().min(1).max(64).default('Asia/Kolkata'),
   membershipRequired: z.boolean().default(false),
   // Owner assignment is deliberately not part of creation: SPEC.md §5 treats it
@@ -47,7 +46,6 @@ export const updateLibrarySchema = z
       .nullish(),
     openingTime: timeOfDay.nullish(),
     closingTime: timeOfDay.nullish(),
-    totalFloors: z.coerce.number().int().min(1).max(50).optional(),
     timezone: z.string().trim().min(1).max(64).optional(),
     membershipRequired: z.boolean().optional(),
     expiryAlertDays: z

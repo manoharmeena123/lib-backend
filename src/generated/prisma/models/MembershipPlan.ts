@@ -29,11 +29,13 @@ export type AggregateMembershipPlan = {
 export type MembershipPlanAvgAggregateOutputType = {
   durationDays: number | null
   price: runtime.Decimal | null
+  dailyHours: number | null
 }
 
 export type MembershipPlanSumAggregateOutputType = {
   durationDays: number | null
   price: runtime.Decimal | null
+  dailyHours: number | null
 }
 
 export type MembershipPlanMinAggregateOutputType = {
@@ -43,6 +45,7 @@ export type MembershipPlanMinAggregateOutputType = {
   cycle: $Enums.PlanCycle | null
   durationDays: number | null
   price: runtime.Decimal | null
+  dailyHours: number | null
   description: string | null
   isActive: boolean | null
   createdAt: Date | null
@@ -56,6 +59,7 @@ export type MembershipPlanMaxAggregateOutputType = {
   cycle: $Enums.PlanCycle | null
   durationDays: number | null
   price: runtime.Decimal | null
+  dailyHours: number | null
   description: string | null
   isActive: boolean | null
   createdAt: Date | null
@@ -69,6 +73,7 @@ export type MembershipPlanCountAggregateOutputType = {
   cycle: number
   durationDays: number
   price: number
+  dailyHours: number
   description: number
   isActive: number
   createdAt: number
@@ -80,11 +85,13 @@ export type MembershipPlanCountAggregateOutputType = {
 export type MembershipPlanAvgAggregateInputType = {
   durationDays?: true
   price?: true
+  dailyHours?: true
 }
 
 export type MembershipPlanSumAggregateInputType = {
   durationDays?: true
   price?: true
+  dailyHours?: true
 }
 
 export type MembershipPlanMinAggregateInputType = {
@@ -94,6 +101,7 @@ export type MembershipPlanMinAggregateInputType = {
   cycle?: true
   durationDays?: true
   price?: true
+  dailyHours?: true
   description?: true
   isActive?: true
   createdAt?: true
@@ -107,6 +115,7 @@ export type MembershipPlanMaxAggregateInputType = {
   cycle?: true
   durationDays?: true
   price?: true
+  dailyHours?: true
   description?: true
   isActive?: true
   createdAt?: true
@@ -120,6 +129,7 @@ export type MembershipPlanCountAggregateInputType = {
   cycle?: true
   durationDays?: true
   price?: true
+  dailyHours?: true
   description?: true
   isActive?: true
   createdAt?: true
@@ -220,6 +230,7 @@ export type MembershipPlanGroupByOutputType = {
   cycle: $Enums.PlanCycle
   durationDays: number
   price: runtime.Decimal
+  dailyHours: number | null
   description: string | null
   isActive: boolean
   createdAt: Date
@@ -256,12 +267,14 @@ export type MembershipPlanWhereInput = {
   cycle?: Prisma.EnumPlanCycleFilter<"MembershipPlan"> | $Enums.PlanCycle
   durationDays?: Prisma.IntFilter<"MembershipPlan"> | number
   price?: Prisma.DecimalFilter<"MembershipPlan"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  dailyHours?: Prisma.IntNullableFilter<"MembershipPlan"> | number | null
   description?: Prisma.StringNullableFilter<"MembershipPlan"> | string | null
   isActive?: Prisma.BoolFilter<"MembershipPlan"> | boolean
   createdAt?: Prisma.DateTimeFilter<"MembershipPlan"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"MembershipPlan"> | Date | string
   library?: Prisma.XOR<Prisma.LibraryScalarRelationFilter, Prisma.LibraryWhereInput>
   memberships?: Prisma.MembershipListRelationFilter
+  bookings?: Prisma.BookingListRelationFilter
 }
 
 export type MembershipPlanOrderByWithRelationInput = {
@@ -271,12 +284,14 @@ export type MembershipPlanOrderByWithRelationInput = {
   cycle?: Prisma.SortOrder
   durationDays?: Prisma.SortOrder
   price?: Prisma.SortOrder
+  dailyHours?: Prisma.SortOrderInput | Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   library?: Prisma.LibraryOrderByWithRelationInput
   memberships?: Prisma.MembershipOrderByRelationAggregateInput
+  bookings?: Prisma.BookingOrderByRelationAggregateInput
 }
 
 export type MembershipPlanWhereUniqueInput = Prisma.AtLeast<{
@@ -290,12 +305,14 @@ export type MembershipPlanWhereUniqueInput = Prisma.AtLeast<{
   cycle?: Prisma.EnumPlanCycleFilter<"MembershipPlan"> | $Enums.PlanCycle
   durationDays?: Prisma.IntFilter<"MembershipPlan"> | number
   price?: Prisma.DecimalFilter<"MembershipPlan"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  dailyHours?: Prisma.IntNullableFilter<"MembershipPlan"> | number | null
   description?: Prisma.StringNullableFilter<"MembershipPlan"> | string | null
   isActive?: Prisma.BoolFilter<"MembershipPlan"> | boolean
   createdAt?: Prisma.DateTimeFilter<"MembershipPlan"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"MembershipPlan"> | Date | string
   library?: Prisma.XOR<Prisma.LibraryScalarRelationFilter, Prisma.LibraryWhereInput>
   memberships?: Prisma.MembershipListRelationFilter
+  bookings?: Prisma.BookingListRelationFilter
 }, "id" | "libraryId_name">
 
 export type MembershipPlanOrderByWithAggregationInput = {
@@ -305,6 +322,7 @@ export type MembershipPlanOrderByWithAggregationInput = {
   cycle?: Prisma.SortOrder
   durationDays?: Prisma.SortOrder
   price?: Prisma.SortOrder
+  dailyHours?: Prisma.SortOrderInput | Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -326,6 +344,7 @@ export type MembershipPlanScalarWhereWithAggregatesInput = {
   cycle?: Prisma.EnumPlanCycleWithAggregatesFilter<"MembershipPlan"> | $Enums.PlanCycle
   durationDays?: Prisma.IntWithAggregatesFilter<"MembershipPlan"> | number
   price?: Prisma.DecimalWithAggregatesFilter<"MembershipPlan"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  dailyHours?: Prisma.IntNullableWithAggregatesFilter<"MembershipPlan"> | number | null
   description?: Prisma.StringNullableWithAggregatesFilter<"MembershipPlan"> | string | null
   isActive?: Prisma.BoolWithAggregatesFilter<"MembershipPlan"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"MembershipPlan"> | Date | string
@@ -338,12 +357,14 @@ export type MembershipPlanCreateInput = {
   cycle: $Enums.PlanCycle
   durationDays: number
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  dailyHours?: number | null
   description?: string | null
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   library: Prisma.LibraryCreateNestedOneWithoutMembershipPlansInput
   memberships?: Prisma.MembershipCreateNestedManyWithoutPlanInput
+  bookings?: Prisma.BookingCreateNestedManyWithoutMembershipPlanInput
 }
 
 export type MembershipPlanUncheckedCreateInput = {
@@ -353,11 +374,13 @@ export type MembershipPlanUncheckedCreateInput = {
   cycle: $Enums.PlanCycle
   durationDays: number
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  dailyHours?: number | null
   description?: string | null
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutPlanInput
+  bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutMembershipPlanInput
 }
 
 export type MembershipPlanUpdateInput = {
@@ -366,12 +389,14 @@ export type MembershipPlanUpdateInput = {
   cycle?: Prisma.EnumPlanCycleFieldUpdateOperationsInput | $Enums.PlanCycle
   durationDays?: Prisma.IntFieldUpdateOperationsInput | number
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  dailyHours?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   library?: Prisma.LibraryUpdateOneRequiredWithoutMembershipPlansNestedInput
   memberships?: Prisma.MembershipUpdateManyWithoutPlanNestedInput
+  bookings?: Prisma.BookingUpdateManyWithoutMembershipPlanNestedInput
 }
 
 export type MembershipPlanUncheckedUpdateInput = {
@@ -381,11 +406,13 @@ export type MembershipPlanUncheckedUpdateInput = {
   cycle?: Prisma.EnumPlanCycleFieldUpdateOperationsInput | $Enums.PlanCycle
   durationDays?: Prisma.IntFieldUpdateOperationsInput | number
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  dailyHours?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutPlanNestedInput
+  bookings?: Prisma.BookingUncheckedUpdateManyWithoutMembershipPlanNestedInput
 }
 
 export type MembershipPlanCreateManyInput = {
@@ -395,6 +422,7 @@ export type MembershipPlanCreateManyInput = {
   cycle: $Enums.PlanCycle
   durationDays: number
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  dailyHours?: number | null
   description?: string | null
   isActive?: boolean
   createdAt?: Date | string
@@ -407,6 +435,7 @@ export type MembershipPlanUpdateManyMutationInput = {
   cycle?: Prisma.EnumPlanCycleFieldUpdateOperationsInput | $Enums.PlanCycle
   durationDays?: Prisma.IntFieldUpdateOperationsInput | number
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  dailyHours?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -420,6 +449,7 @@ export type MembershipPlanUncheckedUpdateManyInput = {
   cycle?: Prisma.EnumPlanCycleFieldUpdateOperationsInput | $Enums.PlanCycle
   durationDays?: Prisma.IntFieldUpdateOperationsInput | number
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  dailyHours?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -448,6 +478,7 @@ export type MembershipPlanCountOrderByAggregateInput = {
   cycle?: Prisma.SortOrder
   durationDays?: Prisma.SortOrder
   price?: Prisma.SortOrder
+  dailyHours?: Prisma.SortOrder
   description?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -457,6 +488,7 @@ export type MembershipPlanCountOrderByAggregateInput = {
 export type MembershipPlanAvgOrderByAggregateInput = {
   durationDays?: Prisma.SortOrder
   price?: Prisma.SortOrder
+  dailyHours?: Prisma.SortOrder
 }
 
 export type MembershipPlanMaxOrderByAggregateInput = {
@@ -466,6 +498,7 @@ export type MembershipPlanMaxOrderByAggregateInput = {
   cycle?: Prisma.SortOrder
   durationDays?: Prisma.SortOrder
   price?: Prisma.SortOrder
+  dailyHours?: Prisma.SortOrder
   description?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -479,6 +512,7 @@ export type MembershipPlanMinOrderByAggregateInput = {
   cycle?: Prisma.SortOrder
   durationDays?: Prisma.SortOrder
   price?: Prisma.SortOrder
+  dailyHours?: Prisma.SortOrder
   description?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -488,6 +522,7 @@ export type MembershipPlanMinOrderByAggregateInput = {
 export type MembershipPlanSumOrderByAggregateInput = {
   durationDays?: Prisma.SortOrder
   price?: Prisma.SortOrder
+  dailyHours?: Prisma.SortOrder
 }
 
 export type MembershipPlanNullableScalarRelationFilter = {
@@ -541,6 +576,14 @@ export type EnumPlanCycleFieldUpdateOperationsInput = {
   set?: $Enums.PlanCycle
 }
 
+export type NullableIntFieldUpdateOperationsInput = {
+  set?: number | null
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
+}
+
 export type MembershipPlanCreateNestedOneWithoutMembershipsInput = {
   create?: Prisma.XOR<Prisma.MembershipPlanCreateWithoutMembershipsInput, Prisma.MembershipPlanUncheckedCreateWithoutMembershipsInput>
   connectOrCreate?: Prisma.MembershipPlanCreateOrConnectWithoutMembershipsInput
@@ -557,17 +600,35 @@ export type MembershipPlanUpdateOneWithoutMembershipsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.MembershipPlanUpdateToOneWithWhereWithoutMembershipsInput, Prisma.MembershipPlanUpdateWithoutMembershipsInput>, Prisma.MembershipPlanUncheckedUpdateWithoutMembershipsInput>
 }
 
+export type MembershipPlanCreateNestedOneWithoutBookingsInput = {
+  create?: Prisma.XOR<Prisma.MembershipPlanCreateWithoutBookingsInput, Prisma.MembershipPlanUncheckedCreateWithoutBookingsInput>
+  connectOrCreate?: Prisma.MembershipPlanCreateOrConnectWithoutBookingsInput
+  connect?: Prisma.MembershipPlanWhereUniqueInput
+}
+
+export type MembershipPlanUpdateOneWithoutBookingsNestedInput = {
+  create?: Prisma.XOR<Prisma.MembershipPlanCreateWithoutBookingsInput, Prisma.MembershipPlanUncheckedCreateWithoutBookingsInput>
+  connectOrCreate?: Prisma.MembershipPlanCreateOrConnectWithoutBookingsInput
+  upsert?: Prisma.MembershipPlanUpsertWithoutBookingsInput
+  disconnect?: Prisma.MembershipPlanWhereInput | boolean
+  delete?: Prisma.MembershipPlanWhereInput | boolean
+  connect?: Prisma.MembershipPlanWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.MembershipPlanUpdateToOneWithWhereWithoutBookingsInput, Prisma.MembershipPlanUpdateWithoutBookingsInput>, Prisma.MembershipPlanUncheckedUpdateWithoutBookingsInput>
+}
+
 export type MembershipPlanCreateWithoutLibraryInput = {
   id?: string
   name: string
   cycle: $Enums.PlanCycle
   durationDays: number
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  dailyHours?: number | null
   description?: string | null
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   memberships?: Prisma.MembershipCreateNestedManyWithoutPlanInput
+  bookings?: Prisma.BookingCreateNestedManyWithoutMembershipPlanInput
 }
 
 export type MembershipPlanUncheckedCreateWithoutLibraryInput = {
@@ -576,11 +637,13 @@ export type MembershipPlanUncheckedCreateWithoutLibraryInput = {
   cycle: $Enums.PlanCycle
   durationDays: number
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  dailyHours?: number | null
   description?: string | null
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutPlanInput
+  bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutMembershipPlanInput
 }
 
 export type MembershipPlanCreateOrConnectWithoutLibraryInput = {
@@ -619,6 +682,7 @@ export type MembershipPlanScalarWhereInput = {
   cycle?: Prisma.EnumPlanCycleFilter<"MembershipPlan"> | $Enums.PlanCycle
   durationDays?: Prisma.IntFilter<"MembershipPlan"> | number
   price?: Prisma.DecimalFilter<"MembershipPlan"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  dailyHours?: Prisma.IntNullableFilter<"MembershipPlan"> | number | null
   description?: Prisma.StringNullableFilter<"MembershipPlan"> | string | null
   isActive?: Prisma.BoolFilter<"MembershipPlan"> | boolean
   createdAt?: Prisma.DateTimeFilter<"MembershipPlan"> | Date | string
@@ -631,11 +695,13 @@ export type MembershipPlanCreateWithoutMembershipsInput = {
   cycle: $Enums.PlanCycle
   durationDays: number
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  dailyHours?: number | null
   description?: string | null
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   library: Prisma.LibraryCreateNestedOneWithoutMembershipPlansInput
+  bookings?: Prisma.BookingCreateNestedManyWithoutMembershipPlanInput
 }
 
 export type MembershipPlanUncheckedCreateWithoutMembershipsInput = {
@@ -645,10 +711,12 @@ export type MembershipPlanUncheckedCreateWithoutMembershipsInput = {
   cycle: $Enums.PlanCycle
   durationDays: number
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  dailyHours?: number | null
   description?: string | null
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutMembershipPlanInput
 }
 
 export type MembershipPlanCreateOrConnectWithoutMembershipsInput = {
@@ -673,11 +741,13 @@ export type MembershipPlanUpdateWithoutMembershipsInput = {
   cycle?: Prisma.EnumPlanCycleFieldUpdateOperationsInput | $Enums.PlanCycle
   durationDays?: Prisma.IntFieldUpdateOperationsInput | number
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  dailyHours?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   library?: Prisma.LibraryUpdateOneRequiredWithoutMembershipPlansNestedInput
+  bookings?: Prisma.BookingUpdateManyWithoutMembershipPlanNestedInput
 }
 
 export type MembershipPlanUncheckedUpdateWithoutMembershipsInput = {
@@ -687,10 +757,88 @@ export type MembershipPlanUncheckedUpdateWithoutMembershipsInput = {
   cycle?: Prisma.EnumPlanCycleFieldUpdateOperationsInput | $Enums.PlanCycle
   durationDays?: Prisma.IntFieldUpdateOperationsInput | number
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  dailyHours?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  bookings?: Prisma.BookingUncheckedUpdateManyWithoutMembershipPlanNestedInput
+}
+
+export type MembershipPlanCreateWithoutBookingsInput = {
+  id?: string
+  name: string
+  cycle: $Enums.PlanCycle
+  durationDays: number
+  price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  dailyHours?: number | null
+  description?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  library: Prisma.LibraryCreateNestedOneWithoutMembershipPlansInput
+  memberships?: Prisma.MembershipCreateNestedManyWithoutPlanInput
+}
+
+export type MembershipPlanUncheckedCreateWithoutBookingsInput = {
+  id?: string
+  libraryId: string
+  name: string
+  cycle: $Enums.PlanCycle
+  durationDays: number
+  price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  dailyHours?: number | null
+  description?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutPlanInput
+}
+
+export type MembershipPlanCreateOrConnectWithoutBookingsInput = {
+  where: Prisma.MembershipPlanWhereUniqueInput
+  create: Prisma.XOR<Prisma.MembershipPlanCreateWithoutBookingsInput, Prisma.MembershipPlanUncheckedCreateWithoutBookingsInput>
+}
+
+export type MembershipPlanUpsertWithoutBookingsInput = {
+  update: Prisma.XOR<Prisma.MembershipPlanUpdateWithoutBookingsInput, Prisma.MembershipPlanUncheckedUpdateWithoutBookingsInput>
+  create: Prisma.XOR<Prisma.MembershipPlanCreateWithoutBookingsInput, Prisma.MembershipPlanUncheckedCreateWithoutBookingsInput>
+  where?: Prisma.MembershipPlanWhereInput
+}
+
+export type MembershipPlanUpdateToOneWithWhereWithoutBookingsInput = {
+  where?: Prisma.MembershipPlanWhereInput
+  data: Prisma.XOR<Prisma.MembershipPlanUpdateWithoutBookingsInput, Prisma.MembershipPlanUncheckedUpdateWithoutBookingsInput>
+}
+
+export type MembershipPlanUpdateWithoutBookingsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  cycle?: Prisma.EnumPlanCycleFieldUpdateOperationsInput | $Enums.PlanCycle
+  durationDays?: Prisma.IntFieldUpdateOperationsInput | number
+  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  dailyHours?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  library?: Prisma.LibraryUpdateOneRequiredWithoutMembershipPlansNestedInput
+  memberships?: Prisma.MembershipUpdateManyWithoutPlanNestedInput
+}
+
+export type MembershipPlanUncheckedUpdateWithoutBookingsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  libraryId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  cycle?: Prisma.EnumPlanCycleFieldUpdateOperationsInput | $Enums.PlanCycle
+  durationDays?: Prisma.IntFieldUpdateOperationsInput | number
+  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  dailyHours?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutPlanNestedInput
 }
 
 export type MembershipPlanCreateManyLibraryInput = {
@@ -699,6 +847,7 @@ export type MembershipPlanCreateManyLibraryInput = {
   cycle: $Enums.PlanCycle
   durationDays: number
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  dailyHours?: number | null
   description?: string | null
   isActive?: boolean
   createdAt?: Date | string
@@ -711,11 +860,13 @@ export type MembershipPlanUpdateWithoutLibraryInput = {
   cycle?: Prisma.EnumPlanCycleFieldUpdateOperationsInput | $Enums.PlanCycle
   durationDays?: Prisma.IntFieldUpdateOperationsInput | number
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  dailyHours?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUpdateManyWithoutPlanNestedInput
+  bookings?: Prisma.BookingUpdateManyWithoutMembershipPlanNestedInput
 }
 
 export type MembershipPlanUncheckedUpdateWithoutLibraryInput = {
@@ -724,11 +875,13 @@ export type MembershipPlanUncheckedUpdateWithoutLibraryInput = {
   cycle?: Prisma.EnumPlanCycleFieldUpdateOperationsInput | $Enums.PlanCycle
   durationDays?: Prisma.IntFieldUpdateOperationsInput | number
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  dailyHours?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutPlanNestedInput
+  bookings?: Prisma.BookingUncheckedUpdateManyWithoutMembershipPlanNestedInput
 }
 
 export type MembershipPlanUncheckedUpdateManyWithoutLibraryInput = {
@@ -737,6 +890,7 @@ export type MembershipPlanUncheckedUpdateManyWithoutLibraryInput = {
   cycle?: Prisma.EnumPlanCycleFieldUpdateOperationsInput | $Enums.PlanCycle
   durationDays?: Prisma.IntFieldUpdateOperationsInput | number
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  dailyHours?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -750,10 +904,12 @@ export type MembershipPlanUncheckedUpdateManyWithoutLibraryInput = {
 
 export type MembershipPlanCountOutputType = {
   memberships: number
+  bookings: number
 }
 
 export type MembershipPlanCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   memberships?: boolean | MembershipPlanCountOutputTypeCountMembershipsArgs
+  bookings?: boolean | MembershipPlanCountOutputTypeCountBookingsArgs
 }
 
 /**
@@ -773,6 +929,13 @@ export type MembershipPlanCountOutputTypeCountMembershipsArgs<ExtArgs extends ru
   where?: Prisma.MembershipWhereInput
 }
 
+/**
+ * MembershipPlanCountOutputType without action
+ */
+export type MembershipPlanCountOutputTypeCountBookingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BookingWhereInput
+}
+
 
 export type MembershipPlanSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -781,12 +944,14 @@ export type MembershipPlanSelect<ExtArgs extends runtime.Types.Extensions.Intern
   cycle?: boolean
   durationDays?: boolean
   price?: boolean
+  dailyHours?: boolean
   description?: boolean
   isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   library?: boolean | Prisma.LibraryDefaultArgs<ExtArgs>
   memberships?: boolean | Prisma.MembershipPlan$membershipsArgs<ExtArgs>
+  bookings?: boolean | Prisma.MembershipPlan$bookingsArgs<ExtArgs>
   _count?: boolean | Prisma.MembershipPlanCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["membershipPlan"]>
 
@@ -797,6 +962,7 @@ export type MembershipPlanSelectCreateManyAndReturn<ExtArgs extends runtime.Type
   cycle?: boolean
   durationDays?: boolean
   price?: boolean
+  dailyHours?: boolean
   description?: boolean
   isActive?: boolean
   createdAt?: boolean
@@ -811,6 +977,7 @@ export type MembershipPlanSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
   cycle?: boolean
   durationDays?: boolean
   price?: boolean
+  dailyHours?: boolean
   description?: boolean
   isActive?: boolean
   createdAt?: boolean
@@ -825,16 +992,18 @@ export type MembershipPlanSelectScalar = {
   cycle?: boolean
   durationDays?: boolean
   price?: boolean
+  dailyHours?: boolean
   description?: boolean
   isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type MembershipPlanOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "libraryId" | "name" | "cycle" | "durationDays" | "price" | "description" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["membershipPlan"]>
+export type MembershipPlanOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "libraryId" | "name" | "cycle" | "durationDays" | "price" | "dailyHours" | "description" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["membershipPlan"]>
 export type MembershipPlanInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   library?: boolean | Prisma.LibraryDefaultArgs<ExtArgs>
   memberships?: boolean | Prisma.MembershipPlan$membershipsArgs<ExtArgs>
+  bookings?: boolean | Prisma.MembershipPlan$bookingsArgs<ExtArgs>
   _count?: boolean | Prisma.MembershipPlanCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type MembershipPlanIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -849,6 +1018,7 @@ export type $MembershipPlanPayload<ExtArgs extends runtime.Types.Extensions.Inte
   objects: {
     library: Prisma.$LibraryPayload<ExtArgs>
     memberships: Prisma.$MembershipPayload<ExtArgs>[]
+    bookings: Prisma.$BookingPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -860,6 +1030,10 @@ export type $MembershipPlanPayload<ExtArgs extends runtime.Types.Extensions.Inte
      */
     durationDays: number
     price: runtime.Decimal
+    /**
+     * Cap on the daily seat window a member may subscribe to; null means no cap.
+     */
+    dailyHours: number | null
     description: string | null
     isActive: boolean
     createdAt: Date
@@ -1260,6 +1434,7 @@ export interface Prisma__MembershipPlanClient<T, Null = never, ExtArgs extends r
   readonly [Symbol.toStringTag]: "PrismaPromise"
   library<T extends Prisma.LibraryDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.LibraryDefaultArgs<ExtArgs>>): Prisma.Prisma__LibraryClient<runtime.Types.Result.GetResult<Prisma.$LibraryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   memberships<T extends Prisma.MembershipPlan$membershipsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MembershipPlan$membershipsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MembershipPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  bookings<T extends Prisma.MembershipPlan$bookingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MembershipPlan$bookingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BookingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1295,6 +1470,7 @@ export interface MembershipPlanFieldRefs {
   readonly cycle: Prisma.FieldRef<"MembershipPlan", 'PlanCycle'>
   readonly durationDays: Prisma.FieldRef<"MembershipPlan", 'Int'>
   readonly price: Prisma.FieldRef<"MembershipPlan", 'Decimal'>
+  readonly dailyHours: Prisma.FieldRef<"MembershipPlan", 'Int'>
   readonly description: Prisma.FieldRef<"MembershipPlan", 'String'>
   readonly isActive: Prisma.FieldRef<"MembershipPlan", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"MembershipPlan", 'DateTime'>
@@ -1721,6 +1897,30 @@ export type MembershipPlan$membershipsArgs<ExtArgs extends runtime.Types.Extensi
   take?: number
   skip?: number
   distinct?: Prisma.MembershipScalarFieldEnum | Prisma.MembershipScalarFieldEnum[]
+}
+
+/**
+ * MembershipPlan.bookings
+ */
+export type MembershipPlan$bookingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Booking
+   */
+  select?: Prisma.BookingSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Booking
+   */
+  omit?: Prisma.BookingOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BookingInclude<ExtArgs> | null
+  where?: Prisma.BookingWhereInput
+  orderBy?: Prisma.BookingOrderByWithRelationInput | Prisma.BookingOrderByWithRelationInput[]
+  cursor?: Prisma.BookingWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BookingScalarFieldEnum | Prisma.BookingScalarFieldEnum[]
 }
 
 /**

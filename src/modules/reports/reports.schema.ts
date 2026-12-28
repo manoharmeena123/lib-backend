@@ -2,8 +2,6 @@ import { z } from 'zod';
 
 /** Validation for the reports module (SPEC.md §12, §15). */
 
-const uuid = z.string().regex(/^[0-9a-f-]{36}$/i, 'Invalid identifier');
-
 /**
  * Every report takes a window. `days` is capped so a dashboard cannot ask for a
  * decade of per-day buckets and hang the request; the cap is generous because a
@@ -23,8 +21,6 @@ export const revenueQuery = z.object({
 
 export const bookingsQuery = z.object({
   ...windowFields,
-  floorId: uuid.optional(),
-  sectionId: uuid.optional(),
   format: exportFormat,
 });
 
@@ -41,6 +37,12 @@ export const studentsQuery = z.object({
   format: exportFormat,
 });
 
+/** Library-scoped: revenue collected from students in the window. */
+export const studentRevenueQuery = z.object({
+  ...windowFields,
+  format: exportFormat,
+});
+
 export const libraryReportQuery = z.object({
   format: exportFormat,
 });
@@ -49,4 +51,5 @@ export type RevenueQuery = z.infer<typeof revenueQuery>;
 export type BookingsReportQuery = z.infer<typeof bookingsQuery>;
 export type OccupancyQuery = z.infer<typeof occupancyQuery>;
 export type StudentsReportQuery = z.infer<typeof studentsQuery>;
+export type StudentRevenueQuery = z.infer<typeof studentRevenueQuery>;
 export type ExportFormat = z.infer<typeof exportFormat>;

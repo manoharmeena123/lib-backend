@@ -33,6 +33,11 @@ import {
 /**
  * /api/bookings (SPEC.md §7, §15).
  *
+ * A booking sells a monthly plan: the client sends the plan, the start day and the time
+ * the daily window opens, and the server owns the term, the price and the overlap rules,
+ * because only the database knows about the buffer between bookings and a concurrent
+ * insert.
+ *
  * Static paths are declared before `/:id`, and every `/:id` route resolves its
  * tenant from the booking row rather than from the request, so a booking id from
  * another library cannot be read or written.
@@ -115,7 +120,9 @@ bookingRouter.patch(
   requirePermission('booking.manage'),
   validate({ params: bookingIdParams, body: extendBookingSchema }),
   async (req, res) => {
-    res.json({ booking: await extendBooking(req, pathParam(req, 'id'), req.body) });
+    // Renewal always appends exactly one term of the plan that was sold, so there is
+    // nothing for the caller to choose beyond confirming the booking id.
+    res.json({ booking: await extendBooking(req, pathParam(req, 'id')) });
   },
 );
 

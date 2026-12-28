@@ -27,6 +27,8 @@ export type AggregateBooking = {
 }
 
 export type BookingAvgAggregateOutputType = {
+  dailyStartMinutes: number | null
+  dailyEndMinutes: number | null
   durationMinutes: number | null
   grossAmount: runtime.Decimal | null
   discount: runtime.Decimal | null
@@ -34,6 +36,8 @@ export type BookingAvgAggregateOutputType = {
 }
 
 export type BookingSumAggregateOutputType = {
+  dailyStartMinutes: number | null
+  dailyEndMinutes: number | null
   durationMinutes: number | null
   grossAmount: runtime.Decimal | null
   discount: runtime.Decimal | null
@@ -46,6 +50,10 @@ export type BookingMinAggregateOutputType = {
   studentId: string | null
   seatId: string | null
   type: $Enums.BookingType | null
+  planId: string | null
+  membershipPlanId: string | null
+  dailyStartMinutes: number | null
+  dailyEndMinutes: number | null
   startDate: Date | null
   endDate: Date | null
   durationMinutes: number | null
@@ -68,6 +76,10 @@ export type BookingMaxAggregateOutputType = {
   studentId: string | null
   seatId: string | null
   type: $Enums.BookingType | null
+  planId: string | null
+  membershipPlanId: string | null
+  dailyStartMinutes: number | null
+  dailyEndMinutes: number | null
   startDate: Date | null
   endDate: Date | null
   durationMinutes: number | null
@@ -90,6 +102,10 @@ export type BookingCountAggregateOutputType = {
   studentId: number
   seatId: number
   type: number
+  planId: number
+  membershipPlanId: number
+  dailyStartMinutes: number
+  dailyEndMinutes: number
   startDate: number
   endDate: number
   durationMinutes: number
@@ -109,6 +125,8 @@ export type BookingCountAggregateOutputType = {
 
 
 export type BookingAvgAggregateInputType = {
+  dailyStartMinutes?: true
+  dailyEndMinutes?: true
   durationMinutes?: true
   grossAmount?: true
   discount?: true
@@ -116,6 +134,8 @@ export type BookingAvgAggregateInputType = {
 }
 
 export type BookingSumAggregateInputType = {
+  dailyStartMinutes?: true
+  dailyEndMinutes?: true
   durationMinutes?: true
   grossAmount?: true
   discount?: true
@@ -128,6 +148,10 @@ export type BookingMinAggregateInputType = {
   studentId?: true
   seatId?: true
   type?: true
+  planId?: true
+  membershipPlanId?: true
+  dailyStartMinutes?: true
+  dailyEndMinutes?: true
   startDate?: true
   endDate?: true
   durationMinutes?: true
@@ -150,6 +174,10 @@ export type BookingMaxAggregateInputType = {
   studentId?: true
   seatId?: true
   type?: true
+  planId?: true
+  membershipPlanId?: true
+  dailyStartMinutes?: true
+  dailyEndMinutes?: true
   startDate?: true
   endDate?: true
   durationMinutes?: true
@@ -172,6 +200,10 @@ export type BookingCountAggregateInputType = {
   studentId?: true
   seatId?: true
   type?: true
+  planId?: true
+  membershipPlanId?: true
+  dailyStartMinutes?: true
+  dailyEndMinutes?: true
   startDate?: true
   endDate?: true
   durationMinutes?: true
@@ -281,6 +313,10 @@ export type BookingGroupByOutputType = {
   studentId: string
   seatId: string
   type: $Enums.BookingType
+  planId: string | null
+  membershipPlanId: string | null
+  dailyStartMinutes: number | null
+  dailyEndMinutes: number | null
   startDate: Date
   endDate: Date
   durationMinutes: number
@@ -326,6 +362,10 @@ export type BookingWhereInput = {
   studentId?: Prisma.UuidFilter<"Booking"> | string
   seatId?: Prisma.UuidFilter<"Booking"> | string
   type?: Prisma.EnumBookingTypeFilter<"Booking"> | $Enums.BookingType
+  planId?: Prisma.UuidNullableFilter<"Booking"> | string | null
+  membershipPlanId?: Prisma.UuidNullableFilter<"Booking"> | string | null
+  dailyStartMinutes?: Prisma.IntNullableFilter<"Booking"> | number | null
+  dailyEndMinutes?: Prisma.IntNullableFilter<"Booking"> | number | null
   startDate?: Prisma.DateTimeFilter<"Booking"> | Date | string
   endDate?: Prisma.DateTimeFilter<"Booking"> | Date | string
   durationMinutes?: Prisma.IntFilter<"Booking"> | number
@@ -343,6 +383,8 @@ export type BookingWhereInput = {
   library?: Prisma.XOR<Prisma.LibraryScalarRelationFilter, Prisma.LibraryWhereInput>
   student?: Prisma.XOR<Prisma.StudentScalarRelationFilter, Prisma.StudentWhereInput>
   seat?: Prisma.XOR<Prisma.SeatScalarRelationFilter, Prisma.SeatWhereInput>
+  plan?: Prisma.XOR<Prisma.MonthlyPlanNullableScalarRelationFilter, Prisma.MonthlyPlanWhereInput> | null
+  membershipPlan?: Prisma.XOR<Prisma.MembershipPlanNullableScalarRelationFilter, Prisma.MembershipPlanWhereInput> | null
   createdBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   payments?: Prisma.PaymentListRelationFilter
   invoices?: Prisma.InvoiceListRelationFilter
@@ -354,6 +396,10 @@ export type BookingOrderByWithRelationInput = {
   studentId?: Prisma.SortOrder
   seatId?: Prisma.SortOrder
   type?: Prisma.SortOrder
+  planId?: Prisma.SortOrderInput | Prisma.SortOrder
+  membershipPlanId?: Prisma.SortOrderInput | Prisma.SortOrder
+  dailyStartMinutes?: Prisma.SortOrderInput | Prisma.SortOrder
+  dailyEndMinutes?: Prisma.SortOrderInput | Prisma.SortOrder
   startDate?: Prisma.SortOrder
   endDate?: Prisma.SortOrder
   durationMinutes?: Prisma.SortOrder
@@ -371,6 +417,8 @@ export type BookingOrderByWithRelationInput = {
   library?: Prisma.LibraryOrderByWithRelationInput
   student?: Prisma.StudentOrderByWithRelationInput
   seat?: Prisma.SeatOrderByWithRelationInput
+  plan?: Prisma.MonthlyPlanOrderByWithRelationInput
+  membershipPlan?: Prisma.MembershipPlanOrderByWithRelationInput
   createdBy?: Prisma.UserOrderByWithRelationInput
   payments?: Prisma.PaymentOrderByRelationAggregateInput
   invoices?: Prisma.InvoiceOrderByRelationAggregateInput
@@ -385,6 +433,10 @@ export type BookingWhereUniqueInput = Prisma.AtLeast<{
   studentId?: Prisma.UuidFilter<"Booking"> | string
   seatId?: Prisma.UuidFilter<"Booking"> | string
   type?: Prisma.EnumBookingTypeFilter<"Booking"> | $Enums.BookingType
+  planId?: Prisma.UuidNullableFilter<"Booking"> | string | null
+  membershipPlanId?: Prisma.UuidNullableFilter<"Booking"> | string | null
+  dailyStartMinutes?: Prisma.IntNullableFilter<"Booking"> | number | null
+  dailyEndMinutes?: Prisma.IntNullableFilter<"Booking"> | number | null
   startDate?: Prisma.DateTimeFilter<"Booking"> | Date | string
   endDate?: Prisma.DateTimeFilter<"Booking"> | Date | string
   durationMinutes?: Prisma.IntFilter<"Booking"> | number
@@ -402,6 +454,8 @@ export type BookingWhereUniqueInput = Prisma.AtLeast<{
   library?: Prisma.XOR<Prisma.LibraryScalarRelationFilter, Prisma.LibraryWhereInput>
   student?: Prisma.XOR<Prisma.StudentScalarRelationFilter, Prisma.StudentWhereInput>
   seat?: Prisma.XOR<Prisma.SeatScalarRelationFilter, Prisma.SeatWhereInput>
+  plan?: Prisma.XOR<Prisma.MonthlyPlanNullableScalarRelationFilter, Prisma.MonthlyPlanWhereInput> | null
+  membershipPlan?: Prisma.XOR<Prisma.MembershipPlanNullableScalarRelationFilter, Prisma.MembershipPlanWhereInput> | null
   createdBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   payments?: Prisma.PaymentListRelationFilter
   invoices?: Prisma.InvoiceListRelationFilter
@@ -413,6 +467,10 @@ export type BookingOrderByWithAggregationInput = {
   studentId?: Prisma.SortOrder
   seatId?: Prisma.SortOrder
   type?: Prisma.SortOrder
+  planId?: Prisma.SortOrderInput | Prisma.SortOrder
+  membershipPlanId?: Prisma.SortOrderInput | Prisma.SortOrder
+  dailyStartMinutes?: Prisma.SortOrderInput | Prisma.SortOrder
+  dailyEndMinutes?: Prisma.SortOrderInput | Prisma.SortOrder
   startDate?: Prisma.SortOrder
   endDate?: Prisma.SortOrder
   durationMinutes?: Prisma.SortOrder
@@ -443,6 +501,10 @@ export type BookingScalarWhereWithAggregatesInput = {
   studentId?: Prisma.UuidWithAggregatesFilter<"Booking"> | string
   seatId?: Prisma.UuidWithAggregatesFilter<"Booking"> | string
   type?: Prisma.EnumBookingTypeWithAggregatesFilter<"Booking"> | $Enums.BookingType
+  planId?: Prisma.UuidNullableWithAggregatesFilter<"Booking"> | string | null
+  membershipPlanId?: Prisma.UuidNullableWithAggregatesFilter<"Booking"> | string | null
+  dailyStartMinutes?: Prisma.IntNullableWithAggregatesFilter<"Booking"> | number | null
+  dailyEndMinutes?: Prisma.IntNullableWithAggregatesFilter<"Booking"> | number | null
   startDate?: Prisma.DateTimeWithAggregatesFilter<"Booking"> | Date | string
   endDate?: Prisma.DateTimeWithAggregatesFilter<"Booking"> | Date | string
   durationMinutes?: Prisma.IntWithAggregatesFilter<"Booking"> | number
@@ -462,6 +524,8 @@ export type BookingScalarWhereWithAggregatesInput = {
 export type BookingCreateInput = {
   id?: string
   type?: $Enums.BookingType
+  dailyStartMinutes?: number | null
+  dailyEndMinutes?: number | null
   startDate: Date | string
   endDate: Date | string
   durationMinutes: number
@@ -478,6 +542,8 @@ export type BookingCreateInput = {
   library: Prisma.LibraryCreateNestedOneWithoutBookingsInput
   student: Prisma.StudentCreateNestedOneWithoutBookingsInput
   seat: Prisma.SeatCreateNestedOneWithoutBookingsInput
+  plan?: Prisma.MonthlyPlanCreateNestedOneWithoutBookingsInput
+  membershipPlan?: Prisma.MembershipPlanCreateNestedOneWithoutBookingsInput
   createdBy?: Prisma.UserCreateNestedOneWithoutCreatedBookingsInput
   payments?: Prisma.PaymentCreateNestedManyWithoutBookingInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutBookingInput
@@ -489,6 +555,10 @@ export type BookingUncheckedCreateInput = {
   studentId: string
   seatId: string
   type?: $Enums.BookingType
+  planId?: string | null
+  membershipPlanId?: string | null
+  dailyStartMinutes?: number | null
+  dailyEndMinutes?: number | null
   startDate: Date | string
   endDate: Date | string
   durationMinutes: number
@@ -510,6 +580,8 @@ export type BookingUncheckedCreateInput = {
 export type BookingUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumBookingTypeFieldUpdateOperationsInput | $Enums.BookingType
+  dailyStartMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  dailyEndMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -526,6 +598,8 @@ export type BookingUpdateInput = {
   library?: Prisma.LibraryUpdateOneRequiredWithoutBookingsNestedInput
   student?: Prisma.StudentUpdateOneRequiredWithoutBookingsNestedInput
   seat?: Prisma.SeatUpdateOneRequiredWithoutBookingsNestedInput
+  plan?: Prisma.MonthlyPlanUpdateOneWithoutBookingsNestedInput
+  membershipPlan?: Prisma.MembershipPlanUpdateOneWithoutBookingsNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutCreatedBookingsNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutBookingNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutBookingNestedInput
@@ -537,6 +611,10 @@ export type BookingUncheckedUpdateInput = {
   studentId?: Prisma.StringFieldUpdateOperationsInput | string
   seatId?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumBookingTypeFieldUpdateOperationsInput | $Enums.BookingType
+  planId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  membershipPlanId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dailyStartMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  dailyEndMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -561,6 +639,10 @@ export type BookingCreateManyInput = {
   studentId: string
   seatId: string
   type?: $Enums.BookingType
+  planId?: string | null
+  membershipPlanId?: string | null
+  dailyStartMinutes?: number | null
+  dailyEndMinutes?: number | null
   startDate: Date | string
   endDate: Date | string
   durationMinutes: number
@@ -580,6 +662,8 @@ export type BookingCreateManyInput = {
 export type BookingUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumBookingTypeFieldUpdateOperationsInput | $Enums.BookingType
+  dailyStartMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  dailyEndMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -601,6 +685,10 @@ export type BookingUncheckedUpdateManyInput = {
   studentId?: Prisma.StringFieldUpdateOperationsInput | string
   seatId?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumBookingTypeFieldUpdateOperationsInput | $Enums.BookingType
+  planId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  membershipPlanId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dailyStartMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  dailyEndMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -633,6 +721,10 @@ export type BookingCountOrderByAggregateInput = {
   studentId?: Prisma.SortOrder
   seatId?: Prisma.SortOrder
   type?: Prisma.SortOrder
+  planId?: Prisma.SortOrder
+  membershipPlanId?: Prisma.SortOrder
+  dailyStartMinutes?: Prisma.SortOrder
+  dailyEndMinutes?: Prisma.SortOrder
   startDate?: Prisma.SortOrder
   endDate?: Prisma.SortOrder
   durationMinutes?: Prisma.SortOrder
@@ -650,6 +742,8 @@ export type BookingCountOrderByAggregateInput = {
 }
 
 export type BookingAvgOrderByAggregateInput = {
+  dailyStartMinutes?: Prisma.SortOrder
+  dailyEndMinutes?: Prisma.SortOrder
   durationMinutes?: Prisma.SortOrder
   grossAmount?: Prisma.SortOrder
   discount?: Prisma.SortOrder
@@ -662,6 +756,10 @@ export type BookingMaxOrderByAggregateInput = {
   studentId?: Prisma.SortOrder
   seatId?: Prisma.SortOrder
   type?: Prisma.SortOrder
+  planId?: Prisma.SortOrder
+  membershipPlanId?: Prisma.SortOrder
+  dailyStartMinutes?: Prisma.SortOrder
+  dailyEndMinutes?: Prisma.SortOrder
   startDate?: Prisma.SortOrder
   endDate?: Prisma.SortOrder
   durationMinutes?: Prisma.SortOrder
@@ -684,6 +782,10 @@ export type BookingMinOrderByAggregateInput = {
   studentId?: Prisma.SortOrder
   seatId?: Prisma.SortOrder
   type?: Prisma.SortOrder
+  planId?: Prisma.SortOrder
+  membershipPlanId?: Prisma.SortOrder
+  dailyStartMinutes?: Prisma.SortOrder
+  dailyEndMinutes?: Prisma.SortOrder
   startDate?: Prisma.SortOrder
   endDate?: Prisma.SortOrder
   durationMinutes?: Prisma.SortOrder
@@ -701,6 +803,8 @@ export type BookingMinOrderByAggregateInput = {
 }
 
 export type BookingSumOrderByAggregateInput = {
+  dailyStartMinutes?: Prisma.SortOrder
+  dailyEndMinutes?: Prisma.SortOrder
   durationMinutes?: Prisma.SortOrder
   grossAmount?: Prisma.SortOrder
   discount?: Prisma.SortOrder
@@ -796,6 +900,48 @@ export type BookingUncheckedUpdateManyWithoutLibraryNestedInput = {
   deleteMany?: Prisma.BookingScalarWhereInput | Prisma.BookingScalarWhereInput[]
 }
 
+export type BookingCreateNestedManyWithoutPlanInput = {
+  create?: Prisma.XOR<Prisma.BookingCreateWithoutPlanInput, Prisma.BookingUncheckedCreateWithoutPlanInput> | Prisma.BookingCreateWithoutPlanInput[] | Prisma.BookingUncheckedCreateWithoutPlanInput[]
+  connectOrCreate?: Prisma.BookingCreateOrConnectWithoutPlanInput | Prisma.BookingCreateOrConnectWithoutPlanInput[]
+  createMany?: Prisma.BookingCreateManyPlanInputEnvelope
+  connect?: Prisma.BookingWhereUniqueInput | Prisma.BookingWhereUniqueInput[]
+}
+
+export type BookingUncheckedCreateNestedManyWithoutPlanInput = {
+  create?: Prisma.XOR<Prisma.BookingCreateWithoutPlanInput, Prisma.BookingUncheckedCreateWithoutPlanInput> | Prisma.BookingCreateWithoutPlanInput[] | Prisma.BookingUncheckedCreateWithoutPlanInput[]
+  connectOrCreate?: Prisma.BookingCreateOrConnectWithoutPlanInput | Prisma.BookingCreateOrConnectWithoutPlanInput[]
+  createMany?: Prisma.BookingCreateManyPlanInputEnvelope
+  connect?: Prisma.BookingWhereUniqueInput | Prisma.BookingWhereUniqueInput[]
+}
+
+export type BookingUpdateManyWithoutPlanNestedInput = {
+  create?: Prisma.XOR<Prisma.BookingCreateWithoutPlanInput, Prisma.BookingUncheckedCreateWithoutPlanInput> | Prisma.BookingCreateWithoutPlanInput[] | Prisma.BookingUncheckedCreateWithoutPlanInput[]
+  connectOrCreate?: Prisma.BookingCreateOrConnectWithoutPlanInput | Prisma.BookingCreateOrConnectWithoutPlanInput[]
+  upsert?: Prisma.BookingUpsertWithWhereUniqueWithoutPlanInput | Prisma.BookingUpsertWithWhereUniqueWithoutPlanInput[]
+  createMany?: Prisma.BookingCreateManyPlanInputEnvelope
+  set?: Prisma.BookingWhereUniqueInput | Prisma.BookingWhereUniqueInput[]
+  disconnect?: Prisma.BookingWhereUniqueInput | Prisma.BookingWhereUniqueInput[]
+  delete?: Prisma.BookingWhereUniqueInput | Prisma.BookingWhereUniqueInput[]
+  connect?: Prisma.BookingWhereUniqueInput | Prisma.BookingWhereUniqueInput[]
+  update?: Prisma.BookingUpdateWithWhereUniqueWithoutPlanInput | Prisma.BookingUpdateWithWhereUniqueWithoutPlanInput[]
+  updateMany?: Prisma.BookingUpdateManyWithWhereWithoutPlanInput | Prisma.BookingUpdateManyWithWhereWithoutPlanInput[]
+  deleteMany?: Prisma.BookingScalarWhereInput | Prisma.BookingScalarWhereInput[]
+}
+
+export type BookingUncheckedUpdateManyWithoutPlanNestedInput = {
+  create?: Prisma.XOR<Prisma.BookingCreateWithoutPlanInput, Prisma.BookingUncheckedCreateWithoutPlanInput> | Prisma.BookingCreateWithoutPlanInput[] | Prisma.BookingUncheckedCreateWithoutPlanInput[]
+  connectOrCreate?: Prisma.BookingCreateOrConnectWithoutPlanInput | Prisma.BookingCreateOrConnectWithoutPlanInput[]
+  upsert?: Prisma.BookingUpsertWithWhereUniqueWithoutPlanInput | Prisma.BookingUpsertWithWhereUniqueWithoutPlanInput[]
+  createMany?: Prisma.BookingCreateManyPlanInputEnvelope
+  set?: Prisma.BookingWhereUniqueInput | Prisma.BookingWhereUniqueInput[]
+  disconnect?: Prisma.BookingWhereUniqueInput | Prisma.BookingWhereUniqueInput[]
+  delete?: Prisma.BookingWhereUniqueInput | Prisma.BookingWhereUniqueInput[]
+  connect?: Prisma.BookingWhereUniqueInput | Prisma.BookingWhereUniqueInput[]
+  update?: Prisma.BookingUpdateWithWhereUniqueWithoutPlanInput | Prisma.BookingUpdateWithWhereUniqueWithoutPlanInput[]
+  updateMany?: Prisma.BookingUpdateManyWithWhereWithoutPlanInput | Prisma.BookingUpdateManyWithWhereWithoutPlanInput[]
+  deleteMany?: Prisma.BookingScalarWhereInput | Prisma.BookingScalarWhereInput[]
+}
+
 export type BookingCreateNestedManyWithoutSeatInput = {
   create?: Prisma.XOR<Prisma.BookingCreateWithoutSeatInput, Prisma.BookingUncheckedCreateWithoutSeatInput> | Prisma.BookingCreateWithoutSeatInput[] | Prisma.BookingUncheckedCreateWithoutSeatInput[]
   connectOrCreate?: Prisma.BookingCreateOrConnectWithoutSeatInput | Prisma.BookingCreateOrConnectWithoutSeatInput[]
@@ -880,6 +1026,48 @@ export type BookingUncheckedUpdateManyWithoutStudentNestedInput = {
   deleteMany?: Prisma.BookingScalarWhereInput | Prisma.BookingScalarWhereInput[]
 }
 
+export type BookingCreateNestedManyWithoutMembershipPlanInput = {
+  create?: Prisma.XOR<Prisma.BookingCreateWithoutMembershipPlanInput, Prisma.BookingUncheckedCreateWithoutMembershipPlanInput> | Prisma.BookingCreateWithoutMembershipPlanInput[] | Prisma.BookingUncheckedCreateWithoutMembershipPlanInput[]
+  connectOrCreate?: Prisma.BookingCreateOrConnectWithoutMembershipPlanInput | Prisma.BookingCreateOrConnectWithoutMembershipPlanInput[]
+  createMany?: Prisma.BookingCreateManyMembershipPlanInputEnvelope
+  connect?: Prisma.BookingWhereUniqueInput | Prisma.BookingWhereUniqueInput[]
+}
+
+export type BookingUncheckedCreateNestedManyWithoutMembershipPlanInput = {
+  create?: Prisma.XOR<Prisma.BookingCreateWithoutMembershipPlanInput, Prisma.BookingUncheckedCreateWithoutMembershipPlanInput> | Prisma.BookingCreateWithoutMembershipPlanInput[] | Prisma.BookingUncheckedCreateWithoutMembershipPlanInput[]
+  connectOrCreate?: Prisma.BookingCreateOrConnectWithoutMembershipPlanInput | Prisma.BookingCreateOrConnectWithoutMembershipPlanInput[]
+  createMany?: Prisma.BookingCreateManyMembershipPlanInputEnvelope
+  connect?: Prisma.BookingWhereUniqueInput | Prisma.BookingWhereUniqueInput[]
+}
+
+export type BookingUpdateManyWithoutMembershipPlanNestedInput = {
+  create?: Prisma.XOR<Prisma.BookingCreateWithoutMembershipPlanInput, Prisma.BookingUncheckedCreateWithoutMembershipPlanInput> | Prisma.BookingCreateWithoutMembershipPlanInput[] | Prisma.BookingUncheckedCreateWithoutMembershipPlanInput[]
+  connectOrCreate?: Prisma.BookingCreateOrConnectWithoutMembershipPlanInput | Prisma.BookingCreateOrConnectWithoutMembershipPlanInput[]
+  upsert?: Prisma.BookingUpsertWithWhereUniqueWithoutMembershipPlanInput | Prisma.BookingUpsertWithWhereUniqueWithoutMembershipPlanInput[]
+  createMany?: Prisma.BookingCreateManyMembershipPlanInputEnvelope
+  set?: Prisma.BookingWhereUniqueInput | Prisma.BookingWhereUniqueInput[]
+  disconnect?: Prisma.BookingWhereUniqueInput | Prisma.BookingWhereUniqueInput[]
+  delete?: Prisma.BookingWhereUniqueInput | Prisma.BookingWhereUniqueInput[]
+  connect?: Prisma.BookingWhereUniqueInput | Prisma.BookingWhereUniqueInput[]
+  update?: Prisma.BookingUpdateWithWhereUniqueWithoutMembershipPlanInput | Prisma.BookingUpdateWithWhereUniqueWithoutMembershipPlanInput[]
+  updateMany?: Prisma.BookingUpdateManyWithWhereWithoutMembershipPlanInput | Prisma.BookingUpdateManyWithWhereWithoutMembershipPlanInput[]
+  deleteMany?: Prisma.BookingScalarWhereInput | Prisma.BookingScalarWhereInput[]
+}
+
+export type BookingUncheckedUpdateManyWithoutMembershipPlanNestedInput = {
+  create?: Prisma.XOR<Prisma.BookingCreateWithoutMembershipPlanInput, Prisma.BookingUncheckedCreateWithoutMembershipPlanInput> | Prisma.BookingCreateWithoutMembershipPlanInput[] | Prisma.BookingUncheckedCreateWithoutMembershipPlanInput[]
+  connectOrCreate?: Prisma.BookingCreateOrConnectWithoutMembershipPlanInput | Prisma.BookingCreateOrConnectWithoutMembershipPlanInput[]
+  upsert?: Prisma.BookingUpsertWithWhereUniqueWithoutMembershipPlanInput | Prisma.BookingUpsertWithWhereUniqueWithoutMembershipPlanInput[]
+  createMany?: Prisma.BookingCreateManyMembershipPlanInputEnvelope
+  set?: Prisma.BookingWhereUniqueInput | Prisma.BookingWhereUniqueInput[]
+  disconnect?: Prisma.BookingWhereUniqueInput | Prisma.BookingWhereUniqueInput[]
+  delete?: Prisma.BookingWhereUniqueInput | Prisma.BookingWhereUniqueInput[]
+  connect?: Prisma.BookingWhereUniqueInput | Prisma.BookingWhereUniqueInput[]
+  update?: Prisma.BookingUpdateWithWhereUniqueWithoutMembershipPlanInput | Prisma.BookingUpdateWithWhereUniqueWithoutMembershipPlanInput[]
+  updateMany?: Prisma.BookingUpdateManyWithWhereWithoutMembershipPlanInput | Prisma.BookingUpdateManyWithWhereWithoutMembershipPlanInput[]
+  deleteMany?: Prisma.BookingScalarWhereInput | Prisma.BookingScalarWhereInput[]
+}
+
 export type EnumBookingTypeFieldUpdateOperationsInput = {
   set?: $Enums.BookingType
 }
@@ -923,6 +1111,8 @@ export type BookingUpdateOneWithoutInvoicesNestedInput = {
 export type BookingCreateWithoutCreatedByInput = {
   id?: string
   type?: $Enums.BookingType
+  dailyStartMinutes?: number | null
+  dailyEndMinutes?: number | null
   startDate: Date | string
   endDate: Date | string
   durationMinutes: number
@@ -939,6 +1129,8 @@ export type BookingCreateWithoutCreatedByInput = {
   library: Prisma.LibraryCreateNestedOneWithoutBookingsInput
   student: Prisma.StudentCreateNestedOneWithoutBookingsInput
   seat: Prisma.SeatCreateNestedOneWithoutBookingsInput
+  plan?: Prisma.MonthlyPlanCreateNestedOneWithoutBookingsInput
+  membershipPlan?: Prisma.MembershipPlanCreateNestedOneWithoutBookingsInput
   payments?: Prisma.PaymentCreateNestedManyWithoutBookingInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutBookingInput
 }
@@ -949,6 +1141,10 @@ export type BookingUncheckedCreateWithoutCreatedByInput = {
   studentId: string
   seatId: string
   type?: $Enums.BookingType
+  planId?: string | null
+  membershipPlanId?: string | null
+  dailyStartMinutes?: number | null
+  dailyEndMinutes?: number | null
   startDate: Date | string
   endDate: Date | string
   durationMinutes: number
@@ -1001,6 +1197,10 @@ export type BookingScalarWhereInput = {
   studentId?: Prisma.UuidFilter<"Booking"> | string
   seatId?: Prisma.UuidFilter<"Booking"> | string
   type?: Prisma.EnumBookingTypeFilter<"Booking"> | $Enums.BookingType
+  planId?: Prisma.UuidNullableFilter<"Booking"> | string | null
+  membershipPlanId?: Prisma.UuidNullableFilter<"Booking"> | string | null
+  dailyStartMinutes?: Prisma.IntNullableFilter<"Booking"> | number | null
+  dailyEndMinutes?: Prisma.IntNullableFilter<"Booking"> | number | null
   startDate?: Prisma.DateTimeFilter<"Booking"> | Date | string
   endDate?: Prisma.DateTimeFilter<"Booking"> | Date | string
   durationMinutes?: Prisma.IntFilter<"Booking"> | number
@@ -1020,6 +1220,8 @@ export type BookingScalarWhereInput = {
 export type BookingCreateWithoutLibraryInput = {
   id?: string
   type?: $Enums.BookingType
+  dailyStartMinutes?: number | null
+  dailyEndMinutes?: number | null
   startDate: Date | string
   endDate: Date | string
   durationMinutes: number
@@ -1035,6 +1237,8 @@ export type BookingCreateWithoutLibraryInput = {
   updatedAt?: Date | string
   student: Prisma.StudentCreateNestedOneWithoutBookingsInput
   seat: Prisma.SeatCreateNestedOneWithoutBookingsInput
+  plan?: Prisma.MonthlyPlanCreateNestedOneWithoutBookingsInput
+  membershipPlan?: Prisma.MembershipPlanCreateNestedOneWithoutBookingsInput
   createdBy?: Prisma.UserCreateNestedOneWithoutCreatedBookingsInput
   payments?: Prisma.PaymentCreateNestedManyWithoutBookingInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutBookingInput
@@ -1045,6 +1249,10 @@ export type BookingUncheckedCreateWithoutLibraryInput = {
   studentId: string
   seatId: string
   type?: $Enums.BookingType
+  planId?: string | null
+  membershipPlanId?: string | null
+  dailyStartMinutes?: number | null
+  dailyEndMinutes?: number | null
   startDate: Date | string
   endDate: Date | string
   durationMinutes: number
@@ -1089,9 +1297,11 @@ export type BookingUpdateManyWithWhereWithoutLibraryInput = {
   data: Prisma.XOR<Prisma.BookingUpdateManyMutationInput, Prisma.BookingUncheckedUpdateManyWithoutLibraryInput>
 }
 
-export type BookingCreateWithoutSeatInput = {
+export type BookingCreateWithoutPlanInput = {
   id?: string
   type?: $Enums.BookingType
+  dailyStartMinutes?: number | null
+  dailyEndMinutes?: number | null
   startDate: Date | string
   endDate: Date | string
   durationMinutes: number
@@ -1107,6 +1317,88 @@ export type BookingCreateWithoutSeatInput = {
   updatedAt?: Date | string
   library: Prisma.LibraryCreateNestedOneWithoutBookingsInput
   student: Prisma.StudentCreateNestedOneWithoutBookingsInput
+  seat: Prisma.SeatCreateNestedOneWithoutBookingsInput
+  membershipPlan?: Prisma.MembershipPlanCreateNestedOneWithoutBookingsInput
+  createdBy?: Prisma.UserCreateNestedOneWithoutCreatedBookingsInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutBookingInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutBookingInput
+}
+
+export type BookingUncheckedCreateWithoutPlanInput = {
+  id?: string
+  libraryId: string
+  studentId: string
+  seatId: string
+  type?: $Enums.BookingType
+  membershipPlanId?: string | null
+  dailyStartMinutes?: number | null
+  dailyEndMinutes?: number | null
+  startDate: Date | string
+  endDate: Date | string
+  durationMinutes: number
+  grossAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  amount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: $Enums.BookingStatus
+  paymentStatus?: $Enums.PaymentStatus
+  checkInAt?: Date | string | null
+  checkOutAt?: Date | string | null
+  remarks?: string | null
+  createdById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutBookingInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBookingInput
+}
+
+export type BookingCreateOrConnectWithoutPlanInput = {
+  where: Prisma.BookingWhereUniqueInput
+  create: Prisma.XOR<Prisma.BookingCreateWithoutPlanInput, Prisma.BookingUncheckedCreateWithoutPlanInput>
+}
+
+export type BookingCreateManyPlanInputEnvelope = {
+  data: Prisma.BookingCreateManyPlanInput | Prisma.BookingCreateManyPlanInput[]
+  skipDuplicates?: boolean
+}
+
+export type BookingUpsertWithWhereUniqueWithoutPlanInput = {
+  where: Prisma.BookingWhereUniqueInput
+  update: Prisma.XOR<Prisma.BookingUpdateWithoutPlanInput, Prisma.BookingUncheckedUpdateWithoutPlanInput>
+  create: Prisma.XOR<Prisma.BookingCreateWithoutPlanInput, Prisma.BookingUncheckedCreateWithoutPlanInput>
+}
+
+export type BookingUpdateWithWhereUniqueWithoutPlanInput = {
+  where: Prisma.BookingWhereUniqueInput
+  data: Prisma.XOR<Prisma.BookingUpdateWithoutPlanInput, Prisma.BookingUncheckedUpdateWithoutPlanInput>
+}
+
+export type BookingUpdateManyWithWhereWithoutPlanInput = {
+  where: Prisma.BookingScalarWhereInput
+  data: Prisma.XOR<Prisma.BookingUpdateManyMutationInput, Prisma.BookingUncheckedUpdateManyWithoutPlanInput>
+}
+
+export type BookingCreateWithoutSeatInput = {
+  id?: string
+  type?: $Enums.BookingType
+  dailyStartMinutes?: number | null
+  dailyEndMinutes?: number | null
+  startDate: Date | string
+  endDate: Date | string
+  durationMinutes: number
+  grossAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  amount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: $Enums.BookingStatus
+  paymentStatus?: $Enums.PaymentStatus
+  checkInAt?: Date | string | null
+  checkOutAt?: Date | string | null
+  remarks?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  library: Prisma.LibraryCreateNestedOneWithoutBookingsInput
+  student: Prisma.StudentCreateNestedOneWithoutBookingsInput
+  plan?: Prisma.MonthlyPlanCreateNestedOneWithoutBookingsInput
+  membershipPlan?: Prisma.MembershipPlanCreateNestedOneWithoutBookingsInput
   createdBy?: Prisma.UserCreateNestedOneWithoutCreatedBookingsInput
   payments?: Prisma.PaymentCreateNestedManyWithoutBookingInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutBookingInput
@@ -1117,6 +1409,10 @@ export type BookingUncheckedCreateWithoutSeatInput = {
   libraryId: string
   studentId: string
   type?: $Enums.BookingType
+  planId?: string | null
+  membershipPlanId?: string | null
+  dailyStartMinutes?: number | null
+  dailyEndMinutes?: number | null
   startDate: Date | string
   endDate: Date | string
   durationMinutes: number
@@ -1164,6 +1460,8 @@ export type BookingUpdateManyWithWhereWithoutSeatInput = {
 export type BookingCreateWithoutStudentInput = {
   id?: string
   type?: $Enums.BookingType
+  dailyStartMinutes?: number | null
+  dailyEndMinutes?: number | null
   startDate: Date | string
   endDate: Date | string
   durationMinutes: number
@@ -1179,6 +1477,8 @@ export type BookingCreateWithoutStudentInput = {
   updatedAt?: Date | string
   library: Prisma.LibraryCreateNestedOneWithoutBookingsInput
   seat: Prisma.SeatCreateNestedOneWithoutBookingsInput
+  plan?: Prisma.MonthlyPlanCreateNestedOneWithoutBookingsInput
+  membershipPlan?: Prisma.MembershipPlanCreateNestedOneWithoutBookingsInput
   createdBy?: Prisma.UserCreateNestedOneWithoutCreatedBookingsInput
   payments?: Prisma.PaymentCreateNestedManyWithoutBookingInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutBookingInput
@@ -1189,6 +1489,10 @@ export type BookingUncheckedCreateWithoutStudentInput = {
   libraryId: string
   seatId: string
   type?: $Enums.BookingType
+  planId?: string | null
+  membershipPlanId?: string | null
+  dailyStartMinutes?: number | null
+  dailyEndMinutes?: number | null
   startDate: Date | string
   endDate: Date | string
   durationMinutes: number
@@ -1233,9 +1537,11 @@ export type BookingUpdateManyWithWhereWithoutStudentInput = {
   data: Prisma.XOR<Prisma.BookingUpdateManyMutationInput, Prisma.BookingUncheckedUpdateManyWithoutStudentInput>
 }
 
-export type BookingCreateWithoutPaymentsInput = {
+export type BookingCreateWithoutMembershipPlanInput = {
   id?: string
   type?: $Enums.BookingType
+  dailyStartMinutes?: number | null
+  dailyEndMinutes?: number | null
   startDate: Date | string
   endDate: Date | string
   durationMinutes: number
@@ -1252,6 +1558,88 @@ export type BookingCreateWithoutPaymentsInput = {
   library: Prisma.LibraryCreateNestedOneWithoutBookingsInput
   student: Prisma.StudentCreateNestedOneWithoutBookingsInput
   seat: Prisma.SeatCreateNestedOneWithoutBookingsInput
+  plan?: Prisma.MonthlyPlanCreateNestedOneWithoutBookingsInput
+  createdBy?: Prisma.UserCreateNestedOneWithoutCreatedBookingsInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutBookingInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutBookingInput
+}
+
+export type BookingUncheckedCreateWithoutMembershipPlanInput = {
+  id?: string
+  libraryId: string
+  studentId: string
+  seatId: string
+  type?: $Enums.BookingType
+  planId?: string | null
+  dailyStartMinutes?: number | null
+  dailyEndMinutes?: number | null
+  startDate: Date | string
+  endDate: Date | string
+  durationMinutes: number
+  grossAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  amount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: $Enums.BookingStatus
+  paymentStatus?: $Enums.PaymentStatus
+  checkInAt?: Date | string | null
+  checkOutAt?: Date | string | null
+  remarks?: string | null
+  createdById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutBookingInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutBookingInput
+}
+
+export type BookingCreateOrConnectWithoutMembershipPlanInput = {
+  where: Prisma.BookingWhereUniqueInput
+  create: Prisma.XOR<Prisma.BookingCreateWithoutMembershipPlanInput, Prisma.BookingUncheckedCreateWithoutMembershipPlanInput>
+}
+
+export type BookingCreateManyMembershipPlanInputEnvelope = {
+  data: Prisma.BookingCreateManyMembershipPlanInput | Prisma.BookingCreateManyMembershipPlanInput[]
+  skipDuplicates?: boolean
+}
+
+export type BookingUpsertWithWhereUniqueWithoutMembershipPlanInput = {
+  where: Prisma.BookingWhereUniqueInput
+  update: Prisma.XOR<Prisma.BookingUpdateWithoutMembershipPlanInput, Prisma.BookingUncheckedUpdateWithoutMembershipPlanInput>
+  create: Prisma.XOR<Prisma.BookingCreateWithoutMembershipPlanInput, Prisma.BookingUncheckedCreateWithoutMembershipPlanInput>
+}
+
+export type BookingUpdateWithWhereUniqueWithoutMembershipPlanInput = {
+  where: Prisma.BookingWhereUniqueInput
+  data: Prisma.XOR<Prisma.BookingUpdateWithoutMembershipPlanInput, Prisma.BookingUncheckedUpdateWithoutMembershipPlanInput>
+}
+
+export type BookingUpdateManyWithWhereWithoutMembershipPlanInput = {
+  where: Prisma.BookingScalarWhereInput
+  data: Prisma.XOR<Prisma.BookingUpdateManyMutationInput, Prisma.BookingUncheckedUpdateManyWithoutMembershipPlanInput>
+}
+
+export type BookingCreateWithoutPaymentsInput = {
+  id?: string
+  type?: $Enums.BookingType
+  dailyStartMinutes?: number | null
+  dailyEndMinutes?: number | null
+  startDate: Date | string
+  endDate: Date | string
+  durationMinutes: number
+  grossAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  amount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: $Enums.BookingStatus
+  paymentStatus?: $Enums.PaymentStatus
+  checkInAt?: Date | string | null
+  checkOutAt?: Date | string | null
+  remarks?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  library: Prisma.LibraryCreateNestedOneWithoutBookingsInput
+  student: Prisma.StudentCreateNestedOneWithoutBookingsInput
+  seat: Prisma.SeatCreateNestedOneWithoutBookingsInput
+  plan?: Prisma.MonthlyPlanCreateNestedOneWithoutBookingsInput
+  membershipPlan?: Prisma.MembershipPlanCreateNestedOneWithoutBookingsInput
   createdBy?: Prisma.UserCreateNestedOneWithoutCreatedBookingsInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutBookingInput
 }
@@ -1262,6 +1650,10 @@ export type BookingUncheckedCreateWithoutPaymentsInput = {
   studentId: string
   seatId: string
   type?: $Enums.BookingType
+  planId?: string | null
+  membershipPlanId?: string | null
+  dailyStartMinutes?: number | null
+  dailyEndMinutes?: number | null
   startDate: Date | string
   endDate: Date | string
   durationMinutes: number
@@ -1298,6 +1690,8 @@ export type BookingUpdateToOneWithWhereWithoutPaymentsInput = {
 export type BookingUpdateWithoutPaymentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumBookingTypeFieldUpdateOperationsInput | $Enums.BookingType
+  dailyStartMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  dailyEndMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1314,6 +1708,8 @@ export type BookingUpdateWithoutPaymentsInput = {
   library?: Prisma.LibraryUpdateOneRequiredWithoutBookingsNestedInput
   student?: Prisma.StudentUpdateOneRequiredWithoutBookingsNestedInput
   seat?: Prisma.SeatUpdateOneRequiredWithoutBookingsNestedInput
+  plan?: Prisma.MonthlyPlanUpdateOneWithoutBookingsNestedInput
+  membershipPlan?: Prisma.MembershipPlanUpdateOneWithoutBookingsNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutCreatedBookingsNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutBookingNestedInput
 }
@@ -1324,6 +1720,10 @@ export type BookingUncheckedUpdateWithoutPaymentsInput = {
   studentId?: Prisma.StringFieldUpdateOperationsInput | string
   seatId?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumBookingTypeFieldUpdateOperationsInput | $Enums.BookingType
+  planId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  membershipPlanId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dailyStartMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  dailyEndMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1344,6 +1744,8 @@ export type BookingUncheckedUpdateWithoutPaymentsInput = {
 export type BookingCreateWithoutInvoicesInput = {
   id?: string
   type?: $Enums.BookingType
+  dailyStartMinutes?: number | null
+  dailyEndMinutes?: number | null
   startDate: Date | string
   endDate: Date | string
   durationMinutes: number
@@ -1360,6 +1762,8 @@ export type BookingCreateWithoutInvoicesInput = {
   library: Prisma.LibraryCreateNestedOneWithoutBookingsInput
   student: Prisma.StudentCreateNestedOneWithoutBookingsInput
   seat: Prisma.SeatCreateNestedOneWithoutBookingsInput
+  plan?: Prisma.MonthlyPlanCreateNestedOneWithoutBookingsInput
+  membershipPlan?: Prisma.MembershipPlanCreateNestedOneWithoutBookingsInput
   createdBy?: Prisma.UserCreateNestedOneWithoutCreatedBookingsInput
   payments?: Prisma.PaymentCreateNestedManyWithoutBookingInput
 }
@@ -1370,6 +1774,10 @@ export type BookingUncheckedCreateWithoutInvoicesInput = {
   studentId: string
   seatId: string
   type?: $Enums.BookingType
+  planId?: string | null
+  membershipPlanId?: string | null
+  dailyStartMinutes?: number | null
+  dailyEndMinutes?: number | null
   startDate: Date | string
   endDate: Date | string
   durationMinutes: number
@@ -1406,6 +1814,8 @@ export type BookingUpdateToOneWithWhereWithoutInvoicesInput = {
 export type BookingUpdateWithoutInvoicesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumBookingTypeFieldUpdateOperationsInput | $Enums.BookingType
+  dailyStartMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  dailyEndMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1422,6 +1832,8 @@ export type BookingUpdateWithoutInvoicesInput = {
   library?: Prisma.LibraryUpdateOneRequiredWithoutBookingsNestedInput
   student?: Prisma.StudentUpdateOneRequiredWithoutBookingsNestedInput
   seat?: Prisma.SeatUpdateOneRequiredWithoutBookingsNestedInput
+  plan?: Prisma.MonthlyPlanUpdateOneWithoutBookingsNestedInput
+  membershipPlan?: Prisma.MembershipPlanUpdateOneWithoutBookingsNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutCreatedBookingsNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutBookingNestedInput
 }
@@ -1432,6 +1844,10 @@ export type BookingUncheckedUpdateWithoutInvoicesInput = {
   studentId?: Prisma.StringFieldUpdateOperationsInput | string
   seatId?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumBookingTypeFieldUpdateOperationsInput | $Enums.BookingType
+  planId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  membershipPlanId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dailyStartMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  dailyEndMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1455,6 +1871,10 @@ export type BookingCreateManyCreatedByInput = {
   studentId: string
   seatId: string
   type?: $Enums.BookingType
+  planId?: string | null
+  membershipPlanId?: string | null
+  dailyStartMinutes?: number | null
+  dailyEndMinutes?: number | null
   startDate: Date | string
   endDate: Date | string
   durationMinutes: number
@@ -1473,6 +1893,8 @@ export type BookingCreateManyCreatedByInput = {
 export type BookingUpdateWithoutCreatedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumBookingTypeFieldUpdateOperationsInput | $Enums.BookingType
+  dailyStartMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  dailyEndMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1489,6 +1911,8 @@ export type BookingUpdateWithoutCreatedByInput = {
   library?: Prisma.LibraryUpdateOneRequiredWithoutBookingsNestedInput
   student?: Prisma.StudentUpdateOneRequiredWithoutBookingsNestedInput
   seat?: Prisma.SeatUpdateOneRequiredWithoutBookingsNestedInput
+  plan?: Prisma.MonthlyPlanUpdateOneWithoutBookingsNestedInput
+  membershipPlan?: Prisma.MembershipPlanUpdateOneWithoutBookingsNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutBookingNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutBookingNestedInput
 }
@@ -1499,6 +1923,10 @@ export type BookingUncheckedUpdateWithoutCreatedByInput = {
   studentId?: Prisma.StringFieldUpdateOperationsInput | string
   seatId?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumBookingTypeFieldUpdateOperationsInput | $Enums.BookingType
+  planId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  membershipPlanId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dailyStartMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  dailyEndMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1522,6 +1950,10 @@ export type BookingUncheckedUpdateManyWithoutCreatedByInput = {
   studentId?: Prisma.StringFieldUpdateOperationsInput | string
   seatId?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumBookingTypeFieldUpdateOperationsInput | $Enums.BookingType
+  planId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  membershipPlanId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dailyStartMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  dailyEndMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1542,6 +1974,10 @@ export type BookingCreateManyLibraryInput = {
   studentId: string
   seatId: string
   type?: $Enums.BookingType
+  planId?: string | null
+  membershipPlanId?: string | null
+  dailyStartMinutes?: number | null
+  dailyEndMinutes?: number | null
   startDate: Date | string
   endDate: Date | string
   durationMinutes: number
@@ -1561,6 +1997,8 @@ export type BookingCreateManyLibraryInput = {
 export type BookingUpdateWithoutLibraryInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumBookingTypeFieldUpdateOperationsInput | $Enums.BookingType
+  dailyStartMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  dailyEndMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1576,6 +2014,8 @@ export type BookingUpdateWithoutLibraryInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   student?: Prisma.StudentUpdateOneRequiredWithoutBookingsNestedInput
   seat?: Prisma.SeatUpdateOneRequiredWithoutBookingsNestedInput
+  plan?: Prisma.MonthlyPlanUpdateOneWithoutBookingsNestedInput
+  membershipPlan?: Prisma.MembershipPlanUpdateOneWithoutBookingsNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutCreatedBookingsNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutBookingNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutBookingNestedInput
@@ -1586,6 +2026,10 @@ export type BookingUncheckedUpdateWithoutLibraryInput = {
   studentId?: Prisma.StringFieldUpdateOperationsInput | string
   seatId?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumBookingTypeFieldUpdateOperationsInput | $Enums.BookingType
+  planId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  membershipPlanId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dailyStartMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  dailyEndMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1609,6 +2053,114 @@ export type BookingUncheckedUpdateManyWithoutLibraryInput = {
   studentId?: Prisma.StringFieldUpdateOperationsInput | string
   seatId?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumBookingTypeFieldUpdateOperationsInput | $Enums.BookingType
+  planId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  membershipPlanId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dailyStartMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  dailyEndMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  grossAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  checkInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  checkOutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type BookingCreateManyPlanInput = {
+  id?: string
+  libraryId: string
+  studentId: string
+  seatId: string
+  type?: $Enums.BookingType
+  membershipPlanId?: string | null
+  dailyStartMinutes?: number | null
+  dailyEndMinutes?: number | null
+  startDate: Date | string
+  endDate: Date | string
+  durationMinutes: number
+  grossAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  amount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: $Enums.BookingStatus
+  paymentStatus?: $Enums.PaymentStatus
+  checkInAt?: Date | string | null
+  checkOutAt?: Date | string | null
+  remarks?: string | null
+  createdById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type BookingUpdateWithoutPlanInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumBookingTypeFieldUpdateOperationsInput | $Enums.BookingType
+  dailyStartMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  dailyEndMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  grossAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  checkInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  checkOutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  library?: Prisma.LibraryUpdateOneRequiredWithoutBookingsNestedInput
+  student?: Prisma.StudentUpdateOneRequiredWithoutBookingsNestedInput
+  seat?: Prisma.SeatUpdateOneRequiredWithoutBookingsNestedInput
+  membershipPlan?: Prisma.MembershipPlanUpdateOneWithoutBookingsNestedInput
+  createdBy?: Prisma.UserUpdateOneWithoutCreatedBookingsNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutBookingNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutBookingNestedInput
+}
+
+export type BookingUncheckedUpdateWithoutPlanInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  libraryId?: Prisma.StringFieldUpdateOperationsInput | string
+  studentId?: Prisma.StringFieldUpdateOperationsInput | string
+  seatId?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumBookingTypeFieldUpdateOperationsInput | $Enums.BookingType
+  membershipPlanId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dailyStartMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  dailyEndMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  grossAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  checkInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  checkOutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutBookingNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutBookingNestedInput
+}
+
+export type BookingUncheckedUpdateManyWithoutPlanInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  libraryId?: Prisma.StringFieldUpdateOperationsInput | string
+  studentId?: Prisma.StringFieldUpdateOperationsInput | string
+  seatId?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumBookingTypeFieldUpdateOperationsInput | $Enums.BookingType
+  membershipPlanId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dailyStartMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  dailyEndMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1630,6 +2182,10 @@ export type BookingCreateManySeatInput = {
   libraryId: string
   studentId: string
   type?: $Enums.BookingType
+  planId?: string | null
+  membershipPlanId?: string | null
+  dailyStartMinutes?: number | null
+  dailyEndMinutes?: number | null
   startDate: Date | string
   endDate: Date | string
   durationMinutes: number
@@ -1649,6 +2205,8 @@ export type BookingCreateManySeatInput = {
 export type BookingUpdateWithoutSeatInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumBookingTypeFieldUpdateOperationsInput | $Enums.BookingType
+  dailyStartMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  dailyEndMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1664,6 +2222,8 @@ export type BookingUpdateWithoutSeatInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   library?: Prisma.LibraryUpdateOneRequiredWithoutBookingsNestedInput
   student?: Prisma.StudentUpdateOneRequiredWithoutBookingsNestedInput
+  plan?: Prisma.MonthlyPlanUpdateOneWithoutBookingsNestedInput
+  membershipPlan?: Prisma.MembershipPlanUpdateOneWithoutBookingsNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutCreatedBookingsNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutBookingNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutBookingNestedInput
@@ -1674,6 +2234,10 @@ export type BookingUncheckedUpdateWithoutSeatInput = {
   libraryId?: Prisma.StringFieldUpdateOperationsInput | string
   studentId?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumBookingTypeFieldUpdateOperationsInput | $Enums.BookingType
+  planId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  membershipPlanId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dailyStartMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  dailyEndMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1697,6 +2261,10 @@ export type BookingUncheckedUpdateManyWithoutSeatInput = {
   libraryId?: Prisma.StringFieldUpdateOperationsInput | string
   studentId?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumBookingTypeFieldUpdateOperationsInput | $Enums.BookingType
+  planId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  membershipPlanId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dailyStartMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  dailyEndMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1718,6 +2286,10 @@ export type BookingCreateManyStudentInput = {
   libraryId: string
   seatId: string
   type?: $Enums.BookingType
+  planId?: string | null
+  membershipPlanId?: string | null
+  dailyStartMinutes?: number | null
+  dailyEndMinutes?: number | null
   startDate: Date | string
   endDate: Date | string
   durationMinutes: number
@@ -1737,6 +2309,8 @@ export type BookingCreateManyStudentInput = {
 export type BookingUpdateWithoutStudentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumBookingTypeFieldUpdateOperationsInput | $Enums.BookingType
+  dailyStartMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  dailyEndMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1752,6 +2326,8 @@ export type BookingUpdateWithoutStudentInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   library?: Prisma.LibraryUpdateOneRequiredWithoutBookingsNestedInput
   seat?: Prisma.SeatUpdateOneRequiredWithoutBookingsNestedInput
+  plan?: Prisma.MonthlyPlanUpdateOneWithoutBookingsNestedInput
+  membershipPlan?: Prisma.MembershipPlanUpdateOneWithoutBookingsNestedInput
   createdBy?: Prisma.UserUpdateOneWithoutCreatedBookingsNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutBookingNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutBookingNestedInput
@@ -1762,6 +2338,10 @@ export type BookingUncheckedUpdateWithoutStudentInput = {
   libraryId?: Prisma.StringFieldUpdateOperationsInput | string
   seatId?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumBookingTypeFieldUpdateOperationsInput | $Enums.BookingType
+  planId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  membershipPlanId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dailyStartMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  dailyEndMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1785,6 +2365,114 @@ export type BookingUncheckedUpdateManyWithoutStudentInput = {
   libraryId?: Prisma.StringFieldUpdateOperationsInput | string
   seatId?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumBookingTypeFieldUpdateOperationsInput | $Enums.BookingType
+  planId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  membershipPlanId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dailyStartMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  dailyEndMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  grossAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  checkInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  checkOutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type BookingCreateManyMembershipPlanInput = {
+  id?: string
+  libraryId: string
+  studentId: string
+  seatId: string
+  type?: $Enums.BookingType
+  planId?: string | null
+  dailyStartMinutes?: number | null
+  dailyEndMinutes?: number | null
+  startDate: Date | string
+  endDate: Date | string
+  durationMinutes: number
+  grossAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  amount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: $Enums.BookingStatus
+  paymentStatus?: $Enums.PaymentStatus
+  checkInAt?: Date | string | null
+  checkOutAt?: Date | string | null
+  remarks?: string | null
+  createdById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type BookingUpdateWithoutMembershipPlanInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumBookingTypeFieldUpdateOperationsInput | $Enums.BookingType
+  dailyStartMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  dailyEndMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  grossAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  checkInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  checkOutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  library?: Prisma.LibraryUpdateOneRequiredWithoutBookingsNestedInput
+  student?: Prisma.StudentUpdateOneRequiredWithoutBookingsNestedInput
+  seat?: Prisma.SeatUpdateOneRequiredWithoutBookingsNestedInput
+  plan?: Prisma.MonthlyPlanUpdateOneWithoutBookingsNestedInput
+  createdBy?: Prisma.UserUpdateOneWithoutCreatedBookingsNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutBookingNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutBookingNestedInput
+}
+
+export type BookingUncheckedUpdateWithoutMembershipPlanInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  libraryId?: Prisma.StringFieldUpdateOperationsInput | string
+  studentId?: Prisma.StringFieldUpdateOperationsInput | string
+  seatId?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumBookingTypeFieldUpdateOperationsInput | $Enums.BookingType
+  planId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dailyStartMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  dailyEndMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  grossAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  checkInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  checkOutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutBookingNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutBookingNestedInput
+}
+
+export type BookingUncheckedUpdateManyWithoutMembershipPlanInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  libraryId?: Prisma.StringFieldUpdateOperationsInput | string
+  studentId?: Prisma.StringFieldUpdateOperationsInput | string
+  seatId?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumBookingTypeFieldUpdateOperationsInput | $Enums.BookingType
+  planId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dailyStartMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  dailyEndMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1847,6 +2535,10 @@ export type BookingSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   studentId?: boolean
   seatId?: boolean
   type?: boolean
+  planId?: boolean
+  membershipPlanId?: boolean
+  dailyStartMinutes?: boolean
+  dailyEndMinutes?: boolean
   startDate?: boolean
   endDate?: boolean
   durationMinutes?: boolean
@@ -1864,6 +2556,8 @@ export type BookingSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   library?: boolean | Prisma.LibraryDefaultArgs<ExtArgs>
   student?: boolean | Prisma.StudentDefaultArgs<ExtArgs>
   seat?: boolean | Prisma.SeatDefaultArgs<ExtArgs>
+  plan?: boolean | Prisma.Booking$planArgs<ExtArgs>
+  membershipPlan?: boolean | Prisma.Booking$membershipPlanArgs<ExtArgs>
   createdBy?: boolean | Prisma.Booking$createdByArgs<ExtArgs>
   payments?: boolean | Prisma.Booking$paymentsArgs<ExtArgs>
   invoices?: boolean | Prisma.Booking$invoicesArgs<ExtArgs>
@@ -1876,6 +2570,10 @@ export type BookingSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   studentId?: boolean
   seatId?: boolean
   type?: boolean
+  planId?: boolean
+  membershipPlanId?: boolean
+  dailyStartMinutes?: boolean
+  dailyEndMinutes?: boolean
   startDate?: boolean
   endDate?: boolean
   durationMinutes?: boolean
@@ -1893,6 +2591,8 @@ export type BookingSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   library?: boolean | Prisma.LibraryDefaultArgs<ExtArgs>
   student?: boolean | Prisma.StudentDefaultArgs<ExtArgs>
   seat?: boolean | Prisma.SeatDefaultArgs<ExtArgs>
+  plan?: boolean | Prisma.Booking$planArgs<ExtArgs>
+  membershipPlan?: boolean | Prisma.Booking$membershipPlanArgs<ExtArgs>
   createdBy?: boolean | Prisma.Booking$createdByArgs<ExtArgs>
 }, ExtArgs["result"]["booking"]>
 
@@ -1902,6 +2602,10 @@ export type BookingSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   studentId?: boolean
   seatId?: boolean
   type?: boolean
+  planId?: boolean
+  membershipPlanId?: boolean
+  dailyStartMinutes?: boolean
+  dailyEndMinutes?: boolean
   startDate?: boolean
   endDate?: boolean
   durationMinutes?: boolean
@@ -1919,6 +2623,8 @@ export type BookingSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   library?: boolean | Prisma.LibraryDefaultArgs<ExtArgs>
   student?: boolean | Prisma.StudentDefaultArgs<ExtArgs>
   seat?: boolean | Prisma.SeatDefaultArgs<ExtArgs>
+  plan?: boolean | Prisma.Booking$planArgs<ExtArgs>
+  membershipPlan?: boolean | Prisma.Booking$membershipPlanArgs<ExtArgs>
   createdBy?: boolean | Prisma.Booking$createdByArgs<ExtArgs>
 }, ExtArgs["result"]["booking"]>
 
@@ -1928,6 +2634,10 @@ export type BookingSelectScalar = {
   studentId?: boolean
   seatId?: boolean
   type?: boolean
+  planId?: boolean
+  membershipPlanId?: boolean
+  dailyStartMinutes?: boolean
+  dailyEndMinutes?: boolean
   startDate?: boolean
   endDate?: boolean
   durationMinutes?: boolean
@@ -1944,11 +2654,13 @@ export type BookingSelectScalar = {
   updatedAt?: boolean
 }
 
-export type BookingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "libraryId" | "studentId" | "seatId" | "type" | "startDate" | "endDate" | "durationMinutes" | "grossAmount" | "discount" | "amount" | "status" | "paymentStatus" | "checkInAt" | "checkOutAt" | "remarks" | "createdById" | "createdAt" | "updatedAt", ExtArgs["result"]["booking"]>
+export type BookingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "libraryId" | "studentId" | "seatId" | "type" | "planId" | "membershipPlanId" | "dailyStartMinutes" | "dailyEndMinutes" | "startDate" | "endDate" | "durationMinutes" | "grossAmount" | "discount" | "amount" | "status" | "paymentStatus" | "checkInAt" | "checkOutAt" | "remarks" | "createdById" | "createdAt" | "updatedAt", ExtArgs["result"]["booking"]>
 export type BookingInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   library?: boolean | Prisma.LibraryDefaultArgs<ExtArgs>
   student?: boolean | Prisma.StudentDefaultArgs<ExtArgs>
   seat?: boolean | Prisma.SeatDefaultArgs<ExtArgs>
+  plan?: boolean | Prisma.Booking$planArgs<ExtArgs>
+  membershipPlan?: boolean | Prisma.Booking$membershipPlanArgs<ExtArgs>
   createdBy?: boolean | Prisma.Booking$createdByArgs<ExtArgs>
   payments?: boolean | Prisma.Booking$paymentsArgs<ExtArgs>
   invoices?: boolean | Prisma.Booking$invoicesArgs<ExtArgs>
@@ -1958,12 +2670,16 @@ export type BookingIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   library?: boolean | Prisma.LibraryDefaultArgs<ExtArgs>
   student?: boolean | Prisma.StudentDefaultArgs<ExtArgs>
   seat?: boolean | Prisma.SeatDefaultArgs<ExtArgs>
+  plan?: boolean | Prisma.Booking$planArgs<ExtArgs>
+  membershipPlan?: boolean | Prisma.Booking$membershipPlanArgs<ExtArgs>
   createdBy?: boolean | Prisma.Booking$createdByArgs<ExtArgs>
 }
 export type BookingIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   library?: boolean | Prisma.LibraryDefaultArgs<ExtArgs>
   student?: boolean | Prisma.StudentDefaultArgs<ExtArgs>
   seat?: boolean | Prisma.SeatDefaultArgs<ExtArgs>
+  plan?: boolean | Prisma.Booking$planArgs<ExtArgs>
+  membershipPlan?: boolean | Prisma.Booking$membershipPlanArgs<ExtArgs>
   createdBy?: boolean | Prisma.Booking$createdByArgs<ExtArgs>
 }
 
@@ -1973,6 +2689,8 @@ export type $BookingPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     library: Prisma.$LibraryPayload<ExtArgs>
     student: Prisma.$StudentPayload<ExtArgs>
     seat: Prisma.$SeatPayload<ExtArgs>
+    plan: Prisma.$MonthlyPlanPayload<ExtArgs> | null
+    membershipPlan: Prisma.$MembershipPlanPayload<ExtArgs> | null
     createdBy: Prisma.$UserPayload<ExtArgs> | null
     payments: Prisma.$PaymentPayload<ExtArgs>[]
     invoices: Prisma.$InvoicePayload<ExtArgs>[]
@@ -1983,6 +2701,20 @@ export type $BookingPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     studentId: string
     seatId: string
     type: $Enums.BookingType
+    /**
+     * The subscription sold. Null only on historical rows booked before plans existed.
+     */
+    planId: string | null
+    /**
+     * A seat subscription sold on a membership plan instead of a monthly plan.
+     */
+    membershipPlanId: string | null
+    /**
+     * Daily access window as minutes from local midnight, so a 09:00–15:00 pass is
+     * 540–900. A 24-hour plan stores 0–1440. Null means the seat is held outright.
+     */
+    dailyStartMinutes: number | null
+    dailyEndMinutes: number | null
     /**
      * Always UTC. Display is rendered in the library's timezone (SPEC.md §17.13).
      */
@@ -2403,6 +3135,8 @@ export interface Prisma__BookingClient<T, Null = never, ExtArgs extends runtime.
   library<T extends Prisma.LibraryDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.LibraryDefaultArgs<ExtArgs>>): Prisma.Prisma__LibraryClient<runtime.Types.Result.GetResult<Prisma.$LibraryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   student<T extends Prisma.StudentDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StudentDefaultArgs<ExtArgs>>): Prisma.Prisma__StudentClient<runtime.Types.Result.GetResult<Prisma.$StudentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   seat<T extends Prisma.SeatDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SeatDefaultArgs<ExtArgs>>): Prisma.Prisma__SeatClient<runtime.Types.Result.GetResult<Prisma.$SeatPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  plan<T extends Prisma.Booking$planArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Booking$planArgs<ExtArgs>>): Prisma.Prisma__MonthlyPlanClient<runtime.Types.Result.GetResult<Prisma.$MonthlyPlanPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  membershipPlan<T extends Prisma.Booking$membershipPlanArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Booking$membershipPlanArgs<ExtArgs>>): Prisma.Prisma__MembershipPlanClient<runtime.Types.Result.GetResult<Prisma.$MembershipPlanPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   createdBy<T extends Prisma.Booking$createdByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Booking$createdByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   payments<T extends Prisma.Booking$paymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Booking$paymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   invoices<T extends Prisma.Booking$invoicesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Booking$invoicesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -2440,6 +3174,10 @@ export interface BookingFieldRefs {
   readonly studentId: Prisma.FieldRef<"Booking", 'String'>
   readonly seatId: Prisma.FieldRef<"Booking", 'String'>
   readonly type: Prisma.FieldRef<"Booking", 'BookingType'>
+  readonly planId: Prisma.FieldRef<"Booking", 'String'>
+  readonly membershipPlanId: Prisma.FieldRef<"Booking", 'String'>
+  readonly dailyStartMinutes: Prisma.FieldRef<"Booking", 'Int'>
+  readonly dailyEndMinutes: Prisma.FieldRef<"Booking", 'Int'>
   readonly startDate: Prisma.FieldRef<"Booking", 'DateTime'>
   readonly endDate: Prisma.FieldRef<"Booking", 'DateTime'>
   readonly durationMinutes: Prisma.FieldRef<"Booking", 'Int'>
@@ -2852,6 +3590,44 @@ export type BookingDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Limit how many Bookings to delete.
    */
   limit?: number
+}
+
+/**
+ * Booking.plan
+ */
+export type Booking$planArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MonthlyPlan
+   */
+  select?: Prisma.MonthlyPlanSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the MonthlyPlan
+   */
+  omit?: Prisma.MonthlyPlanOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MonthlyPlanInclude<ExtArgs> | null
+  where?: Prisma.MonthlyPlanWhereInput
+}
+
+/**
+ * Booking.membershipPlan
+ */
+export type Booking$membershipPlanArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MembershipPlan
+   */
+  select?: Prisma.MembershipPlanSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the MembershipPlan
+   */
+  omit?: Prisma.MembershipPlanOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MembershipPlanInclude<ExtArgs> | null
+  where?: Prisma.MembershipPlanWhereInput
 }
 
 /**

@@ -90,6 +90,7 @@ export async function listPlans(req: Request) {
       cycle: true,
       durationDays: true,
       price: true,
+      dailyHours: true,
       description: true,
       isActive: true,
       _count: { select: { memberships: true } },
@@ -111,6 +112,7 @@ export async function createPlan(req: Request, input: CreatePlanInput) {
       cycle: input.cycle,
       durationDays: input.durationDays,
       price: input.price,
+      dailyHours: input.dailyHours ?? null,
       description: input.description ?? null,
       isActive: input.isActive,
     },
@@ -131,6 +133,7 @@ export async function updatePlan(req: Request, planId: string, input: UpdatePlan
       cycle: input.cycle,
       durationDays: input.durationDays,
       price: input.price,
+      dailyHours: input.dailyHours,
       description: input.description,
       isActive: input.isActive,
     },
@@ -149,13 +152,17 @@ export async function deletePlan(req: Request, planId: string) {
   const libraryId = activeLibrary(req);
   const existing = await prisma.membershipPlan.findFirst({
     where: { id: planId, libraryId },
-    select: { id: true, _count: { select: { memberships: true } } },
+    select: { id: true, _count: { select: { memberships: true, bookings: true } } },
   });
   if (!existing) throw notFound('Plan not found');
 
-  if (existing._count.memberships > 0) {
+  if (existing._count.memberships > 0 || existing._count.bookings > 0) {
     await prisma.membershipPlan.update({ where: { id: planId }, data: { isActive: false } });
-    return { deleted: false, deactivated: true, reason: `${existing._count.memberships} membership(s) reference this plan` };
+    const references = [
+      existing._count.memberships > 0 ? `${existing._count.memberships} membership(s)` : null,
+      existing._count.bookings > 0 ? `${existing._count.bookings} booking(s)` : null,
+    ].filter(Boolean);
+    return { deleted: false, deactivated: true, reason: `${references.join(' and ')} reference this plan` };
   }
 
   await prisma.membershipPlan.delete({ where: { id: planId } });
@@ -169,6 +176,7 @@ export async function deletePlan(req: Request, planId: string) {
 const membershipSelect = {
   id: true,
   planName: true,
+  dailyHours: true,
   pricePaid: true,
   startDate: true,
   expiryDate: true,
@@ -268,7 +276,7 @@ export async function issueMembership(req: Request, input: IssueMembershipInput)
     }),
     prisma.membershipPlan.findFirst({
       where: { id: input.planId, libraryId },
-      select: { id: true, name: true, price: true, durationDays: true, isActive: true },
+      select: { id: true, name: true, price: true, durationDays: true, dailyHours: true, isActive: true },
     }),
   ]);
 
@@ -280,12 +288,22 @@ export async function issueMembership(req: Request, input: IssueMembershipInput)
   const start = input.startDate ?? now;
   const expiry = new Date(start.getTime() + plan.durationDays * DAY);
 
+  await assertNoOverlappingMembership({
+    libraryId,
+    studentId: student.id,
+    studentName: student.fullName,
+    plan,
+    start,
+    expiry,
+  });
+
   const membership = await prisma.membership.create({
     data: {
       libraryId,
       studentId: student.id,
       planId: plan.id,
       planName: plan.name,
+      dailyHours: plan.dailyHours,
       pricePaid: input.pricePaid ?? plan.price,
       startDate: start,
       expiryDate: expiry,
@@ -310,6 +328,51 @@ export async function issueMembership(req: Request, input: IssueMembershipInput)
 }
 
 /**
+ * One live membership at a time per student.
+ *
+ * Issuing the same plan again while it is still running (or overlapping another
+ * active plan) must not create a second row; the desk should renew or update the
+ * existing membership instead. Overlap uses half-open windows, so a renewal that
+ * starts exactly when the previous one ends is allowed.
+ */
+async function assertNoOverlappingMembership(args: {
+  libraryId: string;
+  studentId: string;
+  studentName: string;
+  plan: { id: string; name: string };
+  start: Date;
+  expiry: Date;
+  excludeId?: string;
+}) {
+  const existing = await prisma.membership.findFirst({
+    where: {
+      libraryId: args.libraryId,
+      studentId: args.studentId,
+      status: 'ACTIVE',
+      startDate: { lt: args.expiry },
+      expiryDate: { gt: args.start },
+      ...(args.excludeId ? { id: { not: args.excludeId } } : {}),
+    },
+    orderBy: { expiryDate: 'desc' },
+    select: { id: true, planId: true, planName: true, expiryDate: true },
+  });
+
+  if (!existing) return;
+
+  const until = existing.expiryDate.toDateString();
+  const samePlan = existing.planId === args.plan.id || existing.planName === args.plan.name;
+  if (samePlan) {
+    throw conflict(
+      `${args.studentName} already has an active ${args.plan.name} membership until ${until}. Update or renew that membership instead of issuing it again.`,
+    );
+  }
+
+  throw conflict(
+    `${args.studentName} already has an active ${existing.planName} membership until ${until}. A student cannot hold two memberships at the same time — update or renew the existing one.`,
+  );
+}
+
+/**
  * Renews by creating the next record in the chain.
  *
  * The previous row is never rewritten: it keeps its own window and amounts, and
@@ -331,7 +394,7 @@ export async function renewMembership(req: Request, membershipId: string, input:
 
   const plan = await prisma.membershipPlan.findFirst({
     where: { id: input.planId, libraryId },
-    select: { id: true, name: true, price: true, durationDays: true, isActive: true },
+    select: { id: true, name: true, price: true, durationDays: true, dailyHours: true, isActive: true },
   });
   if (!plan) throw notFound('Plan not found in this library');
   if (!plan.isActive) throw conflict('This plan is no longer on sale');
@@ -341,6 +404,16 @@ export async function renewMembership(req: Request, membershipId: string, input:
   const start = previous.expiryDate > now ? previous.expiryDate : now;
   const expiry = new Date(start.getTime() + plan.durationDays * DAY);
 
+  await assertNoOverlappingMembership({
+    libraryId,
+    studentId: previous.studentId,
+    studentName: previous.student.fullName,
+    plan,
+    start,
+    expiry,
+    excludeId: previous.id,
+  });
+
   const created = await prisma.$transaction(async (tx) => {
     const row = await tx.membership.create({
       data: {
@@ -348,6 +421,7 @@ export async function renewMembership(req: Request, membershipId: string, input:
         studentId: previous.studentId,
         planId: plan.id,
         planName: plan.name,
+        dailyHours: plan.dailyHours,
         pricePaid: input.pricePaid ?? plan.price,
         startDate: start,
         expiryDate: expiry,
